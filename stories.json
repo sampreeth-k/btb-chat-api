@@ -1,5 +1,387 @@
 [
   {
+    "id": 69,
+    "publishedDate": "Nov 19, 2026",
+    "date": "2026-11-19",
+    "publishDate": "2026-11-19",
+    "title": "How Riverside turned regulated rent rules into a scalable planning model",
+    "company": "Riverside Housing",
+    "industry": [
+      "Real Estate",
+      "Housing"
+    ],
+    "primaryProduct": "IBM Planning Analytics",
+    "primaryIBMProduct": "IBM Planning Analytics",
+    "products": [
+      "IBM Planning Analytics",
+      "IBM Cognos Analytics",
+      "IBM Cloud"
+    ],
+    "otherIBMProducts": [
+      "IBM Cognos Analytics",
+      "IBM Cloud"
+    ],
+    "description": "Riverside Housing, a UK charitable housing association managing more than 75,000 homes, uses IBM Planning Analytics to bring governed planning across finance, rents, payroll and operations, growing from roughly 40 users to 250 and extending beyond budgeting into regulated rent setting, payroll allocation, service charges and scenario modelling.",
+    "articleUrl": "https://www.ibm.com/new/product-blog/how-riverside-turned-regulated-rent-rules-into-a-scalable-planning-model",
+    "url": "https://www.ibm.com/new/product-blog/how-riverside-turned-regulated-rent-rules-into-a-scalable-planning-model",
+    "storyUrl": "https://www.ibm.com/new/product-blog/how-riverside-turned-regulated-rent-rules-into-a-scalable-planning-model",
+    "blogUrl": "https://www.ibm.com/new/product-blog/how-riverside-turned-regulated-rent-rules-into-a-scalable-planning-model",
+    "videoUrl": null,
+    "hasVideo": false,
+    "heroImage": "https://assets.ibm.com/is/image/ibm/adobestock_976092083:5x2?dpr=on%2C1.5&wid=1280&hei=512",
+    "architectureImage": "https://assets.ibm.com/adobe/assets/urn:aaid:aem:0c8f9963-8951-4ea4-a599-16b216f0d394/as/riversidediagramfinal.png?fmt=png-alpha&dpr=on%2C1.5&width=1280",
+    "tags": [
+      "IBM Planning Analytics",
+      "TM1",
+      "Planning Analytics Workspace",
+      "IBM Cognos Analytics",
+      "Cognos Analytics Cloud",
+      "IBM Cloud",
+      "financial planning",
+      "budgeting",
+      "forecasting",
+      "regulated rent setting",
+      "rent",
+      "service charges",
+      "payroll allocation",
+      "scenario modelling",
+      "rent convergence",
+      "Excel replacement",
+      "governed planning",
+      "audit trail",
+      "role-based access",
+      "Snowflake",
+      "Oracle",
+      "ODBC",
+      "Enterprise BI",
+      "Riverside Housing",
+      "housing association",
+      "United Kingdom",
+      "UK"
+    ],
+    "summary": {
+      "headline": "Riverside Housing turns regulated rent rules into a scalable planning model with IBM Planning Analytics",
+      "match": {
+        "customer": "Riverside Housing",
+        "partner": "Enterprise BI",
+        "industry": "Real Estate",
+        "region": "EMEA"
+      },
+      "challenge": "Riverside Housing, a UK charitable housing association managing more than 75,000 homes, previously coordinated much of its planning through Excel. As more users and increasingly detailed inputs joined the process, that approach became impossible to manage. Riverside needed a controlled way to collect bottom-up plans from cost-center owners, protect salary-level data and apply regulated rent rules without turning each planning cycle into a manual reconciliation exercise.",
+      "solution": [
+        "Riverside built a cloud deployment around IBM Planning Analytics, with its TM1 multidimensional database and calculation engine at the center, running on IBM Cloud",
+        "The architecture has three domains: enterprise data sources and integration, planning and calculation, and reporting and business consumption, with a shared security and governance layer beneath all three",
+        "Oracle data moves through Snowflake and connects to Planning Analytics through ODBC; controlled flat files carry property, rent, payroll, service-charge and asset data, and results can be exported back to Snowflake, Oracle or flat files",
+        "Planning Analytics Workspace provides the controlled planning interface, with structured templates for budget holders and role-based access that restricts sensitive salary data",
+        "IBM Cognos Analytics Cloud provides parameter-driven, multi-page enterprise reporting for finance, rents, payroll and decision-makers",
+        "IBM partner Enterprise BI implemented the complex TM1 rules and transferred the knowledge to Riverside, reducing long-term dependence on external specialists"
+      ],
+      "key_outcomes": [
+        "The implementation grew from roughly 40 users to 250 while retaining one calculation source",
+        "Planning expanded beyond high-level financial planning into regulated rent setting for 75,000 homes, payroll allocation, service charges and scenario modelling",
+        "About 250 budget holders enter detailed cost assumptions, and finance can see budget-holder changes as they arrive and resolve issues before they reach a board report",
+        "Payroll allocation during forecasting removes manual accounting adjustments at month end",
+        "Reusing one governed architecture across finance, rents and payroll lowers total cost of ownership compared with separate data collections, formula sets, access controls and reporting processes"
+      ],
+      "business_impact": "One governed data and calculation foundation lets Riverside plan faster, with lower operating effort and a more scalable planning environment. For customers, it supports charges that teams can review earlier, explain more clearly and trace back to governed data and calculation rules, including service-charge consultation letters sent before services begin."
+    },
+    "themes": [
+      "Financial Planning and Analysis",
+      "Governed Planning",
+      "Regulated Rent Setting",
+      "Scalable Enterprise Planning",
+      "Spreadsheet Replacement",
+      "Payroll and Cost Allocation",
+      "Scenario Modelling"
+    ],
+    "personas": [
+      "CFO",
+      "Finance Leader",
+      "Head of Financial Planning",
+      "FP&A Analyst",
+      "Rents Manager",
+      "Payroll Manager",
+      "Budget Holder"
+    ],
+    "businessFunctions": [
+      "Finance",
+      "Financial Planning and Analysis",
+      "Rents",
+      "Payroll",
+      "Budgeting and Forecasting",
+      "IT"
+    ],
+    "outcomes": [
+      "Planning users grew from roughly 40 to 250 on one calculation source",
+      "Regulated rent setting for 75,000 homes with an audit trail",
+      "Automated payroll allocation removing manual month-end corrections",
+      "Faster feedback loops between finance and about 250 budget holders",
+      "Lower total cost of ownership by reusing one governed foundation across planning processes"
+    ],
+    "useCases": [
+      "Bottom-up budgeting and monthly forecasting with about 250 budget holders",
+      "Regulated rent setting at property level with an audit trail",
+      "Payroll allocation across cost centers during forecasting",
+      "Service-charge setting and consultation letters before services begin",
+      "Scenario modelling and rent-convergence modelling",
+      "Parameter-driven enterprise reporting with Cognos Analytics Cloud"
+    ],
+    "technologies": [
+      "IBM Planning Analytics",
+      "TM1",
+      "Planning Analytics Workspace",
+      "IBM Cognos Analytics Cloud",
+      "IBM Cloud",
+      "Snowflake",
+      "Oracle",
+      "ODBC",
+      "flat files"
+    ],
+    "proofPoints": [
+      "Users grew from roughly 40 to 250 on one calculation source",
+      "Regulated rent setting for more than 75,000 homes with an audit trail",
+      "About 250 budget holders enter detailed cost assumptions",
+      "Planning expanded from financial planning into rents, payroll, service charges and scenario modelling on one reused foundation"
+    ],
+    "searchAliases": [
+      "Riverside Housing",
+      "Riverside",
+      "Riverside Group",
+      "IBM Planning Analytics",
+      "Planning Analytics",
+      "TM1",
+      "Cognos Analytics",
+      "housing association",
+      "social housing",
+      "rent setting",
+      "service charges",
+      "Enterprise BI",
+      "Colin Evans",
+      "Ayushi Jain",
+      "United Kingdom",
+      "UK"
+    ],
+    "salesMotions": [
+      "IBM Planning Analytics replacing Excel-based planning",
+      "Governed enterprise planning for finance and operations",
+      "Planning Analytics with Cognos Analytics reporting",
+      "IBM Planning Analytics partner-led implementation"
+    ],
+    "industryTags": [
+      "Real Estate",
+      "Housing",
+      "Social Housing",
+      "Public and Not-for-Profit"
+    ],
+    "precisionSearchTerms": "Riverside Housing UK charitable housing association 75,000 homes IBM Planning Analytics TM1 multidimensional database calculation engine Planning Analytics Workspace IBM Cognos Analytics Cloud IBM Cloud Excel replacement budgeting monthly forecasting 250 budget holders regulated rent setting audit trail payroll allocation month-end corrections service charges consultation letters scenario modelling rent convergence 40 users 250 users Oracle Snowflake ODBC flat files security governance layer role-based access salary data cost-center accountability Enterprise BI Colin Evans Ayushi Jain total cost of ownership",
+    "searchIntents": [
+      "Financial Planning",
+      "IBM Planning Analytics",
+      "Governed Planning",
+      "Regulated Rent Setting",
+      "Budgeting and Forecasting",
+      "Real Estate",
+      "Housing"
+    ],
+    "executiveSummary": "Riverside Housing, a UK charitable housing association managing more than 75,000 homes, replaced Excel-based planning with a governed IBM Planning Analytics model on IBM Cloud, growing from roughly 40 users to 250 and extending into regulated rent setting, payroll allocation, service charges and scenario modelling.",
+    "businessChallenge": "Excel-based planning became impossible to manage as users and inputs grew, and Riverside needed controlled bottom-up planning, protected salary data and regulated rent rules without manual reconciliation each cycle.",
+    "businessOutcome": "Riverside scaled from roughly 40 to 250 planning users on one governed calculation foundation, supporting regulated rent setting for 75,000 homes, payroll allocation and service charges with lower operating effort.",
+    "searchText": "Riverside Housing UK housing association 75,000 homes IBM Planning Analytics TM1 Planning Analytics Workspace Cognos Analytics Cloud IBM Cloud Excel budgeting forecasting 250 budget holders regulated rent setting audit trail payroll allocation service charges consultation letters scenario modelling rent convergence 40 to 250 users Oracle Snowflake ODBC Enterprise BI Colin Evans Ayushi Jain",
+    "region": "EMEA",
+    "story_type": "customer story",
+    "country": "United Kingdom"
+  },
+  {
+    "id": 68,
+    "publishedDate": "Nov 19, 2026",
+    "date": "2026-11-19",
+    "publishDate": "2026-11-19",
+    "title": "How Hemut connects fleet operations and AI with IBM Confluent",
+    "company": "Hemut",
+    "industry": [
+      "Transportation",
+      "Logistics"
+    ],
+    "primaryProduct": "IBM Confluent",
+    "primaryIBMProduct": "IBM Confluent",
+    "products": [
+      "IBM Confluent"
+    ],
+    "otherIBMProducts": [],
+    "description": "IBM Confluent helped Hemut, an AI-native operating system for carriers and brokers, connect live truck fleet data with AI and automated workflows, giving dispatchers current information, helping drivers get paid faster and reducing paperwork, with more than 500 million telematics events carried and no events sent to dead-letter queues.",
+    "articleUrl": "https://www.ibm.com/new/product-blog/how-hemut-connects-fleet-operations-and-ai-with-ibm-confluent",
+    "url": "https://www.ibm.com/new/product-blog/how-hemut-connects-fleet-operations-and-ai-with-ibm-confluent",
+    "storyUrl": "https://www.ibm.com/new/product-blog/how-hemut-connects-fleet-operations-and-ai-with-ibm-confluent",
+    "blogUrl": "https://www.ibm.com/new/product-blog/how-hemut-connects-fleet-operations-and-ai-with-ibm-confluent",
+    "videoUrl": null,
+    "hasVideo": false,
+    "heroImage": "https://assets.ibm.com/is/image/ibm/adobestock_167119668:5x2?dpr=on%2C1.5&wid=1280&hei=512",
+    "architectureImage": "https://assets.ibm.com/adobe/assets/urn:aaid:aem:25894c0f-49e8-413f-9b73-ded7a3813adc/as/hemut-fleet-telemetry-architecture.png?fmt=png-alpha&dpr=on%2C1.5&width=1280",
+    "tags": [
+      "IBM Confluent",
+      "Confluent Cloud",
+      "Apache Kafka",
+      "Apache Flink",
+      "Schema Registry",
+      "data contracts",
+      "Tableflow",
+      "Apache Iceberg",
+      "data streaming",
+      "event streaming",
+      "real-time data",
+      "telematics",
+      "ELD",
+      "fleet management",
+      "trucking",
+      "freight",
+      "TMS",
+      "ERP",
+      "AI voice agents",
+      "AI agents",
+      "geofencing",
+      "dead-letter queue",
+      "Hemut",
+      "Hemut Command",
+      "Fresno",
+      "California",
+      "startup"
+    ],
+    "summary": {
+      "headline": "Hemut gives AI agents and automated workflows a live view of the fleet with IBM Confluent",
+      "match": {
+        "customer": "Hemut",
+        "partner": null,
+        "industry": "Transportation",
+        "region": "AMER"
+      },
+      "challenge": "Small businesses hauling freight often run on thin margins, with back offices working nights and weekends on paperwork, billing and dispatch. Fragmented systems make that work harder: a delivery, vehicle fault or payment can take too long to reach the people and applications that need it. Hemut’s voice agents and automations need a real-time view of each fleet, and nightly batch updates leave those workflows acting on yesterday’s information.",
+      "solution": [
+        "Fresno, Calif.-based Hemut built an AI-native operating system for carriers and brokers that combines ERP with a transportation management system (TMS); AI voice agents answer calls by using live fleet data",
+        "Hemut joined Confluent’s data streaming AI accelerator in February 2026 and put its Confluent Cloud foundation into production in March; managed Apache Kafka gave a lean engineering team a central pipeline without a dedicated streaming operations team",
+        "ELD and telematics providers feed the platform through webhooks and a 60-second polling path, and Hemut Command adds loads, stops and assignments; events are keyed by truck and Schema Registry enforces data contracts at write",
+        "An append-only raw event log supports replay and rebuilding state, with a rolling month of data retained",
+        "Three Apache Flink jobs detect geofence entry, exit and dwell, join engine faults to location and time, and maintain the latest position per truck, publishing derived.stop_events, derived.fault_events and a compacted derived.latest_location topic",
+        "Reporting, dispatcher and customer alerts and a live fleet map consume those derived topics independently"
+      ],
+      "key_outcomes": [
+        "More than 500 million telematics events carried since the streams went live in mid-June, with no events sent to dead-letter queues",
+        "Position updates reach the services that need them in roughly 100 milliseconds",
+        "Telematics providers were onboarded and data formats evolved with zero downtime and no broken downstream consumers; the location format has gone through three versions",
+        "One fleet saved USD 150,000 in annual fuel costs through real-time monitoring and optimization of vehicle speeds",
+        "At one of Hemut’s largest deployments, an assessment across eight core workflows identified roughly 37,000 hours of annual manual work (about USD 1.3 million in labor costs) for automation; this is work identified rather than a measured annual saving, and the carrier’s full technology stack went live in two days"
+      ],
+      "business_impact": "A shared, governed event foundation lets one lean engineering team support voice agents, automated settlements and invoicing, alerts and a live fleet map from the same incoming data, without every new use case starting with a separate data pipeline. For dispatchers, drivers and customers it means less time chasing updates and paperwork."
+    },
+    "themes": [
+      "Real-Time Data Streaming",
+      "Event-Driven Architecture",
+      "AI Agents and Automation",
+      "Fleet and Logistics Operations",
+      "Data Contracts and Schema Governance",
+      "Operational Efficiency",
+      "Startup Scale"
+    ],
+    "personas": [
+      "CTO",
+      "Chief Data Officer",
+      "Data Architect",
+      "Data Engineer",
+      "Engineering Leader",
+      "Fleet Operations Leader",
+      "Technical Founder"
+    ],
+    "businessFunctions": [
+      "Engineering",
+      "Data Engineering",
+      "Fleet Operations",
+      "Dispatch",
+      "Accounting and Back Office"
+    ],
+    "outcomes": [
+      "More than 500 million telematics events carried with no events sent to dead-letter queues",
+      "Position updates delivered to downstream services in roughly 100 milliseconds",
+      "Telematics providers onboarded and formats evolved with zero downtime and no broken downstream consumers",
+      "One fleet saved USD 150,000 in annual fuel costs through real-time speed monitoring and optimization",
+      "Roughly 37,000 hours of annual manual work (about USD 1.3 million in labor costs) identified for automation at one large deployment; full technology stack live in two days"
+    ],
+    "useCases": [
+      "Real-time truck location, speed and engine fault streaming from ELD and telematics providers",
+      "Geofence entry, exit and dwell-time detection for stops",
+      "Engine faults enriched with location context for dispatcher and customer alerts",
+      "Latest-position view per truck for a live fleet map",
+      "Live fleet data for AI voice agents, settlements and invoicing",
+      "Event replay to rerun improved predictive-maintenance models against real fleet activity"
+    ],
+    "technologies": [
+      "IBM Confluent",
+      "Confluent Cloud",
+      "Apache Kafka",
+      "Schema Registry",
+      "Apache Flink",
+      "Tableflow",
+      "Apache Iceberg",
+      "ELD and telematics webhooks",
+      "Hemut Command"
+    ],
+    "proofPoints": [
+      "More than 500 million telematics events carried since mid-June, with no events sent to dead-letter queues",
+      "Roughly 100 millisecond delivery time for position updates",
+      "Location format evolved through three versions without breaking consuming services",
+      "One fleet saved USD 150,000 in annual fuel costs",
+      "Carrier full technology stack live in two days, run alongside existing software"
+    ],
+    "searchAliases": [
+      "Hemut",
+      "Hemut Command",
+      "Hemi",
+      "IBM Confluent",
+      "Confluent Cloud",
+      "Confluent",
+      "Kafka",
+      "Flink",
+      "Tableflow",
+      "Schema Registry",
+      "telematics",
+      "ELD",
+      "fleet",
+      "trucking",
+      "freight",
+      "Internet of Freight",
+      "Fresno",
+      "Pranav Guda",
+      "Tim Graczewski"
+    ],
+    "salesMotions": [
+      "IBM Confluent real-time data streaming proof point",
+      "Event-driven architecture for AI agents",
+      "IBM Confluent for Startups",
+      "Streaming data foundation for logistics and fleet operations"
+    ],
+    "industryTags": [
+      "Transportation",
+      "Logistics",
+      "Trucking",
+      "Freight"
+    ],
+    "precisionSearchTerms": "Hemut Fresno California AI-native operating system carriers brokers ERP TMS transportation management system AI voice agents IBM Confluent Confluent Cloud Apache Kafka Apache Flink Schema Registry data contracts Tableflow Apache Iceberg stream house telematics ELD electronic logging device webhooks polling 60 seconds Hemut Command telematics.location telematics.speed telematics.faults derived.stop_events derived.fault_events derived.latest_location compacted topic append-only raw event log replay rolling month geofence dwell time keyed join latest position per truck dead-letter queue 500 million telematics events 100 milliseconds three versions zero downtime USD 150,000 fuel costs 37,000 hours USD 1.3 million labor eight core workflows two days Hemi real-time context engine Internet of Freight Pranav Guda Tim Graczewski data streaming AI accelerator",
+    "searchIntents": [
+      "Real-Time Data Streaming",
+      "IBM Confluent",
+      "Event-Driven Architecture",
+      "AI Agents",
+      "Fleet Operations",
+      "Transportation",
+      "Logistics"
+    ],
+    "executiveSummary": "Hemut, a Fresno, Calif.-based AI-native operating system for carriers and brokers, uses IBM Confluent Cloud to connect live truck telemetry with AI voice agents and automated workflows, carrying more than 500 million telematics events with no events sent to dead-letter queues and delivering position updates in roughly 100 milliseconds.",
+    "businessChallenge": "Fleets run on thin margins with fragmented systems, and nightly batch updates leave voice agents and automated workflows acting on yesterday’s information.",
+    "businessOutcome": "Hemut carried more than 500 million telematics events with no events sent to dead-letter queues, onboarded providers and evolved formats with zero downtime, and one fleet saved USD 150,000 in annual fuel costs.",
+    "searchText": "Hemut Fresno California trucking freight fleet carriers brokers AI-native operating system ERP TMS AI voice agents IBM Confluent Confluent Cloud Kafka Flink Schema Registry data contracts Tableflow Iceberg telematics ELD real-time streaming dispatcher alerts live fleet map geofence dwell fault location 500 million events dead-letter queues 100 milliseconds USD 150,000 fuel 37,000 hours eight workflows two days Internet of Freight Hemi Pranav Guda Tim Graczewski",
+    "region": "AMER",
+    "story_type": "customer story",
+    "country": "United States"
+  },
+  {
     "id": 67,
     "publishedDate": "Nov 13, 2026",
     "date": "2026-11-13",
