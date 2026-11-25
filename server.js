@@ -26,8 +26,9 @@ const https  = require('https');
 const fs     = require('fs');
 const path   = require('path');
 const url    = require('url');
-const { makeCitKey, resolveCitations } = require('./lib/citations');
+const { makeCitKey, resolveCitations, ensureCitation } = require('./lib/citations');
 const { rankProofPoints } = require('./lib/statistics');
+const { detectCategoryListingQuery, formatListingAnswer, detectCountQuery, formatCountAnswer, detectNamedComparison } = require('./lib/listing');
 const { detectTopicQuery, formatTopicAnswer, topicStories } = require('./lib/topics');
 const { resolveConversationScope, chunkProjectLabel, namedCompanyStoryIds, scopeForProjects, explicitProjectsIn } = require('./lib/conversation');
 const { buildClipIndex, pickClip, clipGate } = require('./lib/proofclips');
@@ -607,6 +608,18 @@ function scoreStory(story, terms) {
     score += ((textHigh.match(rx) || []).length) * 3;
   }
 
+  // Phrase bonus: consecutive query terms (stop words removed) that appear
+  // consecutively in the title, headline outcome or outcomes get a small boost, so
+  // "document review ... hours to minutes" favours the story that says exactly that.
+  const phraseText = [story.title, story.businessOutcome, (story.outcomes || []).join(' ')]
+    .join(' ').toLowerCase().replace(/[^a-z0-9%$.\s-]/g, ' ').split(/\s+/)
+    .filter(w => w && !STOP_WORDS.has(w)).join(' ');
+  for (let i = 0; i + 1 < terms.length; i++) {
+    const a = terms[i], b = terms[i + 1];
+    if (!a || !b || STOP_WORDS.has(a) || STOP_WORDS.has(b)) continue;
+    if (phraseText.includes(a + ' ' + b)) score += 4;
+  }
+
   // Company name exact-match bonus: if any query term matches the story's company
   // name (whole word), apply a large bonus so specific "tell me about Company X"
   // queries always surface that company ahead of broad platform stories.
@@ -733,12 +746,23 @@ async function retrieveHybrid(query, k, scope) {
     return b.test(query);
   });
 
-  const combined = candidateStories.map(s => {
+  const baseScore = s => {
     const vec = vecNorm ? vecNorm[s.id] || 0 : 0;
     const kw  = kwNorm[s.id] || 0;
     // A story awaiting embeddings must retain its full keyword score.
     const alpha = vecNorm && vecNorm[s.id] != null ? ALPHA : 0;
-    let score = alpha * vec + (1 - alpha) * kw;
+    return alpha * vec + (1 - alpha) * kw;
+  };
+  const baseMax = candidateStories.reduce((m, s) => Math.max(m, baseScore(s)), 0);
+  // Recency and proof-clip boosts are tie-breakers: they only apply to stories
+  // that are already reasonably relevant (within 15% of the best baseline score), so an
+  // unrelated recent / clipped story cannot leak into the sources.
+  const MIN_BOOST_RELEVANCE = 0.85;
+
+  const combined = candidateStories.map(s => {
+    const base = baseScore(s);
+    const relevantEnough = base >= baseMax * MIN_BOOST_RELEVANCE;
+    let score = base;
     // Domain boost: matching region/industry gets a configurable multiplier (default ×1.3)
     const matchedBoost = activeBoosts.find(b => b.boost(s));
     if (matchedBoost) score *= (matchedBoost.multiplier || 1.3);
@@ -748,12 +772,12 @@ async function retrieveHybrid(query, k, scope) {
     // P1b: Recent-story boost — stories published in the last 90 days get
     // a 1.25× multiplier so freshly-published stories without corpus embeddings
     // still surface competitively against older stories with rich vector scores.
-    if (isRecent(s)) score *= 1.25;
+    if (relevantEnough && isRecent(s)) score *= 1.25;
     // P1c: Proof-clip boost — stories with a verified customer endorsement clip
     // get a 1.2× multiplier so they surface preferentially for generic queries.
     // Conservative multiplier: relevance signals still dominate; this only tips
     // the balance when two stories are comparably scored for the query.
-    if (CLIPS_BY_STORY.has(s.id)) score *= 1.2;
+    if (relevantEnough && CLIPS_BY_STORY.has(s.id)) score *= 1.2;
     return { story: s, score };
   });
   combined.sort((a, b) => b.score - a.score);
@@ -1289,7 +1313,10 @@ const server = http.createServer(async (req, res) => {
     }
 
     // ── P1a: Multi-story disambiguation (same company, multiple stories) ──
-    const multiMatch = activeScope ? null : detectMultiStoryQuery(query);
+    // "Compare Migrato and Novacomp": every named customer must be present, so a
+    // multi-customer comparison is resolved before the single-company check.
+    const multiMatch = activeScope ? null
+      : (detectNamedComparison(query, STORIES) || detectMultiStoryQuery(query));
     if (multiMatch) {
       // Build a tailored comparison prompt and return directly
       const citeLines = multiMatch.map((s, i) => {
@@ -1305,7 +1332,7 @@ const server = http.createServer(async (req, res) => {
 
       const comparisonPrompt = [
         { role: 'system', content: SYSTEM_PROMPT },
-        { role: 'user',   content: `Story data (multiple stories for the same company — newest first):\n${citeLines}\n\nQuestion: ${query}` }
+        { role: 'user',   content: `Story data (every story for the customer(s) named in the question — cover each customer):\n${citeLines}\n\nQuestion: ${query}` }
       ];
 
       let answer;
@@ -1342,8 +1369,44 @@ const server = http.createServer(async (req, res) => {
       }, cors);
     }
 
+    // ── P2a-0: Library total ("how many customer stories do you have?") ───
+    // Counted from the story data; retrieval only sees a handful of stories.
+    const countMatch = activeScope ? null : detectCountQuery(query, STORIES);
+    if (countMatch) {
+      return send(res, 200, {
+        answer:         formatCountAnswer(countMatch),
+        sources:        [],
+        proof_clips:    [],
+        answer_mode:    'library_count',
+        retrieval_mode: 'library_scan',
+        story_count:    STORIES.length
+      }, cors);
+    }
+
     // ── P2a: Product / theme enumeration ──────────────────────────────────
-    const enumMatch = activeScope ? null : (detectProductEnumerationQuery(query) || detectLocationEnumerationQuery(query));
+    const enumMatch = activeScope ? null
+      : (detectProductEnumerationQuery(query) || detectCategoryListingQuery(query, STORIES) || detectLocationEnumerationQuery(query));
+    if (enumMatch && enumMatch.criteria) {
+      // Industry / region / theme / product listing: the full list is built in code
+      // (a model would truncate long lists and could drop customers).
+      const listAnswer = formatListingAnswer(enumMatch, makeCitKey);
+      const listStories = enumMatch.companies.flatMap(g => g.stories);
+      const listCit = resolveCitations(listAnswer, listStories);
+      return send(res, 200, {
+        answer:         listCit.answer,
+        sources:        listCit.reorderedStories.map((s, i) => ({
+          id: s.id, ref: `S${i+1}`, company: s.company,
+          industry: Array.isArray(s.industry) ? s.industry.join(' / ') : (s.industry || ''),
+          region: s.region,
+          url: s.articleUrl || s.url || '',
+          story_id: s.id
+        })),
+        proof_clips:    [],
+        answer_mode:    'category_listing',
+        retrieval_mode: 'metadata_filter',
+        story_count:    STORIES.length
+      }, cors);
+    }
     if (enumMatch) {
       const { productKey, stories: enumStories, companies: enumCompanies } = enumMatch;
       // Every matching story is passed through; the counts below are computed from
@@ -1606,6 +1669,10 @@ const server = http.createServer(async (req, res) => {
     // Known mis-stated metric: California DMV is a 75% shorter discovery phase, not "85% faster".
     answer = correctKnownMetrics(answer, new Set(topStories.map(s => s.id)));
 
+    // Every grounded answer must carry at least one [S#] citation. The model
+    // occasionally omits them, so attach [S1] deterministically when none is present.
+    if (usedWatsonx) answer = ensureCitation(answer, reorderedStories);
+
     const sources = reorderedStories.map((s, i) => ({
       id:       s.id,
       ref:      `S${i + 1}`,
@@ -1697,4 +1764,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { detectProductEnumerationQuery, detectLocationEnumerationQuery, detectStatisticsQuery };
+module.exports = { detectProductEnumerationQuery, detectLocationEnumerationQuery, detectStatisticsQuery, retrieveHybrid, scoreStory };
