@@ -635,6 +635,25 @@ function scoreStory(story, terms) {
   return score;
 }
 
+// Use cases where a story must literally mention the phrase to count as an example.
+const USE_CASES = [
+  { query: /\b(help ?desk|service desk|it support)\b/i, text: /\b(help ?desk|service desk|it support|it help)\b/i },
+];
+
+/** Ids of customer stories that mention the use case the query names, or null when
+ *  the query names none or nothing mentions it (then retrieval is left unchanged). */
+function useCaseStoryIds(query, pool) {
+  const uc = USE_CASES.find(u => u.query.test(query));
+  if (!uc) return null;
+  const chunkText = {};
+  for (const c of CORPUS) chunkText[c.storyId] = (chunkText[c.storyId] || '') + ' ' + c.text;
+  const ids = new Set(pool
+    .filter(s => (s.story_type || '').toLowerCase().trim() !== 'rollup / insight' && !/^IBM\s/i.test(s.company || ''))
+    .filter(s => uc.text.test(JSON.stringify(s) + ' ' + (chunkText[s.id] || '')))
+    .map(s => s.id));
+  return ids.size ? ids : null;
+}
+
 /**
  * Unified hybrid retrieval.
  *
@@ -685,6 +704,13 @@ async function retrieveHybrid(query, k, scope) {
       if (filtered.length >= 2) { candidateStories = filtered; }
       break;
     }
+  }
+
+  // Specific use case named (e.g. "help desk"): only customer stories that actually
+  // mention it qualify, so a broad product match (Orchestrate) cannot pad the answer.
+  if (!scope && !namedScope) {
+    const useCaseIds = useCaseStoryIds(query, candidateStories);
+    if (useCaseIds) candidateStories = candidateStories.filter(s => useCaseIds.has(s.id));
   }
 
   // Build a storyId → story map once

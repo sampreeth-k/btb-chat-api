@@ -136,6 +136,14 @@ test('a strong keyword match survives a vector leg that prefers another story', 
 
 
 
+test('a named use case (help desk) only returns stories that mention it', async () => {
+  const r = await retrieveHybrid('Which customers use watsonx Orchestrate for IT support or help desk?', 5);
+  const names = r.stories.map(s => s.company);
+  assert(names.includes('UNACEM') && names.includes('Thunai'), names.join(', '));
+  assert(!names.includes('Spark Compass') && !names.includes('Knockri'), names.join(', '));
+  assert(!names.some(n => /crushbank/i.test(n)), names.join(', '));
+});
+
 test('recency / proof-clip boosts do not pull unrelated stories into results', async () => {
   const r = await retrieveHybrid('Which customers use HashiCorp Terraform for infrastructure automation?', 5);
   const names = r.stories.map(s => s.company);
