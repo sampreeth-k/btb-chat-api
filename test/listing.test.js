@@ -122,6 +122,19 @@ test('retrieval returns Fogel Law Group first for that question', async () => {
   const r = await retrieveHybrid('Which story shows document review going from hours to minutes?', 5);
   assert.strictEqual(r.stories[0].id, 45, r.stories.map(s => s.company).join(', '));
 });
+test('a strong keyword match survives a vector leg that prefers another story', async () => {
+  const corpus = require('../corpus.json');
+  const chunks = Array.isArray(corpus) ? corpus : corpus.chunks;
+  const other = STORIES.find(s => /Claims Connection/i.test(s.company));
+  const decoy = chunks.find(c => c.storyId === other.id);
+  retrieveHybrid.embedOverride = async () => decoy.embedding;   // vector leg points at the wrong story
+  try {
+    const r = await retrieveHybrid('Which story shows document review going from hours to minutes?', 5);
+    assert(r.stories.slice(0, 2).some(s => s.id === 45), r.stories.map(s => s.company).join(', '));
+  } finally { delete retrieveHybrid.embedOverride; }
+});
+
+
 
 test('recency / proof-clip boosts do not pull unrelated stories into results', async () => {
   const r = await retrieveHybrid('Which customers use HashiCorp Terraform for infrastructure automation?', 5);

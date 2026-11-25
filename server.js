@@ -706,7 +706,7 @@ async function retrieveHybrid(query, k, scope) {
   let queryVec = null;
   if (CORPUS.length > 0) {
     try {
-      queryVec = await embedQuery(query); // embedded once, reused below
+      queryVec = await (retrieveHybrid.embedOverride || embedQuery)(query); // embedded once, reused below
       // Best chunk score per story — use a plain object with string keys
       const vecRaw = {};
       for (const chunk of CORPUS) {
@@ -746,13 +746,22 @@ async function retrieveHybrid(query, k, scope) {
     return b.test(query);
   });
 
-  const baseScore = s => {
+  const blendedScore = s => {
     const vec = vecNorm ? vecNorm[s.id] || 0 : 0;
     const kw  = kwNorm[s.id] || 0;
     // A story awaiting embeddings must retain its full keyword score.
     const alpha = vecNorm && vecNorm[s.id] != null ? ALPHA : 0;
     return alpha * vec + (1 - alpha) * kw;
   };
+  // Keyword-dominant leader: when one story's keyword score is at least 1.1x the
+  // runner-up (exact title/phrase match), a weak vector score (e.g. a story with a
+  // single corpus chunk) must not push it out; it is ranked first after the boosts.
+  let kwLeader = null;
+  if (vecNorm) {
+    const ranked = candidateStories.map(s => [s, kwRaw[s.id] || 0]).sort((a, b) => b[1] - a[1]);
+    if (ranked.length > 1 && ranked[0][1] > 0 && ranked[0][1] >= 1.1 * ranked[1][1]) kwLeader = ranked[0][0];
+  }
+  const baseScore = blendedScore;
   const baseMax = candidateStories.reduce((m, s) => Math.max(m, baseScore(s)), 0);
   // Recency and proof-clip boosts are tie-breakers: they only apply to stories
   // that are already reasonably relevant (within 15% of the best baseline score), so an
@@ -780,6 +789,13 @@ async function retrieveHybrid(query, k, scope) {
     if (relevantEnough && CLIPS_BY_STORY.has(s.id)) score *= 1.2;
     return { story: s, score };
   });
+  // A keyword-dominant leader (exact title/phrase match) ranks first even if the
+  // vector leg or the tie-breaker boosts favour another story.
+  if (kwLeader) {
+    const lead = combined.find(c => c.story.id === kwLeader.id);
+    const others = combined.filter(c => c !== lead).reduce((m, c) => Math.max(m, c.score), 0);
+    if (lead && lead.score <= others) lead.score = others * 1.01;
+  }
   combined.sort((a, b) => b.score - a.score);
 
   // ── Relative threshold ────────────────────────────────────────────────────
