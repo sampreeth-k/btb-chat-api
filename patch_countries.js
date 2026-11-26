@@ -6,7 +6,7 @@ const fs = require('fs');
 const countryMap = {
   1:  'Germany',           // WealthAPI — Berlin
   2:  'United States',     // Athena Intelligence — New York, NY
-  3:  'Sweden',            // Edsvaard
+  3:  'Sweden',            // Edsvard
   4:  'United States',     // Beacon Mobility — US
   5:  'Brazil',            // AXA Brazil
   6:  'United Kingdom',    // Mitie — London

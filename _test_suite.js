@@ -10,7 +10,7 @@ const VERBOSE = process.argv.includes('--verbose');
 
 // ── Ground truth ──────────────────────────────────────────────────────────────
 const APAC_COMPANIES    = ['Blue Pearl','Swan Christian Education Association','Axis Bank','Thunai','Changi General Hospital'];
-const EMEA_COMPANIES    = ['Migrato','Spark Compass','RBH Hospitality','SupPlant','Focal Systems','Cogniware','Novacomp','Novadoc','Dynamiq','RFEA','WealthAPI','Edsvaard','Mitie','Serre Chevalier','Wikimedia Deutschland','Frontkom','Zurich Insurance Group','IBM Bob'];
+const EMEA_COMPANIES    = ['Migrato','Spark Compass','RBH Hospitality','SupPlant','Focal Systems','Cogniware','Novacomp','Novadoc','Dynamiq','RFEA','WealthAPI','Edsvard','Mitie','Serre Chevalier','Wikimedia Deutschland','Frontkom','Zurich Insurance Group','IBM Bob'];
 const AMER_COMPANIES    = ['TrilliCom','Fogel Law Group','CrushBank','Claims Connection Group','US Open / USTA','Fiducia AI','Knockri','ViClinic','Brighthive','FlexiVan','Avid Solutions','California DMV','Mitsubishi Motors North America','LifeBridge','General Assembly','Lumenore','MyLua Health','Athena Intelligence','AXA Brazil','Bud Financial','Bay Point Advisors','UNACEM','Beacon Mobility','Airy','Careerforce Pro','Shorthills AI','The Wave Group','Busie'];
 const NOT_IBM_COMPANIES = ['Google','Microsoft','Salesforce','OpenAI','AWS','Amazon','Meta','Apple'];
 

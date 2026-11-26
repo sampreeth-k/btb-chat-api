@@ -67,7 +67,7 @@ const TRANSCRIPT_MAP = [
   { match: 'gen ai travel assistant',                           storyId: 13 },  // Frontkom
   { match: 'maternal healthcare',                               storyId: 7  },  // MyLua Health
   { match: 'us open fan experience',                            storyId: 25 },  // USTA
-  { match: 'real estate contract analysis',                     storyId: 3  },  // Edsvaard
+  { match: 'real estate contract analysis',                     storyId: 3  },  // Edsvard
   { match: 'iot & data analytics power global supply chains',   storyId: 32 },  // SupPlant
   { match: 'iot  data analytics power global supply chains',    storyId: 32 },  // SupPlant (& → space)
   { match: 'rag and ai automation transform secure document',   storyId: 12 },  // Bay Point Advisors

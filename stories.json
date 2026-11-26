@@ -9291,7 +9291,7 @@
     "id": 3,
     "publishedDate": "2026-03-11",
     "title": "Making Sense of Unstructured Real Estate Data",
-    "company": "Edsvaard",
+    "company": "Edsvard",
     "industry": [
       "Real Estate",
       "PropTech"
@@ -9299,7 +9299,7 @@
     "products": [
       "IBM watsonx.data"
     ],
-    "description": "Edsvaard makes sense of unstructured real estate data with IBM Cloud and watsonx.data.",
+    "description": "Edsvard makes sense of unstructured real estate data with IBM Cloud and watsonx.data.",
     "articleUrl": "https://www.ibm.com/new/product-blog/how-edsvard-makes-sense-of-unstructured-real-estate-data-with-ibm-cloud-and-watsonx-data",
     "videoUrl": "https://www.youtube.com/embed/E5K6YbkeaCY",
     "tags": [
@@ -9310,23 +9310,23 @@
       "watsonx.data"
     ],
     "summary": {
-      "headline": "Edsvaard Turns Real Estate Contracts into Structured Intelligence",
+      "headline": "Edsvard Turns Real Estate Contracts into Structured Intelligence",
       "match": {
-        "customer": "Edsvaard Hallbarhet AB",
+        "customer": "Edsvard Hallbarhet AB",
         "industry": "Real Estate Technology",
         "region": "Sweden"
       },
-      "challenge": "Edsvaard needed to turn dense, inconsistent real estate contracts and related documents into structured, machine-checkable data that could surface invoice mismatches and risk-bearing clauses earlier.",
+      "challenge": "Edsvard needed to turn dense, inconsistent real estate contracts and related documents into structured, machine-checkable data that could surface invoice mismatches and risk-bearing clauses earlier.",
       "solution": [
         "IBM watsonx.data"
       ],
       "key_outcomes": [
         "Reduced manual handling by more than 90%",
-        "Helped streamline and simplify Edsvaard’s architecture",
+        "Helped streamline and simplify Edsvard’s architecture",
         "Enabled enrichment and processing without unnecessary data movement",
         "Supported deployments ranging from small document sets to larger rollouts across hundreds of thousands of documents"
       ],
-      "business_impact": "Helped Edsvaard convert contract and property-management documents into structured data for reconciliation, risk detection and operational scale."
+      "business_impact": "Helped Edsvard convert contract and property-management documents into structured data for reconciliation, risk detection and operational scale."
     },
     "primaryProduct": "IBM watsonx.data",
     "themes": [
@@ -9349,10 +9349,10 @@
     ],
     "outcomes": [
       "Reduced manual handling by more than 90%",
-      "Helped streamline and simplify Edsvaard’s architecture",
+      "Helped streamline and simplify Edsvard’s architecture",
       "Enabled enrichment and processing without unnecessary data movement",
       "Supported deployments ranging from small document sets to larger rollouts across hundreds of thousands of documents",
-      "Helped Edsvaard convert contract and property-management documents into structured data for reconciliation, risk detection and operational scale."
+      "Helped Edsvard convert contract and property-management documents into structured data for reconciliation, risk detection and operational scale."
     ],
     "useCases": [
       "Data foundation for AI",
@@ -9371,7 +9371,7 @@
       "real estate",
       "AI",
       "watsonx.data",
-      "Edsvaard",
+      "Edsvard",
       "IBM watsonx.data"
     ],
     "salesMotions": [
@@ -9384,8 +9384,8 @@
     "industryTags": [
       "Real Estate / PropTech"
     ],
-    "searchText": "Making Sense of Unstructured Real Estate Data Edsvaard Real Estate / PropTech Edsvaard makes sense of unstructured real estate data with IBM Cloud and watsonx.data. IBM watsonx.data IBM watsonx.data watsonx data real estate AI watsonx.data Data Modernization AI-ready Data Real-time Analytics Hybrid Cloud Cloud Scale Cloud Architecture CDO Data Leader Data Engineer CIO Data and Analytics Platform Engineering Reduced manual handling by more than 90% Helped streamline and simplify Edsvaard’s architecture Enabled enrichment and processing without unnecessary data movement Supported deployments ranging from small document sets to larger rollouts across hundreds of thousands of documents Helped Edsvaard convert contract and property-management documents into structured data for reconciliation, risk detection and operational scale. Data foundation for AI Analytics modernization IBM watsonx.data IBM Cloud Reduced manual handling by more than 90% watsonx data real estate AI watsonx.data Edsvaard IBM watsonx.data Customer proof Executive story Sales enablement Quantified business outcome Industry relevance Real Estate / PropTech {\"headline\": \"Edsvaard Turns Real Estate Contracts into Structured Intelligence\", \"match\": {\"customer\": \"Edsvaard Hallbarhet AB\", \"industry\": \"Real Estate Technology\", \"region\": \"Sweden\"}, \"challenge\": \"Edsvaard needed to turn dense, inconsistent real estate contracts and related documents into structured, machine-checkable data that could surface invoice mismatches and risk-bearing clauses earlier.\", \"solution\": [\"IBM watsonx.data\"], \"key_outcomes\": [\"Reduced manual handling by more than 90%\", \"Helped streamline and simplify Edsvaard’s architecture\", \"Enabled enrichment and processing without unnecessary data movement\", \"Supported deployments ranging from small document sets to larger rollouts across hundreds of thousands of documents\"], \"business_impact\": \"Helped Edsvaard convert contract and property-management documents into structured data for reconciliation, risk detection and operational scale.\"}",
-    "precisionSearchTerms": "watsonx.data data integration no etl data modernization analytics Edsvaard Making Sense of Unstructured Real Estate Data Real Estate / PropTech IBM watsonx.data Data Modernization AI-ready Data Real-time Analytics Hybrid Cloud Cloud Scale Cloud Architecture Data foundation for AI Analytics modernization CDO Data Leader Data Engineer CIO Data and Analytics Platform Engineering IBM Cloud",
+    "searchText": "Making Sense of Unstructured Real Estate Data Edsvard Real Estate / PropTech Edsvard makes sense of unstructured real estate data with IBM Cloud and watsonx.data. IBM watsonx.data IBM watsonx.data watsonx data real estate AI watsonx.data Data Modernization AI-ready Data Real-time Analytics Hybrid Cloud Cloud Scale Cloud Architecture CDO Data Leader Data Engineer CIO Data and Analytics Platform Engineering Reduced manual handling by more than 90% Helped streamline and simplify Edsvard’s architecture Enabled enrichment and processing without unnecessary data movement Supported deployments ranging from small document sets to larger rollouts across hundreds of thousands of documents Helped Edsvard convert contract and property-management documents into structured data for reconciliation, risk detection and operational scale. Data foundation for AI Analytics modernization IBM watsonx.data IBM Cloud Reduced manual handling by more than 90% watsonx data real estate AI watsonx.data Edsvard IBM watsonx.data Customer proof Executive story Sales enablement Quantified business outcome Industry relevance Real Estate / PropTech {\"headline\": \"Edsvard Turns Real Estate Contracts into Structured Intelligence\", \"match\": {\"customer\": \"Edsvard Hallbarhet AB\", \"industry\": \"Real Estate Technology\", \"region\": \"Sweden\"}, \"challenge\": \"Edsvard needed to turn dense, inconsistent real estate contracts and related documents into structured, machine-checkable data that could surface invoice mismatches and risk-bearing clauses earlier.\", \"solution\": [\"IBM watsonx.data\"], \"key_outcomes\": [\"Reduced manual handling by more than 90%\", \"Helped streamline and simplify Edsvard’s architecture\", \"Enabled enrichment and processing without unnecessary data movement\", \"Supported deployments ranging from small document sets to larger rollouts across hundreds of thousands of documents\"], \"business_impact\": \"Helped Edsvard convert contract and property-management documents into structured data for reconciliation, risk detection and operational scale.\"}",
+    "precisionSearchTerms": "watsonx.data data integration no etl data modernization analytics Edsvard Making Sense of Unstructured Real Estate Data Real Estate / PropTech IBM watsonx.data Data Modernization AI-ready Data Real-time Analytics Hybrid Cloud Cloud Scale Cloud Architecture Data foundation for AI Analytics modernization CDO Data Leader Data Engineer CIO Data and Analytics Platform Engineering IBM Cloud",
     "searchIntents": [
       "Data Modernization",
       "AI-ready Data"

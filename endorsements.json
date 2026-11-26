@@ -248,7 +248,7 @@
   },
   {
     "id": "edspot-watsonx-data",
-    "customer": "Edsvaard",
+    "customer": "Edsvard",
     "product": "IBM watsonx.data",
     "products": [
       "IBM watsonx.data",
@@ -266,7 +266,7 @@
     "strength": "Top clip",
     "score": 10,
     "businessOutcome": "Open integration without moving data",
-    "storyMatch": "Edsvaard",
+    "storyMatch": "Edsvard",
     "evidenceType": "video endorsement",
     "quoteStatus": "Timestamp and attribution verified; quote extracted from source transcript",
     "quoteExcerpt": "One of the very good points of watsonx.data… we can integrate… process in place… no ETL.",
@@ -1544,7 +1544,7 @@
   },
   {
     "id": "edspot-ibm-cloud",
-    "customer": "Edsvaard",
+    "customer": "Edsvard",
     "product": "IBM Cloud",
     "products": [
       "IBM Cloud"
@@ -1560,7 +1560,7 @@
     "strength": "Strong",
     "score": 8,
     "businessOutcome": "Hybrid deployment flexibility for regulated data",
-    "storyMatch": "Edsvaard",
+    "storyMatch": "Edsvard",
     "evidenceType": "video endorsement",
     "quoteStatus": "Timestamp and attribution verified; quote extracted from source transcript",
     "quoteExcerpt": "The solution is running in IBM Cloud as a service… and can also run on watsonx.data, another cloud provider, or on-prem when needed.",
@@ -1576,7 +1576,7 @@
   },
   {
     "id": "edspot-power11",
-    "customer": "Edsvaard",
+    "customer": "Edsvard",
     "product": "IBM Power",
     "products": [
       "IBM Power"
@@ -1593,7 +1593,7 @@
     "strength": "Strong",
     "score": 8,
     "businessOutcome": "Future on-prem deployment option",
-    "storyMatch": "Edsvaard",
+    "storyMatch": "Edsvard",
     "evidenceType": "video endorsement",
     "quoteStatus": "Timestamp and attribution verified; quote extracted from source transcript",
     "quoteExcerpt": "Power11… super impressive and very useful for this use case.",

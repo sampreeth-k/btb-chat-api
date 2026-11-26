@@ -141,9 +141,9 @@ const TESTS = [
     expectLLMQuote: 'IBM technology',
   },
   {
-    company: 'Edsvaard',
+    company: 'Edsvard',
     promptType: 'Product-based',
-    prompt: 'Edsvaard IBM watsonx document intelligence story',
+    prompt: 'Edsvard IBM watsonx document intelligence story',
     expectClipIn: 'we can integrate… process in place… no ETL',
     expectLLMQuote: 'ETL',
   },
