@@ -5129,5 +5129,99 @@
       ],
       "callToAction": "Read the full story at ibm.com"
     }
+  },
+  "70": {
+    "storyId": 70,
+    "style": "premium",
+    "customer": "Grambling State University",
+    "headline": "Grambling State University is building a student support assistant with IBM watsonx Orchestrate",
+    "subheadline": "Starting with 120–150 curated FAQs, with a first-year goal of a 17–18% reduction in calls and a five- to seven-point NPS increase",
+    "heroStatement": "From waiting on hold to answers in one place.",
+    "storyTheme": "A student-led digital assistant and a common orchestration layer give students faster answers and free staff for complex cases.",
+    "challengeTitle": "Customer Challenge",
+    "challenge": "At peak enrollment, four Grambling departments (admissions, housing, enrollment management and financial aid) took about 2,700 calls a day. Each has three or four staff who also help 15–20 students in person. About half of calls ask for information students can find online, while enrollment aims to grow from about 5,000 to 6,000–7,000 students.",
+    "challengeNarrative": "\"Approximately half of incoming calls concern information or documents students can find online.\"",
+    "solutionTitle": "How IBM Helped",
+    "solution": "Grambling is building a digital assistant on IBM watsonx Orchestrate, starting with about 120–150 curated FAQs shaped by student ambassadors, focus groups and surveys. A central orchestrator agent can later route to expert AI agents and connect to Ellucian Banner and Slate. As of October 2026 the project is in discovery and FAQ validation.",
+    "solutionNarrative": "Phase one: curated FAQs. Later phases: student-record integrations and outreach.",
+    "metrics": [
+      {
+        "value": "~2,700",
+        "label": "Calls a day at peak enrollment across four departments"
+      },
+      {
+        "value": "17–18%",
+        "label": "Year-one call reduction goal (30–40% possible in years two and three)"
+      },
+      {
+        "value": "5–7 pts",
+        "label": "Net promoter score increase goal"
+      },
+      {
+        "value": "120–150",
+        "label": "FAQs in the starting scope across four departments"
+      }
+    ],
+    "outcomes": [
+      "As of October 2026 the project is in discovery and FAQ validation after a proof of concept; the figures below are goals, not measured results",
+      "First-year goal of a 17–18% reduction in calls, with a possible 30–40% reduction in years two and three",
+      "Goal of a five- to seven-point increase in net promoter score (NPS)",
+      "Expand service capacity without staffing a dedicated call center",
+      "Phase one does not query student records; Ellucian Banner and Slate connections and automated outreach come in later phases"
+    ],
+    "impact": [
+      "Students and families can find submission instructions and routine guidance without repeatedly calling an office, then reach staff when a question needs individual attention.",
+      "Shifting routine information requests to self-service could protect staff time for students waiting in person and for complex cases that need individual judgment.",
+      "Starting with a bounded knowledge scope and a common orchestration layer makes expansion manageable, so Grambling can add agents, channels and university-system connections over time."
+    ],
+    "impactCards": [
+      {
+        "title": "Student-led content",
+        "body": "Student ambassadors, focus groups and surveys helped identify what students need when applying from high school and in their first 10 days on campus."
+      },
+      {
+        "title": "Humans where it matters",
+        "body": "The first assistant targets information students can find online. More complex queries and financial aid inquiries still involve staff."
+      },
+      {
+        "title": "17–18% call reduction goal",
+        "body": "Grambling’s first-year ambition is a 17–18% reduction in calls, with a possible 30–40% reduction in years two and three. These are goals, not measured results."
+      },
+      {
+        "title": "Room to grow",
+        "body": "The orchestrator design leaves room for expert agents, new channels and Banner and Slate connections, without implementing them all at once."
+      }
+    ],
+    "products": [
+      "IBM watsonx Orchestrate",
+      "IBM watsonx.ai"
+    ],
+    "industry": "Education",
+    "region": "AMER",
+    "publishedDate": "Nov 30, 2026",
+    "articleUrl": "https://www.ibm.com/new/product-blog/how-grambling-state-university-builds-support-for-students-with-ibm-watsonx-orchestrate",
+    "accentColor": "0043CE",
+    "heroImage": "https://assets.ibm.com/is/image/ibm/adobestock_600072586:5x2?dpr=on%2C1&wid=1536&hei=614",
+    "architectureImage": "https://assets.ibm.com/adobe/assets/urn:aaid:aem:e16d9f2d-6ebe-475f-9a22-39f1e2cc69b6/as/gramblingdiagramfinal.png?fmt=png-alpha&dpr=on%2C1&width=1536",
+    "architectureImageAspectRatio": "1536x804",
+    "architectureImageSourceUrl": "https://assets.ibm.com/adobe/assets/urn:aaid:aem:e16d9f2d-6ebe-475f-9a22-39f1e2cc69b6/as/gramblingdiagramfinal.png?fmt=png-alpha&dpr=on%2C1&width=1536",
+    "architectureCaption": "Grambling State University student support assistant, read left to right: users (students and staff) choose an interaction channel (telephone, embedded web chat, mobile and WhatsApp); the IBM watsonx Orchestrate orchestrator agent handles intent understanding and routing, orchestration of agents, tools and actions, grounded response generation from university knowledge, and channel response; expert AI agents (such as financial aid, IT and housing) and AI assistants (watsonx.ai foundation models) provide specialized support; phased university system connections include Ellucian Banner, workflows, documents and forms, and other campus services; the knowledge layer starts with curated FAQs (about 120–150), validated university website content and content governance. Phase 1 is the FAQ assistant without student PII, phase 2 adds integrations, and phase 3 expands to more departmental agents and authenticated assistance.",
+    "capabilityCallouts": [
+      "Orchestrator agent",
+      "Curated FAQ knowledge layer",
+      "Multi-channel entry points",
+      "Phased expert agents and integrations"
+    ],
+    "quickShare": {
+      "headline": "Grambling State University is building a student support assistant with IBM watsonx Orchestrate",
+      "bullets": [
+        "At peak enrollment, four Grambling State University departments (admissions, housing, enrollment management and financial aid) took about 2,700 calls a day, and about half of calls concern information students can find online.",
+        "The HBCU is building a digital assistant with IBM watsonx Orchestrate, starting with approximately 120–150 FAQs shaped by student ambassadors, focus groups and surveys.",
+        "The architecture centers on an orchestrator agent, with possible expert AI agents and later connections to Ellucian Banner and Slate; phase one will not query student records.",
+        "As of October 2026 the project is in discovery and FAQ validation following a proof of concept.",
+        "Goals, not measured results: a 17–18% reduction in calls in year one (possibly 30–40% in years two and three), a five- to seven-point NPS increase, and more capacity without a dedicated call center."
+      ],
+      "callToAction": "Read the full story at ibm.com"
+    }
   }
 }

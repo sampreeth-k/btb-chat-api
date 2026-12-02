@@ -1,5 +1,195 @@
 [
   {
+    "id": 70,
+    "publishedDate": "Nov 30, 2026",
+    "date": "2026-11-30",
+    "publishDate": "2026-11-30",
+    "title": "How Grambling State University builds support for students with IBM watsonx Orchestrate",
+    "company": "Grambling State University",
+    "industry": [
+      "Education",
+      "Higher Education"
+    ],
+    "primaryProduct": "IBM watsonx Orchestrate",
+    "primaryIBMProduct": "IBM watsonx Orchestrate",
+    "products": [
+      "IBM watsonx Orchestrate",
+      "IBM watsonx.ai"
+    ],
+    "otherIBMProducts": [
+      "IBM watsonx.ai"
+    ],
+    "description": "Grambling State University is building a student support assistant with IBM watsonx Orchestrate to make routine answers easy to find, starting with about 120–150 FAQs across financial aid, housing, admissions and enrollment management, with a first-year goal of a 17–18% reduction in calls (the blog headline cites 20%) and a five- to seven-point NPS increase. As of October 2026 the project is in discovery and FAQ validation after a proof of concept.",
+    "articleUrl": "https://www.ibm.com/new/product-blog/how-grambling-state-university-builds-support-for-students-with-ibm-watsonx-orchestrate",
+    "url": "https://www.ibm.com/new/product-blog/how-grambling-state-university-builds-support-for-students-with-ibm-watsonx-orchestrate",
+    "storyUrl": "https://www.ibm.com/new/product-blog/how-grambling-state-university-builds-support-for-students-with-ibm-watsonx-orchestrate",
+    "blogUrl": "https://www.ibm.com/new/product-blog/how-grambling-state-university-builds-support-for-students-with-ibm-watsonx-orchestrate",
+    "videoUrl": null,
+    "hasVideo": false,
+    "heroImage": "https://assets.ibm.com/is/image/ibm/adobestock_600072586:5x2?dpr=on%2C1&wid=1536&hei=614",
+    "architectureImage": "https://assets.ibm.com/adobe/assets/urn:aaid:aem:e16d9f2d-6ebe-475f-9a22-39f1e2cc69b6/as/gramblingdiagramfinal.png?fmt=png-alpha&dpr=on%2C1&width=1536",
+    "tags": [
+      "IBM watsonx Orchestrate",
+      "watsonx.ai",
+      "AI agents",
+      "orchestrator agent",
+      "digital assistant",
+      "student support",
+      "student support portal",
+      "FAQ",
+      "call deflection",
+      "higher education",
+      "HBCU",
+      "Grambling",
+      "Louisiana",
+      "Ellucian Banner",
+      "Slate",
+      "WhatsApp",
+      "Twilio",
+      "web chat",
+      "net promoter score",
+      "NPS",
+      "student-led design",
+      "first-generation students",
+      "financial aid",
+      "admissions",
+      "housing",
+      "enrollment management"
+    ],
+    "summary": {
+      "headline": "Grambling State University is building a student support assistant with IBM watsonx Orchestrate to make routine answers easy to find",
+      "match": {
+        "customer": "Grambling State University",
+        "partner": null,
+        "industry": "Education",
+        "region": "AMER"
+      },
+      "challenge": "During a recent peak enrollment period, four student-facing departments at Grambling State University (admissions, housing, enrollment management and financial aid) took approximately 2,700 calls a day. Each often has just three or four staff, who also assist 15–20 students waiting in person. About half of incoming calls concern information or documents students can find online, and the university aims to grow from about 5,000 to 6,000–7,000 students over three years within constrained staffing budgets.",
+      "solution": [
+        "Grambling, Louisiana-based Grambling State University, a historically Black university (HBCU), is building a digital assistant with IBM watsonx Orchestrate, starting with approximately 120–150 frequently asked questions across financial aid, housing, admissions and enrollment management",
+        "A diverse group of students and recent graduates shaped the content; student ambassadors used conversations, focus groups and surveys to identify challenges and information gaps from applying out of high school through the first 10 days on campus",
+        "The first assistant focuses on information and documents students can find online; more complex queries and financial aid inquiries still involve staff",
+        "The architecture is read left to right: telephone, desktop, mobile and WhatsApp entry points, a central watsonx Orchestrate orchestrator agent, possible expert AI agents and AI assistants (including agents deployed on watsonx.ai AI studio), and later connections to Ellucian Banner (student information system) and Slate (admissions CRM)",
+        "Workflows, pre-built connectors and UI automation branches describe how future requests could trigger defined actions; phase one will not query student records, and identity verification and permission rules remain future design work",
+        "Proposed next phases include connecting the telephone menu system to digital assistance (voice to text) and following up after missed calls"
+      ],
+      "key_outcomes": [
+        "Status as of October 2026: discovery and FAQ validation following a proof of concept; student-record integrations and automated outreach come in later phases, so the figures below are goals rather than measured results",
+        "First-year goal: a 17–18% reduction in calls, with a possible 30–40% reduction in years two and three (the blog introduction cites a 20% reduction in the first year)",
+        "Goal of a five- to seven-point increase in net promoter score (NPS)",
+        "Cost objective: expand service capacity without staffing a dedicated call center",
+        "Starting scope of approximately 120–150 FAQs across four departments, aimed at the roughly half of calls that concern information students can find online"
+      ],
+      "business_impact": "Shifting routine information requests to self-service is intended to give students and families faster answers and protect staff time for students waiting in person and for complex cases that need individual judgment. Starting with a bounded knowledge scope and a common orchestration layer makes expansion manageable, so Grambling can add agents, channels and university-system connections as demand and student feedback justify them."
+    },
+    "themes": [
+      "AI Agents and Automation",
+      "Student Experience",
+      "Call Deflection and Self-Service",
+      "Higher Education",
+      "Student-Led Content Design",
+      "Phased Adoption"
+    ],
+    "personas": [
+      "CIO",
+      "Chief Information Officer",
+      "Student Services Leader",
+      "Enrollment Management Leader",
+      "Financial Aid Director",
+      "University Administrator",
+      "IT Leader"
+    ],
+    "businessFunctions": [
+      "Admissions",
+      "Housing",
+      "Enrollment Management",
+      "Financial Aid",
+      "Student Services",
+      "IT"
+    ],
+    "outcomes": [
+      "Status as of October 2026: discovery and FAQ validation after a proof of concept; figures are goals, not measured results",
+      "First-year goal of a 17–18% reduction in calls, with a possible 30–40% reduction in years two and three",
+      "Goal of a five- to seven-point increase in net promoter score (NPS)",
+      "Expand service capacity without staffing a dedicated call center",
+      "Starting scope of approximately 120–150 FAQs across financial aid, housing, admissions and enrollment management"
+    ],
+    "useCases": [
+      "Digital assistant answering routine student questions from curated FAQs",
+      "Self-service guidance on where to find and submit forms and where to find financial aid guidance",
+      "Multi-channel student support across telephone, web chat, mobile and WhatsApp",
+      "Future specialized expert agents, such as financial aid and IT",
+      "Future personalized assistance through Ellucian Banner and Slate integrations",
+      "Follow-up after missed calls and voice-to-text access from the telephone menu system"
+    ],
+    "technologies": [
+      "IBM watsonx Orchestrate",
+      "IBM watsonx.ai",
+      "watsonx.ai AI studio",
+      "orchestrator agent",
+      "Ellucian Banner",
+      "Slate",
+      "Twilio",
+      "WhatsApp",
+      "embedded web chat",
+      "workflows",
+      "pre-built connectors",
+      "UI automation"
+    ],
+    "proofPoints": [
+      "Approximately 2,700 calls a day across four departments during a recent peak enrollment period",
+      "About half of incoming calls concern information students can find online",
+      "Approximately 120–150 FAQs as the starting scope, shaped by student ambassadors, focus groups and surveys",
+      "Goal of a 17–18% call reduction in the first year, possibly 30–40% in years two and three",
+      "Goal of a five- to seven-point NPS increase"
+    ],
+    "searchAliases": [
+      "Grambling",
+      "Grambling State",
+      "GSU",
+      "Grambling State University",
+      "HBCU",
+      "IBM watsonx Orchestrate",
+      "watsonx Orchestrate",
+      "student support portal",
+      "student support assistant",
+      "Louisiana",
+      "Ellucian Banner",
+      "Banners",
+      "Slate",
+      "Max Ferguson",
+      "Valentina Rudas Montoya"
+    ],
+    "salesMotions": [
+      "IBM watsonx Orchestrate AI agent orchestration proof point",
+      "Higher education student experience and call deflection",
+      "Phased adoption of AI agents with a bounded knowledge scope",
+      "Multi-agent architecture with a common orchestration layer"
+    ],
+    "industryTags": [
+      "Education",
+      "Higher Education",
+      "University",
+      "HBCU"
+    ],
+    "precisionSearchTerms": "Grambling State University Grambling Louisiana HBCU historically Black university IBM watsonx Orchestrate student support portal digital assistant orchestrator agent expert AI agents AI assistants watsonx.ai AI studio Ellucian Banner Banners student information system Slate admissions CRM Twilio WhatsApp web chat telephone desktop mobile workflows pre-built connectors UI automation approximately 2,700 calls peak enrollment admissions housing enrollment management financial aid three or four staff 15-20 students waiting in person 5,000 students 6,000-7,000 120-150 frequently asked questions FAQs student ambassadors focus groups surveys first 10 days on campus first-generation students 20% reduction in calls first year 17-18% call reduction 30-40% years two and three five- to seven-point net promoter score NPS dedicated call center discovery FAQ validation proof of concept October 2026 financial holds telephone menu voice to text missed calls follow-up Max Ferguson Valentina Rudas Montoya",
+    "searchIntents": [
+      "AI Agents",
+      "IBM watsonx Orchestrate",
+      "Higher Education",
+      "Student Support",
+      "Call Deflection",
+      "Education"
+    ],
+    "executiveSummary": "Grambling State University, an HBCU in Louisiana serving about 5,000 students, is building a student support assistant with IBM watsonx Orchestrate, starting with 120–150 curated FAQs, to reduce repetitive calls (about 2,700 a day at peak enrollment) with a first-year goal of a 17–18% call reduction and a five- to seven-point NPS increase; as of October 2026 the project is in discovery and FAQ validation.",
+    "businessChallenge": "Four student-facing departments with three or four staff each took about 2,700 calls a day at peak enrollment while also helping students in person, and about half of calls ask for information students can find online.",
+    "businessOutcome": "Goals rather than results: a 17–18% reduction in calls in the first year (possibly 30–40% in years two and three), a five- to seven-point NPS increase, and more service capacity without a dedicated call center.",
+    "searchText": "Grambling State University Louisiana HBCU higher education student support portal digital assistant IBM watsonx Orchestrate orchestrator agent expert AI agents watsonx.ai Ellucian Banner Slate Twilio WhatsApp web chat FAQ 120-150 questions admissions housing enrollment management financial aid 2,700 calls peak enrollment half of calls online information student ambassadors focus groups surveys 17-18% call reduction 30-40% NPS five to seven points dedicated call center discovery FAQ validation proof of concept Max Ferguson Valentina Rudas Montoya",
+    "region": "AMER",
+    "story_type": "customer story",
+    "country": "United States"
+  },
+  {
     "id": 69,
     "publishedDate": "Nov 19, 2026",
     "date": "2026-11-19",
