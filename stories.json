@@ -1,5 +1,205 @@
 [
   {
+    "id": 71,
+    "publishedDate": "Dec 2, 2026",
+    "date": "2026-12-02",
+    "publishDate": "2026-12-02",
+    "title": "How XDEV used IBM Bob to find and fix a bottleneck hidden in 147,000 lines of Java",
+    "company": "XDEV Software",
+    "industry": [
+      "IT Services",
+      "Education"
+    ],
+    "primaryProduct": "IBM Bob",
+    "primaryIBMProduct": "IBM Bob",
+    "products": [
+      "IBM Bob"
+    ],
+    "otherIBMProducts": [],
+    "description": "After clearing government security and privacy requirements, IBM Bob helped Java engineering company XDEV uncover a hidden concurrency defect in BYLES, a Quarkus-based reading-assessment application used by 180,000 primary students across Bavaria, and guided a developer fix completed in about 25 minutes that improved response times for affected calls by 90%.",
+    "articleUrl": "https://www.ibm.com/new/product-blog/how-xdev-used-ibm-bob-to-find-and-fix-a-bottleneck-hidden-in-147000-lines-of-java",
+    "url": "https://www.ibm.com/new/product-blog/how-xdev-used-ibm-bob-to-find-and-fix-a-bottleneck-hidden-in-147000-lines-of-java",
+    "storyUrl": "https://www.ibm.com/new/product-blog/how-xdev-used-ibm-bob-to-find-and-fix-a-bottleneck-hidden-in-147000-lines-of-java",
+    "blogUrl": "https://www.ibm.com/new/product-blog/how-xdev-used-ibm-bob-to-find-and-fix-a-bottleneck-hidden-in-147000-lines-of-java",
+    "videoUrl": null,
+    "hasVideo": false,
+    "heroImage": "https://assets.ibm.com/adobe/assets/urn:aaid:aem:7aed8d7e-4fe1-4ddc-8690-29352d6bb9ae/as/AdobeStock_504129729.jpeg?smartcrop=5x2&dpr=on%2C1&width=1536&height=614",
+    "architectureImage": "https://assets.ibm.com/adobe/assets/urn:aaid:aem:4714dd78-5fd9-489e-84a7-63800636c68d/as/xdevdiagramfinal.png?fmt=png-alpha&dpr=on%2C1&width=1536",
+    "tags": [
+      "IBM Bob",
+      "AI code analysis",
+      "AI-assisted development",
+      "read-only analysis",
+      "human in the loop",
+      "concurrency defect",
+      "race condition",
+      "locking",
+      "performance",
+      "Java",
+      "Quarkus",
+      "Keycloak",
+      "Hibernate ORM",
+      "JasperReports",
+      "PostgreSQL",
+      "MinIO",
+      "Hazelcast",
+      "DuckDB",
+      "Kubernetes",
+      "Rancher",
+      "GitHub Actions",
+      "Argo CD",
+      "OpenTelemetry",
+      "Grafana",
+      "BYLES",
+      "reading assessment",
+      "primary schools",
+      "Bavaria",
+      "Germany",
+      "data privacy",
+      "in-memory data",
+      "data sovereignty",
+      "University of Regensburg",
+      "edditech",
+      "XDEV",
+      "application modernization"
+    ],
+    "summary": {
+      "headline": "XDEV used IBM Bob to find a hidden concurrency defect in 147,000 lines of Java and cut response times for affected calls by 90%",
+      "match": {
+        "customer": "XDEV Software",
+        "partner": "University of Regensburg; edditech GmbH",
+        "industry": "IT Services",
+        "region": "EMEA"
+      },
+      "challenge": "BYLES, a student assessment application, supports classroom reading assessments for 180,000 primary students across Bavaria and has delivered nearly 700,000 assessments. Demand arrives in bursts, with roughly 100,000–200,000 students testing in one week, concentrated into school mornings. Privacy requirements keep substantial portions of data in memory rather than on disk, public cloud hosting is not permitted, and the project operates on a limited budget. A hidden concurrency defect consumed resources and slowed responses.",
+      "solution": [
+        "Germany-based Java engineering company XDEV, working with the University of Regensburg and edditech GmbH, built and runs BYLES, a Quarkus-based Java application with a codebase of about 147,000 lines, in a Bavarian data center",
+        "Government approval allowed XDEV to use IBM Bob for code analysis, with developers responsible for reviewing findings and implementing changes; IBM Bob was the only AI tool approved for code analysis in the BYLES project, where AI-assisted development was previously prohibited",
+        "IBM Bob performed read-only analysis in two passes: one focused on architecture and one on performance and concurrency; it surfaced potential issues and explained suggested improvements",
+        "XDEV and the university team reviewed the findings to decide which warranted changes; Bob identified a race condition involving locking that consumed resources unnecessarily, and developers completed the correction in approximately 25 minutes",
+        "The application stack includes Keycloak, Hibernate ORM and JasperReports, with PostgreSQL, MinIO, Hazelcast and DuckDB for storage, caching and analytics, and GitHub Actions, Argo CD, Rancher-managed Kubernetes, OpenTelemetry and Grafana for deployment and monitoring"
+      ],
+      "key_outcomes": [
+        "Response times for affected calls improved 90% after the concurrency defect was fixed",
+        "Developers completed the correction in approximately 25 minutes (the blog also describes the fixes as taking less than half an hour)",
+        "IBM Bob was the only AI tool approved for code analysis in the BYLES project, where AI-assisted development was previously prohibited",
+        "Starting with read-only inspection rather than implementation let developers fully understand the planned changes before any code was changed, keeping humans in control",
+        "BYLES supports 180,000 primary students across Bavaria and has delivered nearly 700,000 assessments; the blog cites a 147,000-line codebase in its title and diagram, and 144,000 lines in two places in the body"
+      ],
+      "business_impact": "Eliminating unnecessary resource consumption gives operators a way to improve efficiency before adding capacity, which, combined with the ability to adjust capacity around testing periods, helps XDEV manage demand and control operating costs. In classrooms, faster responses mean a better experience for teachers and students and protect the limited time teachers have for assessments."
+    },
+    "themes": [
+      "AI-Assisted Code Analysis",
+      "Human-in-the-Loop AI",
+      "Application Performance",
+      "Data Privacy and Sovereignty",
+      "Public Sector Education Technology",
+      "Developer Productivity"
+    ],
+    "personas": [
+      "CTO",
+      "CIO",
+      "Engineering Leader",
+      "Software Architect",
+      "Java Developer",
+      "DevOps Engineer",
+      "Public Sector IT Leader"
+    ],
+    "businessFunctions": [
+      "Engineering",
+      "Software Development",
+      "DevOps",
+      "Operations",
+      "Education Technology"
+    ],
+    "outcomes": [
+      "Response times for affected calls improved 90% after the fix",
+      "Developers completed the correction in approximately 25 minutes",
+      "IBM Bob was the only AI tool approved for code analysis in the BYLES project, where AI-assisted development was previously prohibited",
+      "Read-only inspection first keeps humans in control, with every finding reviewed by XDEV and the university team",
+      "Eliminating unnecessary resource consumption improves efficiency before adding capacity"
+    ],
+    "useCases": [
+      "Read-only AI analysis of an established Java codebase",
+      "Architecture analysis and performance and concurrency analysis of a Quarkus application",
+      "Finding race conditions and locking defects that waste resources",
+      "AI-assisted code analysis under government security and privacy restrictions",
+      "Improving response times for peak classroom demand without adding capacity"
+    ],
+    "technologies": [
+      "IBM Bob",
+      "Java",
+      "Quarkus",
+      "Keycloak",
+      "Hibernate ORM",
+      "JasperReports",
+      "PostgreSQL",
+      "MinIO",
+      "Hazelcast",
+      "DuckDB",
+      "GitHub Actions",
+      "Argo CD",
+      "Rancher",
+      "Kubernetes",
+      "OpenTelemetry",
+      "Grafana"
+    ],
+    "proofPoints": [
+      "90% improvement in response times for affected calls",
+      "Fix completed in approximately 25 minutes",
+      "IBM Bob was the only AI tool approved for code analysis in the BYLES project",
+      "180,000 primary students supported across Bavaria and nearly 700,000 assessments delivered",
+      "Two read-only analysis passes (architecture, and performance and concurrency) with every finding reviewed by people"
+    ],
+    "searchAliases": [
+      "XDEV",
+      "XDEV Software",
+      "BYLES",
+      "IBM Bob",
+      "Bob",
+      "Quarkus",
+      "Bavaria",
+      "Bayern",
+      "Germany",
+      "University of Regensburg",
+      "edditech",
+      "EddiPuls",
+      "concurrency defect",
+      "race condition",
+      "Richard Fichtner",
+      "Claudia Beisiegel"
+    ],
+    "salesMotions": [
+      "IBM Bob AI-assisted development proof point",
+      "AI code analysis in regulated and privacy-restricted environments",
+      "Human-in-the-loop AI for application modernization",
+      "IBM Bob performance and concurrency analysis"
+    ],
+    "industryTags": [
+      "IT Services",
+      "Education",
+      "Public Sector",
+      "Software Development"
+    ],
+    "precisionSearchTerms": "XDEV XDEV Software Java engineering company Germany IBM Bob BYLES student assessment application reading assessment primary students Bavaria grades two through four 180,000 students 700,000 assessments 147,000 lines Java codebase 144,000-line Quarkus concurrency defect race condition locking shared resources 25 minutes 90% response times affected calls read-only analysis two analysis passes architecture performance concurrency government approval security privacy requirements only AI tool approved code analysis AI-assisted development previously prohibited humans in control University of Regensburg edditech GmbH Bavarian data center private cloud EddiPuls Platform public cloud not permitted in memory not on disk parental consent anonymized Keycloak Hibernate ORM JasperReports PostgreSQL MinIO Hazelcast DuckDB GitHub Actions Argo CD Rancher Kubernetes OpenTelemetry Grafana PDF reports 100,000-200,000 students testing week school mornings Richard Fichtner Claudia Beisiegel",
+    "searchIntents": [
+      "IBM Bob",
+      "AI-Assisted Development",
+      "Code Analysis",
+      "Application Performance",
+      "Education",
+      "Data Privacy",
+      "Application Modernization"
+    ],
+    "executiveSummary": "XDEV, a Germany-based Java engineering company, used IBM Bob for read-only code analysis of BYLES, a Quarkus-based reading-assessment application used by 180,000 primary students across Bavaria, uncovering a hidden concurrency defect; developers fixed it in about 25 minutes and response times for affected calls improved 90%, with IBM Bob the only AI tool approved for code analysis in the project.",
+    "businessChallenge": "BYLES faces concentrated classroom demand, privacy rules that keep data in memory, a ban on public cloud hosting and a limited budget, while a hidden concurrency defect consumed resources and slowed responses.",
+    "businessOutcome": "IBM Bob explained a race condition involving locking, developers fixed it in approximately 25 minutes, and response times for affected calls improved 90%, with all findings reviewed by people.",
+    "searchText": "XDEV Software Java Germany IBM Bob BYLES reading assessment primary schools Bavaria 180,000 students 700,000 assessments 147,000 lines Quarkus concurrency defect race condition locking 25 minutes 90% response times read-only code analysis architecture performance concurrency human review government approval privacy in memory Bavarian data center University of Regensburg edditech Keycloak Hibernate JasperReports PostgreSQL MinIO Hazelcast DuckDB Kubernetes Rancher Argo CD GitHub Actions OpenTelemetry Grafana Richard Fichtner Claudia Beisiegel",
+    "region": "EMEA",
+    "story_type": "customer story",
+    "country": "Germany"
+  },
+  {
     "id": 70,
     "publishedDate": "Nov 30, 2026",
     "date": "2026-11-30",
