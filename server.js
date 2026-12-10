@@ -34,7 +34,7 @@ const { resolveConversationScope, chunkProjectLabel, namedCompanyStoryIds, scope
 const { buildClipIndex, pickClip, clipGate } = require('./lib/proofclips');
 const { correctKnownMetrics } = require('./lib/metrics');
 const { quantityBonus } = require('./lib/quantity');
-const { formatAnalystAnswer } = require('./lib/analyst-format');
+const { formatAnalystAnswer, parseAnalystAnswer } = require('./lib/analyst-format');
 
 // Clip for a story, or null when the question is not about that story.
 function clipFor(storyId, query, scope) {
@@ -1754,6 +1754,7 @@ const server = http.createServer(async (req, res) => {
     // occasionally omits them, so attach [S1] deterministically when none is present.
     if (usedWatsonx) answer = ensureCitation(answer, reorderedStories);
     if (analyst && usedWatsonx) answer = formatAnalystAnswer(answer);
+    const analystTable = (analyst && usedWatsonx) ? parseAnalystAnswer(answer) : null;
 
     const sources = reorderedStories.map((s, i) => ({
       id:       s.id,
@@ -1822,6 +1823,7 @@ const server = http.createServer(async (req, res) => {
       retrieval_mode: retrievalMode,
       story_count:    STORIES.length
     };
+    if (analystTable) resp.analyst = analystTable;
     if (wxError) resp.wx_error = wxError;
 
     return send(res, 200, resp, cors);
