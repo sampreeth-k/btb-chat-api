@@ -1754,7 +1754,7 @@ const server = http.createServer(async (req, res) => {
     // occasionally omits them, so attach [S1] deterministically when none is present.
     if (usedWatsonx) answer = ensureCitation(answer, reorderedStories);
     if (analyst && usedWatsonx) answer = formatAnalystAnswer(answer);
-    const analystTable = (analyst && usedWatsonx) ? parseAnalystAnswer(answer) : null;
+    const analystTable = (analyst && usedWatsonx) ? parseAnalystAnswer(answer, STORIES.map(s => s.company)) : null;
 
     const sources = reorderedStories.map((s, i) => ({
       id:       s.id,
