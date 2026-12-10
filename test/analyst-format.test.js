@@ -1,4 +1,4 @@
-'use strict';
+﻿'use strict';
 const assert = require('assert');
 const { formatAnalystAnswer, parseAnalystAnswer } = require('../lib/analyst-format');
 
@@ -58,6 +58,12 @@ test('customer is taken from the finding text, not from the cited source', () =>
 test('parseAnalystAnswer returns null for non-analyst replies', () => {
   assert.strictEqual(parseAnalystAnswer("I don't have enough context in the library to answer that."), null);
   assert.strictEqual(parseAnalystAnswer(''), null);
+});
+
+test('leaked CITE_AS prompt wording is stripped from a pattern line', () => {
+  const r = parseAnalystAnswer('Verdict:\nV.\n\nFindings:\n- [Reported] Acme uses it [S1]\n\nPatterns:\n- [Inferred] Shared by Acme and Beta, with CITE_AS tokens [S1][S2]\n- [Inferred] Common across all customers, with varying CITE_AS tokens [S1]\n\nGaps:\nNone.', ['Acme','Beta']);
+  assert.ok(!/CITE_AS/i.test(r.patterns[0].text + r.patterns[1].text));
+  assert.strictEqual(r.patterns[0].text, 'Shared by Acme and Beta');
 });
 
 (() => {
