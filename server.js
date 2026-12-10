@@ -35,6 +35,7 @@ const { buildClipIndex, pickClip, clipGate } = require('./lib/proofclips');
 const { correctKnownMetrics } = require('./lib/metrics');
 const { quantityBonus } = require('./lib/quantity');
 const { formatAnalystAnswer, parseAnalystAnswer } = require('./lib/analyst-format');
+const { runDeepAnalyst, renderDeepText, legacyFields } = require('./lib/analyst-deep');
 
 // Clip for a story, or null when the question is not about that story.
 function clipFor(storyId, query, scope) {
@@ -672,7 +673,7 @@ function useCaseStoryIds(query, pool) {
  * Falls back to keyword-only when CORPUS is empty (e.g. cold start without
  * corpus.json) so the endpoint never goes dark.
  */
-async function retrieveHybrid(query, k, scope) {
+async function retrieveHybrid(query, k, scope, relRatio) {
   const q        = query.toLowerCase();
   const rawTerms = q.split(/\s+/).filter(t => t.length > 1 && !STOP_WORDS.has(t));
   const terms    = expandTerms(rawTerms, q);
@@ -830,7 +831,7 @@ async function retrieveHybrid(query, k, scope) {
   // query produces a high top score and a narrow band; a broad query produces
   // a lower top score and a naturally wider band — no manual tuning needed.
   const topScore = combined[0] ? combined[0].score : 0;
-  const threshold = topScore * 0.70;
+  const threshold = topScore * (relRatio || 0.70);
   // Also require at least a minimal absolute signal so zero-match queries
   // still return nothing rather than the least-bad story.
   // Keep at 0.05 so structural/metadata queries (video, region, industry)
@@ -1620,11 +1621,12 @@ const server = http.createServer(async (req, res) => {
     // LLM compare them. The relative threshold + absolute floor in retrieveHybrid
     // still guard against noise; we just widen the candidate pool.
     const isSuperlativeQuery = SUPERLATIVE_RE.test(query);
-    const effectiveTopK = isSuperlativeQuery ? Math.min(topK * 5, 20) : topK;
+    const ANALYST_DEEP_K = 24;
+    const effectiveTopK = analyst ? ANALYST_DEEP_K : (isSuperlativeQuery ? Math.min(topK * 5, 20) : topK);
 
     let topStories, topChunks, retrievalMode;
     try {
-      const result  = await retrieveHybrid(query, effectiveTopK, activeScope);
+      const result  = await retrieveHybrid(query, effectiveTopK, activeScope, analyst ? 0.5 : undefined);
       topChunks     = result.chunks;
       topStories    = result.stories;
       retrievalMode = result.vectorMode ? 'hybrid' : 'keyword';
@@ -1680,6 +1682,59 @@ const server = http.createServer(async (req, res) => {
         retrieval_mode: retrievalMode,
         story_count:    STORIES.length
       }, cors);
+    }
+
+    // Detailed analyst: extract evidence per story, then group it (see lib/analyst-deep.js).
+    // If it cannot run, fall through to the single-call path below.
+    if (analyst && topChunks && topChunks.length) {
+      try {
+        const byStory = new Map();
+        for (const { chunk } of topChunks) {
+          if (!byStory.has(chunk.storyId)) byStory.set(chunk.storyId, []);
+          byStory.get(chunk.storyId).push(chunk.text);
+        }
+        const items = [];
+        for (const s of topStories) {
+          const texts = byStory.get(s.id);
+          if (!texts) continue;
+          items.push({
+            storyId: s.id, company: s.company, title: s.title || '',
+            published: s.publishedDate || s.date || '',
+            passage: sanitizeForPrompt(texts.join('\n\n')).slice(0, 3600),
+          });
+        }
+        const deep = await runDeepAnalyst({
+          question: query, items,
+          llm: (m, o) => callWatsonx(m, o),
+          libraryTotal: STORIES.length,
+          libraryUseCases: STORIES.filter(s => (s.story_type || '').toLowerCase().trim() === 'customer story').length,
+          capped: topStories.length >= ANALYST_DEEP_K,
+        });
+        if (deep) {
+          const storyById = new Map(STORIES.map(s => [s.id, s]));
+          const sources = deep.storyOrder.map((id, i) => {
+            const s = storyById.get(id) || {};
+            return {
+              id, ref: `S${i + 1}`, company: s.company,
+              industry: Array.isArray(s.industry) ? s.industry.join(' / ') : (s.industry || ''),
+              region: s.region, url: s.articleUrl || s.url || ''
+            };
+          });
+          const text = renderDeepText(deep.analyst);
+          const analystOut = Object.assign({}, legacyFields(deep.analyst), deep.analyst);
+          return send(res, 200, {
+            answer: text, sources, proof_clips: [],
+            answer_mode: 'watsonx_grounded', retrieval_mode: retrievalMode,
+            story_count: STORIES.length, analyst: analystOut
+          }, cors);
+        }
+        return send(res, 200, {
+          answer: "I don't have enough context in the library to answer that — try searching by product, industry, or region instead.",
+          sources: [], answer_mode: 'no_context', retrieval_mode: retrievalMode, story_count: STORIES.length
+        }, cors);
+      } catch (err) {
+        console.error('[btb] deep analyst failed, using single-call path:', err.message);
+      }
     }
 
     let answer;
