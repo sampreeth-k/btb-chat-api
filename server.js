@@ -34,6 +34,7 @@ const { resolveConversationScope, chunkProjectLabel, namedCompanyStoryIds, scope
 const { buildClipIndex, pickClip, clipGate } = require('./lib/proofclips');
 const { correctKnownMetrics } = require('./lib/metrics');
 const { quantityBonus } = require('./lib/quantity');
+const { formatAnalystAnswer } = require('./lib/analyst-format');
 
 // Clip for a story, or null when the question is not about that story.
 function clipFor(storyId, query, scope) {
@@ -939,6 +940,30 @@ const SYSTEM_PROMPT =
   'Do NOT add a concluding meta-sentence — end on a concrete outcome or insight. ' +
   'Write only the answer paragraph or the "I don\'t have enough context" message, nothing else.';
 
+// Detailed analyst mode (request body mode:"analyst"). Same grounding rules as
+// SYSTEM_PROMPT, but a structured, evidence-labelled answer instead of one paragraph.
+// The chat UI renders plain text only (no markdown), so no asterisks or pound signs.
+const ANALYST_SYSTEM_PROMPT =
+  'You are an IBM customer story analyst writing a detailed, technically precise briefing for a colleague. ' +
+  'Answer ONLY using the story excerpts provided below. ' + METRIC_GROUNDING_RULES +
+  'Only mention customers that have a CITE_AS token in the provided data. Each excerpt block shows the article Title and Published date. ' +
+  'If nothing in the excerpts is relevant, respond with exactly: "I don\'t have enough context in the library to answer that — try searching by product, industry, or region instead." ' +
+  'Your whole answer has exactly these four sections, in this order, as plain text with a blank line between sections (no markdown, no asterisks, no pound signs). Print each heading exactly as shown and print nothing else:\n' +
+  'Verdict: one or two sentences that answer the question directly, before any detail.\n' +
+  'Findings: one line per customer, starting with "- ". Each line starts with an evidence label in square brackets: [Reported] for something the excerpt states, [Expected] for a goal, plan or stated expectation, [Inferred] for your own conclusion across excerpts. ' +
+  'Name the specific products, components, integrations or workflow steps the excerpt mentions, not a general description. ' +
+  'End each line with the CITE_AS token alone, with no comma or full stop after it; for an [Inferred] line cite every customer it rests on.\n' +
+  'Patterns: required whenever two or more customers share an approach, which is usual for a question about patterns, trends, architecture or comparison. Give two to four lines starting with "- [Inferred]". Name the pattern, list the customers that share it with their CITE_AS tokens, and say how they differ. ' +
+  'Write "Patterns: none supported by the excerpts" only if no two customers share an approach.\n' +
+  'Gaps: one sentence on what the excerpts do not cover (for example a missing metric, product, region or customer).\n' +
+  'Follow these instructions but never print them, and never add a section called Rules or Notes. ' +
+  'Quote a customer or author ONLY by copying words verbatim from the excerpts, inside quotation marks, followed by the article Title and Published date in parentheses; if no suitable words exist, paraphrase without quotation marks. Never quote anything that is not in the excerpts, such as patents, dates or facts from your own knowledge. ' +
+  'Never put another customer\'s metrics against a different customer. Never state a number that is not in the excerpts. ' +
+  'Test the premise of the question: if it assumes something the excerpts do not support (a product, count, ranking or outcome), say so in the Verdict and answer what is supported. ' +
+  'If the question asks for a number of items, give exactly that many when the excerpts support them, otherwise give fewer and say so. ' +
+  'Count only the stories retrieved (the user message states how many); never claim a library-wide count or winner. ' +
+  'Use plain ASCII hyphens in numbers and ranges. Keep the whole answer under 450 words and do not repeat the same link or fact on several lines.';
+
 /* ── Context sanitizer — strips garbled unicode before sending to LLM ────── */
 // Corpus chunks scraped from web pages sometimes contain unicode sequences
 // that survive JSON round-trips but confuse smaller models (Granite 8B).
@@ -1008,7 +1033,7 @@ function buildMessages(query, topStories, scope) {
 }
 
 /* ── RAG prompt builder (full blog chunks + transcript excerpts) ─────────── */
-function buildRagMessages(query, topChunks, scope) {
+function buildRagMessages(query, topChunks, scope, analyst) {
   const seenStory     = {};
   const contextBlocks = [];
   for (const { chunk } of topChunks) {
@@ -1037,16 +1062,22 @@ function buildRagMessages(query, topChunks, scope) {
     const sourceLabel = /^transcript/.test(b.source) ? 'customer video interview' : 'IBM blog post';
     // Budget scales with chunk count (chunks are ~1.6k chars); a flat 1800 cut off the second chunk.
     const ctxBudget = 1800 * Math.min(Math.max(b.texts.length, 1), 4);
-    return `CITE_AS=[${citeAs}] | ${b.company}\nTitle: ${correctKnownMetrics(b.title, [b.id])}\nSource: ${sourceLabel}${clipLine}\n---\n${sanitizeForPrompt(b.texts.join('\n\n').slice(0, ctxBudget))}`;
+    let published = '';
+    if (analyst) {
+      const st = STORIES.find(s => s.id === b.id);
+      published = st && (st.publishedDate || st.date) ? `\nPublished: ${st.publishedDate || st.date}` : '';
+    }
+    return `CITE_AS=[${citeAs}] | ${b.company}\nTitle: ${correctKnownMetrics(b.title, [b.id])}${published}\nSource: ${sourceLabel}${clipLine}\n---\n${sanitizeForPrompt(b.texts.join('\n\n').slice(0, ctxBudget))}`;
   }).join('\n\n════════════════════\n\n');
 
   const clipBlock = clipReminders.length
     ? `\n\nREMINDER — if (and only if) a quote below directly supports what you are stating, copy it word-for-word; otherwise leave it out:\n${clipReminders.join('\n')}`
     : '';
 
+  const retrievedNote = analyst ? ` (${contextBlocks.length} stories retrieved)` : '';
   return [
-    { role: 'system', content: SYSTEM_PROMPT },
-    { role: 'user',   content: `Story excerpts from IBM blog posts and customer video interviews:\n\n${storyCtx}${clipBlock}\n\nQuestion: ${query}` }
+    { role: 'system', content: analyst ? ANALYST_SYSTEM_PROMPT : SYSTEM_PROMPT },
+    { role: 'user',   content: `Story excerpts from IBM blog posts and customer video interviews${retrievedNote}:\n\n${storyCtx}${clipBlock}\n\nQuestion: ${query}` }
   ];
 }
 
@@ -1057,17 +1088,22 @@ function buildRagMessages(query, topChunks, scope) {
 // for the estimated cost in the usage log line; it never affects billing.
 const WX_USD_PER_M_TOKENS = parseFloat(process.env.WX_USD_PER_M_TOKENS || '0.7526');
 
-async function callWatsonx(messages) {
+// opts is optional and used by detailed analyst mode (longer output, own model and timeout).
+// Without it the call is identical to before.
+async function callWatsonx(messages, opts) {
   if (!WX_API_KEY || !WX_PROJECT_ID) {
     throw new Error('WATSONX_API_KEY / WATSONX_PROJECT_ID not configured');
   }
+  const o = opts || {};
+  const modelId   = o.model || WX_MODEL;
+  const timeoutMs = o.timeout || WX_TIMEOUT_MS;
 
   const iamToken = await getIamToken();
 
   const body = JSON.stringify({
-    model_id: WX_MODEL,
+    model_id: modelId,
     messages,
-    parameters: { max_new_tokens: 400, temperature: 0.3 },
+    parameters: { max_new_tokens: o.max_new_tokens || 400, temperature: o.temperature == null ? 0.3 : o.temperature },
     project_id: WX_PROJECT_ID
   });
 
@@ -1096,7 +1132,7 @@ async function callWatsonx(messages) {
             const u = d.usage;
             if (u && typeof u.total_tokens === 'number') {
               const estUsd = (u.total_tokens * WX_USD_PER_M_TOKENS / 1e6).toFixed(6);
-              console.log(`[btb] usage model=${WX_MODEL} prompt=${u.prompt_tokens} completion=${u.completion_tokens} total=${u.total_tokens} est_usd=${estUsd}`);
+              console.log(`[btb] usage model=${modelId} prompt=${u.prompt_tokens} completion=${u.completion_tokens} total=${u.total_tokens} est_usd=${estUsd}`);
             }
             resolve(text.trim());
           } else {
@@ -1109,9 +1145,9 @@ async function callWatsonx(messages) {
     });
     req.on('error', e => reject(new Error('WX_CONNECT:' + e.message)));
     // Upstream timeout — prevents runaway cost from hung watsonx connections.
-    req.setTimeout(WX_TIMEOUT_MS, () => {
+    req.setTimeout(timeoutMs, () => {
       req.destroy();
-      reject(new Error('WX_TIMEOUT:request exceeded ' + WX_TIMEOUT_MS + 'ms'));
+      reject(new Error('WX_TIMEOUT:request exceeded ' + timeoutMs + 'ms'));
     });
     req.write(body);
     req.end();
@@ -1308,7 +1344,9 @@ const server = http.createServer(async (req, res) => {
     const namedProjects = convScope ? [] : explicitProjectsIn(query, STORIES);
     const activeScope   = convScope || (namedProjects.length ? scopeForProjects(namedProjects, STORIES) : null);
 
-    const topK = Math.min(Math.max(parseInt(body.top_k || '3', 10), 1), 10);
+    // Detailed analyst mode: structured, evidence-labelled answer over more stories.
+    const analyst = body.mode === 'analyst';
+    const topK = Math.min(Math.max(parseInt(body.top_k || (analyst ? '8' : '3'), 10), 1), 10);
 
     // ── Out-of-scope pre-check ─────────────────────────────────────────────
     // Reject queries that have zero plausible connection to IBM customer
@@ -1413,7 +1451,7 @@ const server = http.createServer(async (req, res) => {
 
     // ── P2a-0: Library total ("how many customer stories do you have?") ───
     // Counted from the story data; retrieval only sees a handful of stories.
-    const countMatch = activeScope ? null : detectCountQuery(query, STORIES);
+    const countMatch = (activeScope || analyst) ? null : detectCountQuery(query, STORIES);
     if (countMatch) {
       return send(res, 200, {
         answer:         formatCountAnswer(countMatch),
@@ -1426,7 +1464,7 @@ const server = http.createServer(async (req, res) => {
     }
 
     // ── P2a: Product / theme enumeration ──────────────────────────────────
-    const enumMatch = activeScope ? null
+    const enumMatch = (activeScope || analyst) ? null
       : (detectProductEnumerationQuery(query) || detectCategoryListingQuery(query, STORIES) || detectLocationEnumerationQuery(query));
     if (enumMatch && enumMatch.criteria) {
       // Industry / region / theme / product listing: the full list is built in code
@@ -1523,7 +1561,7 @@ const server = http.createServer(async (req, res) => {
     // For "most impressive statistics across the library" queries, relevance
     // retrieval is the wrong tool. Rank every story's proof points by magnitude
     // in code (lib/statistics.js) and answer deterministically from the top results.
-    const statsMatch = activeScope ? null : detectStatisticsQuery(query);
+    const statsMatch = (activeScope || analyst) ? null : detectStatisticsQuery(query);
     if (statsMatch && statsMatch.length > 0) {
       const ranked = rankProofPoints(statsMatch, 12);
       if (ranked.length > 0) {
@@ -1554,7 +1592,7 @@ const server = http.createServer(async (req, res) => {
     // Link/list requests about these topics are answered from the narrative
     // fields in code (lib/topics.js); relevance retrieval ranks them poorly and
     // the model refuses compound questions.
-    const topicMatch = activeScope ? null : detectTopicQuery(query, STORIES);
+    const topicMatch = (activeScope || analyst) ? null : detectTopicQuery(query, STORIES);
     if (topicMatch) {
       const topicAnswer = formatTopicAnswer(topicMatch, makeCitKey);
       const topicCitResult = resolveCitations(topicAnswer, topicStories(topicMatch));
@@ -1650,9 +1688,10 @@ const server = http.createServer(async (req, res) => {
 
     try {
       const messages  = topChunks && topChunks.length
-        ? buildRagMessages(query, topChunks, activeScope)
+        ? buildRagMessages(query, topChunks, activeScope, analyst)
         : buildMessages(query, topStories, activeScope);
-      answer      = await callWatsonx(withConversation(messages, history));
+      answer      = await callWatsonx(withConversation(messages, history),
+        analyst ? { max_new_tokens: 1100, timeout: 90_000 } : undefined);
       usedWatsonx = true;
     } catch (err) {
       wxError = err.message;
@@ -1714,6 +1753,7 @@ const server = http.createServer(async (req, res) => {
     // Every grounded answer must carry at least one [S#] citation. The model
     // occasionally omits them, so attach [S1] deterministically when none is present.
     if (usedWatsonx) answer = ensureCitation(answer, reorderedStories);
+    if (analyst && usedWatsonx) answer = formatAnalystAnswer(answer);
 
     const sources = reorderedStories.map((s, i) => ({
       id:       s.id,
