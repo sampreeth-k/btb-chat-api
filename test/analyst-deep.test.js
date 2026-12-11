@@ -216,3 +216,49 @@ test('non-accuracy questions still use the architecture path', async () => {
     llm: fakeLlm(EXTRACT, ''), libraryTotal: 68, libraryUseCases: 63, capped: false });
   assert.strictEqual(out.analyst.archetypes[0].rows[0].customer, 'Alpha');
 });
+
+// ── Technical-quality path ───────────────────────────────────────────────────
+const { isQualityQuestion, pickLens } = require('../lib/analyst-deep');
+const Q2 = 'What technical patterns emerge across the Beyond the Blueprints customer stories beyond accuracy, particularly in reliability, scalability, affordability, and efficiency?';
+
+test('isQualityQuestion needs two quality words and wins over the accuracy lens', () => {
+  assert.ok(isQualityQuestion(Q2));
+  assert.ok(isQualityQuestion('How do customers keep cost down while scaling?'));
+  assert.ok(!isQualityQuestion('How do customers assure accurate results from GenAI apps?'));
+  assert.ok(!isQualityQuestion('How are customers using watsonx Orchestrate?'));
+  assert.strictEqual(pickLens(Q2).id, 'quality');
+  assert.strictEqual(pickLens('How do customers assure accurate results from GenAI apps?').id, 'practice');
+  assert.strictEqual(pickLens('How are customers using watsonx Orchestrate?'), null);
+});
+
+const QUALITY_ITEMS = [
+  { storyId: 1, company: 'Alpha', title: 'Alpha story', published: '2026-02-06', passage: 'The platform runs on Kubernetes with Horizontal Pod Autoscaling to stay reliable under variable traffic. Events stream through Kafka rather than nightly batches.' },
+  { storyId: 2, company: 'Beta', title: 'Beta story', published: '2026-03-01', passage: 'Beta enriches each transaction in under five milliseconds.' },
+  { storyId: 3, company: 'Gamma', title: 'Gamma story', published: '2026-03-02', passage: 'Gamma held a press event.' },
+];
+const QUALITY_EXTRACT = {
+  Alpha: JSON.stringify({ points: [
+    { theme: 'streams', label: 'Reported', text: 'Events stream through Kafka rather than nightly batches.', quote: 'Events stream through Kafka rather than nightly batches' },
+    { theme: 'reliability', label: 'Reported', text: 'Kubernetes with Horizontal Pod Autoscaling keeps the platform reliable under variable traffic.', quote: 'Horizontal Pod Autoscaling to stay reliable under variable traffic' },
+    { theme: 'grounding', label: 'Reported', text: 'Not a quality theme.', quote: '' },
+  ] }),
+  Beta: JSON.stringify({ points: [{ theme: 'efficiency', label: 'Reported', text: 'Each transaction is enriched in under 5 milliseconds, 99% faster than before.', quote: '' },
+    { theme: 'efficiency', label: 'Reported', text: 'Each transaction is enriched in under five milliseconds.', quote: 'enriches each transaction in under five milliseconds' }] }),
+  Gamma: JSON.stringify({ points: [] }),
+};
+
+test('technical-quality questions are grouped by quality in fixed order, not by architecture', async () => {
+  const out = await runDeepAnalyst({ question: Q2, items: QUALITY_ITEMS, llm: fakeLlm(QUALITY_EXTRACT), libraryTotal: 70, libraryUseCases: 65, capped: false });
+  const a = out.analyst;
+  assert.deepStrictEqual(a.archetypes.map(g => g.title.split(':')[0].replace(/ \(\d+ articles?\)$/, '')),
+    ['Reliability', 'Efficiency', 'Events and streams as the default way to move context']);
+  assert.ok(a.archetypes.every(g => !/grounding/i.test(g.title)));
+  const eff = a.archetypes.find(g => /^Efficiency/.test(g.title));
+  assert.strictEqual(eff.rows.length, 1);
+  assert.match(eff.rows[0].design, /five milliseconds/, 'the point with an unsupported number is dropped');
+  assert.match(a.lead, /^2 articles in the library describe the technical patterns behind reliability/);
+  assert.ok(a.caveats.some(c => /did not describe a technical pattern/.test(c)));
+  assert.ok(a.caveats.some(c => /Evidence is thin for/.test(c)));
+  assert.deepStrictEqual(a.differences, []);
+  assert.deepStrictEqual(out.storyOrder, [1, 2]);
+});
