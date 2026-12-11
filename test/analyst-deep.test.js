@@ -1,7 +1,7 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert');
-const { runDeepAnalyst, renderDeepText, legacyFields, validQuote, parseJsonObject, numbersSupported } = require('../lib/analyst-deep');
+const { runDeepAnalyst, renderDeepText, legacyFields, validQuote, parseJsonObject, numbersSupported, isIndustryQuestion, sectorOf } = require('../lib/analyst-deep');
 
 const PASSAGE_A = 'An orchestrator agent routes questions to specialist agents built in watsonx Orchestrate. "The orchestrator decides which agent handles the request," said the CTO.';
 const PASSAGE_B = 'Claims Connection Group uses Orchestrate to call an external retrieval engine, and a claims adjuster approves every draft.';
@@ -111,4 +111,38 @@ test('renderDeepText and legacyFields cover every row', async () => {
   const legacy = legacyFields(analyst);
   assert.strictEqual(legacy.findings.length, 2);
   assert.strictEqual(legacy.patterns.length, 1);
+});
+
+test('industry questions group by sector from the article tags, largest first', async () => {
+  const items = [
+    { storyId: 1, company: 'Alpha', title: 'A', published: 'Feb 6, 2026', passage: PASSAGE_A, industry: ['Artificial Intelligence', 'Healthcare'] },
+    { storyId: 2, company: 'Beta', title: 'B', published: 'Mar 1, 2026', passage: PASSAGE_B, industry: 'Financial Services' },
+    { storyId: 3, company: 'Delta', title: 'D', published: 'Mar 3, 2026', passage: PASSAGE_B, industry: ['Insurance'] },
+  ];
+  const ex = Object.assign({}, EXTRACT, { Delta: EXTRACT.Beta });
+  const synth = JSON.stringify({
+    overview: 'Financial services leads.',
+    sectors: [{ sector: 'Financial services and insurance', common: 'Beta and Delta use a human approval step.' }, { sector: 'Not a sector', common: 'x' }],
+    across: 'Alpha and Beta both route work to specialist agents.', trend: [], gaps: 'No adoption rates.',
+  });
+  const q = 'Which industries show the most agentic AI adoption?';
+  const out = await runDeepAnalyst({ question: q, items, llm: fakeLlm(ex, synth), libraryTotal: 68, libraryUseCases: 63, capped: false });
+  const a = out.analyst;
+  assert.deepStrictEqual(a.archetypes.map(g => g.title), ['Financial services and insurance (2 articles)', 'Healthcare (1 article)']);
+  assert.deepStrictEqual(a.archetypes[0].rows.map(r => r.customer), ['Beta', 'Delta']);
+  assert.match(a.lead, /They span 2 sectors; the largest are Financial services and insurance \(2\), Healthcare \(1\)\./);
+  assert.strictEqual(a.differencesTitle, 'What the designs have in common');
+  assert.deepStrictEqual(a.differences.map(d => d.dimension), ['Financial services and insurance', 'Across sectors']);
+  assert.ok(a.caveats.some(c => /placed in one sector/.test(c)));
+});
+
+test('isIndustryQuestion and sectorOf', () => {
+  assert.ok(isIndustryQuestion('Which industries show the most agentic AI adoption?'));
+  assert.ok(isIndustryQuestion('Compare adoption by industry'));
+  assert.ok(!isIndustryQuestion('How do healthcare industry customers use Orchestrate?'));
+  assert.ok(!isIndustryQuestion('How are customers using watsonx Orchestrate?'));
+  assert.strictEqual(sectorOf(['Artificial Intelligence', 'Healthcare']), 'Healthcare');
+  assert.strictEqual(sectorOf('Legal Tech'), 'Legal');
+  assert.strictEqual(sectorOf(['Data & AI']), 'Technology and IT services');
+  assert.strictEqual(sectorOf(undefined), 'Technology and IT services');
 });

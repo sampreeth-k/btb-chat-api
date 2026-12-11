@@ -1698,7 +1698,7 @@ const server = http.createServer(async (req, res) => {
           const texts = byStory.get(s.id);
           if (!texts) continue;
           items.push({
-            storyId: s.id, company: s.company, title: s.title || '',
+            storyId: s.id, company: s.company, title: s.title || '', industry: s.industry,
             published: s.publishedDate || s.date || '',
             passage: sanitizeForPrompt(texts.join('\n\n')).slice(0, 3600),
           });
