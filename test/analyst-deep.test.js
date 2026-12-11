@@ -51,10 +51,21 @@ const ITEMS = [
 ];
 
 const EXTRACT = {
-  Alpha: JSON.stringify({ relevant: true, label: 'Reported', design: 'Orchestrator over specialist agents.', quote: 'The orchestrator decides which agent handles the request', approval: '' }),
-  Beta: JSON.stringify({ relevant: true, label: 'Reported', design: 'Orchestrate calls an external retrieval engine.', quote: 'made up words that are not in the passage', approval: 'a claims adjuster approves every draft' }),
-  Gamma: JSON.stringify({ relevant: false, label: 'Reported', design: '', quote: '', approval: '' }),
+  Alpha: JSON.stringify({ relevant: true, label: 'Reported', finding: 'Orchestrator over specialist agents.', quote: 'The orchestrator decides which agent handles the request' }),
+  Beta: JSON.stringify({ relevant: true, label: 'Reported', finding: 'Orchestrate calls an external retrieval engine.', quote: 'made up words that are not in the passage' }),
+  Gamma: JSON.stringify({ relevant: false, label: 'Reported', finding: '', quote: '' }),
 };
+
+test('the default analyst prompts are neutral: no product, architecture or approval framing', async () => {
+  const seen = [];
+  const llm = async (messages) => {
+    seen.push(messages[0].content);
+    return messages[0].content.startsWith('You extract') ? EXTRACT.Alpha : '{}';
+  };
+  await runDeepAnalyst({ question: 'How do customers keep cloud costs predictable?', items: ITEMS.slice(0, 2), llm, libraryTotal: 68, libraryUseCases: 63 });
+  assert.ok(seen.some(s => s.startsWith('You extract')) && seen.some(s => !s.startsWith('You extract')), 'both extraction and synthesis prompts are checked');
+  for (const s of seen) assert.ok(!/orchestrat|ARCHITECTURE|routed|approval|supervisor/i.test(s), 'prompt must not steer toward a product or architecture');
+});
 
 test('runDeepAnalyst builds rows from validated data and drops irrelevant stories', async () => {
   const synth = JSON.stringify({
@@ -131,7 +142,7 @@ test('industry questions group by sector from the article tags, largest first', 
   assert.deepStrictEqual(a.archetypes.map(g => g.title), ['Financial services and insurance (2 articles)', 'Healthcare (1 article)']);
   assert.deepStrictEqual(a.archetypes[0].rows.map(r => r.customer), ['Beta', 'Delta']);
   assert.match(a.lead, /They span 2 sectors; the largest are Financial services and insurance \(2\), Healthcare \(1\)\./);
-  assert.strictEqual(a.differencesTitle, 'What the designs have in common');
+  assert.strictEqual(a.differencesTitle, 'What the stories have in common');
   assert.deepStrictEqual(a.differences.map(d => d.dimension), ['Financial services and insurance', 'Across sectors']);
   assert.ok(a.caveats.some(c => /placed in one sector/.test(c)));
 });
