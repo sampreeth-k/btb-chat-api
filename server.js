@@ -35,7 +35,7 @@ const { buildClipIndex, pickClip, clipGate } = require('./lib/proofclips');
 const { correctKnownMetrics } = require('./lib/metrics');
 const { quantityBonus } = require('./lib/quantity');
 const { formatAnalystAnswer, parseAnalystAnswer } = require('./lib/analyst-format');
-const { runDeepAnalyst, renderDeepText, legacyFields } = require('./lib/analyst-deep');
+const { runDeepAnalyst, renderDeepText, legacyFields, isAccuracyQuestion, ACCURACY_RETRIEVAL_TERMS } = require('./lib/analyst-deep');
 
 // Clip for a story, or null when the question is not about that story.
 function clipFor(storyId, query, scope) {
@@ -1621,12 +1621,17 @@ const server = http.createServer(async (req, res) => {
     // LLM compare them. The relative threshold + absolute floor in retrieveHybrid
     // still guard against noise; we just widen the candidate pool.
     const isSuperlativeQuery = SUPERLATIVE_RE.test(query);
-    const ANALYST_DEEP_K = 24;
+    // Accuracy questions are answered by practice across many stories, so they search wider
+    // (more stories, a lower relevance cut-off, practice words added to the retrieval query).
+    const practiceQuery = analyst && isAccuracyQuestion(query);
+    const ANALYST_DEEP_K = practiceQuery ? 40 : 24;
     const effectiveTopK = analyst ? ANALYST_DEEP_K : (isSuperlativeQuery ? Math.min(topK * 5, 20) : topK);
 
     let topStories, topChunks, retrievalMode;
     try {
-      const result  = await retrieveHybrid(query, effectiveTopK, activeScope, analyst ? 0.5 : undefined);
+      const result  = await retrieveHybrid(
+        practiceQuery ? `${query} ${ACCURACY_RETRIEVAL_TERMS}` : query,
+        effectiveTopK, activeScope, practiceQuery ? 0.3 : (analyst ? 0.5 : undefined));
       topChunks     = result.chunks;
       topStories    = result.stories;
       retrievalMode = result.vectorMode ? 'hybrid' : 'keyword';

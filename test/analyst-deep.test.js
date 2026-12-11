@@ -146,3 +146,73 @@ test('isIndustryQuestion and sectorOf', () => {
   assert.strictEqual(sectorOf(['Data & AI']), 'Technology and IT services');
   assert.strictEqual(sectorOf(undefined), 'Technology and IT services');
 });
+
+
+// ── Accuracy / practice path ─────────────────────────────────────────────────
+const { isAccuracyQuestion } = require('../lib/analyst-deep');
+
+test('isAccuracyQuestion needs both an accuracy word and an AI word', () => {
+  assert.ok(isAccuracyQuestion('How do customers assure accurate results from GenAI apps?'));
+  assert.ok(isAccuracyQuestion('How do customers stop LLM hallucinations?'));
+  assert.ok(!isAccuracyQuestion('How are customers using watsonx Orchestrate?'));
+  assert.ok(!isAccuracyQuestion('How accurate is the invoice report?'));
+  assert.ok(!isAccuracyQuestion(''));
+});
+
+const PRACTICE_ITEMS = [
+  { storyId: 1, company: 'Alpha', title: 'Alpha story', published: '2026-02-06', passage: 'Answers are grounded in approved policy documents and cite the source. Every draft is reviewed by a claims adjuster before it is sent.' },
+  { storyId: 2, company: 'Beta', title: 'Beta story', published: '2026-03-01', passage: 'A reviewer approves each output. Accuracy reached 97% in testing.' },
+  { storyId: 3, company: 'Gamma', title: 'Gamma story', published: '2026-03-02', passage: 'Gamma cut costs.' },
+];
+const PRACTICE_EXTRACT = {
+  Alpha: JSON.stringify({ points: [
+    { theme: 'grounding', label: 'Reported', text: 'Answers are grounded in approved policy documents with citations.', quote: 'grounded in approved policy documents and cite the source' },
+    { theme: 'human', label: 'Reported', text: 'A claims adjuster reviews every draft.', quote: 'made up words that are not in the passage' },
+    { theme: 'bogus', label: 'Reported', text: 'Invalid theme.', quote: '' },
+    { theme: 'grounding', label: 'Reported', text: 'Duplicate theme is ignored.', quote: '' },
+  ] }),
+  Beta: JSON.stringify({ points: [
+    { theme: 'human', label: 'Reported', text: 'A reviewer approves each output.', quote: 'A reviewer approves each output' },
+    { theme: 'audit', label: 'Reported', text: 'Accuracy reached 99% in testing.', quote: '' },
+  ] }),
+  Gamma: JSON.stringify({ points: [] }),
+};
+
+test('runDeepAnalyst routes accuracy questions to practices and validates each point', async () => {
+  const out = await runDeepAnalyst({
+    question: 'How do customers assure accurate results from GenAI apps?', items: PRACTICE_ITEMS,
+    llm: fakeLlm(PRACTICE_EXTRACT), libraryTotal: 70, libraryUseCases: 65, capped: false,
+  });
+  const a = out.analyst;
+  assert.strictEqual(a.version, 2);
+  assert.deepStrictEqual(a.archetypes.map(g => g.title), [
+    'Make human review a structural step, not an afterthought (2 articles)',
+    'Ground answers in approved sources and show the citation (1 article)',
+  ]);
+  const human = a.archetypes[0].rows;
+  assert.deepStrictEqual(human.map(r => r.customer), ['Alpha', 'Beta']);
+  assert.strictEqual(human[0].quote, '');                       // invented quote dropped
+  assert.strictEqual(human[1].quote, 'A reviewer approves each output');
+  assert.strictEqual(human[0].date, 'Feb 6, 2026');
+  assert.ok(!a.archetypes.some(g => /Log, trace/.test(g.title))); // 99% is not in the passage
+  assert.deepStrictEqual(out.storyOrder, [1, 2]);
+  assert.deepStrictEqual(a.differences, []);
+  assert.ok(a.caveats.some(c => /customer stories published by IBM/.test(c)));
+  assert.ok(a.caveats.some(c => /1 retrieved article did not describe/.test(c)));
+  assert.match(a.lead, /^2 articles in the library/);
+  assert.match(renderDeepText(a), /Make human review a structural step/);
+});
+
+test('runDeepAnalyst practice path returns null when no story describes a practice', async () => {
+  const out = await runDeepAnalyst({
+    question: 'How do customers assure accurate results from GenAI apps?', items: [PRACTICE_ITEMS[2]],
+    llm: fakeLlm(PRACTICE_EXTRACT), libraryTotal: 70, libraryUseCases: 65, capped: false,
+  });
+  assert.strictEqual(out, null);
+});
+
+test('non-accuracy questions still use the architecture path', async () => {
+  const out = await runDeepAnalyst({ question: 'How are customers using Orchestrate?', items: ITEMS.slice(0, 1),
+    llm: fakeLlm(EXTRACT, ''), libraryTotal: 68, libraryUseCases: 63, capped: false });
+  assert.strictEqual(out.analyst.archetypes[0].rows[0].customer, 'Alpha');
+});
