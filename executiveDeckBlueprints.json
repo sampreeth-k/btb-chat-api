@@ -5316,5 +5316,194 @@
       ],
       "callToAction": "Read the full story at ibm.com"
     }
+  },
+  "72": {
+    "storyId": 72,
+    "style": "premium",
+    "customer": "L’Oréal",
+    "headline": "L’Oréal unified financial planning across 150 countries, 40 brands and 100,000 SKUs with IBM Planning Analytics and Cognos Analytics",
+    "subheadline": "Compass gives more than 3,000 users a common financial model, with approximately 300,000 report executions in peak months",
+    "heroStatement": "One financial model for 150 countries.",
+    "storyTheme": "Shared definitions plus separate local and central planning workloads let country teams test scenarios while global leaders compare profitability on a consistent basis.",
+    "challengeTitle": "Customer Challenge",
+    "challenge": "Adding country forecasts together doesn’t create a reliable global plan when product mappings and financial definitions don’t align. L’Oréal relied heavily on fragmented Excel spreadsheets, so finance teams reconciled local differences manually, while detailed local simulations competed with group reporting for capacity at budgeting and close.",
+    "challengeNarrative": "Country forecasts alone don’t make a reliable global plan without aligned definitions.",
+    "solutionTitle": "How IBM Helped",
+    "solution": "L’Oréal built Compass on IBM Planning Analytics (TM1 engine) and IBM Cognos Analytics, with a common model across 100,000 SKUs, 40 brands and 150 countries. Local models run country simulations, central models consolidate results for global analysis, and Cognos delivers the Compass Portal and Standard Reporting.",
+    "solutionNarrative": "One common model: local simulation, central consolidation, shared definitions.",
+    "metrics": [
+      {
+        "value": "3,000+",
+        "label": "Users working with Compass"
+      },
+      {
+        "value": "150",
+        "label": "Countries covered, across 40 brands and 100,000 SKUs"
+      },
+      {
+        "value": "~300,000",
+        "label": "Report executions in peak months"
+      },
+      {
+        "value": "Up to 10x",
+        "label": "Reduction in upgrade costs through shared testing methods"
+      }
+    ],
+    "outcomes": [
+      "A common financial model now spans 100,000 SKUs, 40 brands and 150 countries, replacing fragmented spreadsheet planning",
+      "More than 3,000 users generate approximately 300,000 report executions in peak months",
+      "Price-volume-mix analysis shows whether sales changed because of pricing, demand or product mix, covering essentially all L’Oréal sales (excluding acquisitions)",
+      "Shared testing methods developed with IBM product and engineering teams reduced upgrade costs by up to a factor of 10",
+      "During COVID, online and offline profit-and-loss views helped teams adjust media and other sales-support investments"
+    ],
+    "impact": [
+      "Country teams can test pricing and product scenarios while global leaders compare profitability and direct investment across 40 brands and 150 countries using consistent data.",
+      "Separating local simulation from central consolidation isolates heavy compute demand and clarifies where teams can adapt local planning and where they must follow group standards.",
+      "The same calculation capabilities now extend into supply-chain planning and tracking transformation programs’ costs and expected value, with containerized deployment on Red Hat OpenShift and a watsonx Orchestrate roadmap under evaluation."
+    ],
+    "impactCards": [
+      {
+        "title": "One model, 150 countries",
+        "body": "A common financial model across 100,000 SKUs, 40 brands and 150 countries replaced fragmented spreadsheets and gave teams a consistent basis for budgeting, forecasting and reporting."
+      },
+      {
+        "title": "3,000+ users at scale",
+        "body": "More than 3,000 users work with Compass, generating approximately 300,000 report executions in peak months."
+      },
+      {
+        "title": "Upgrade costs cut up to 10x",
+        "body": "Shared testing methods developed with IBM product and engineering teams reduced upgrade costs by up to a factor of 10."
+      },
+      {
+        "title": "Decisions on price, volume and mix",
+        "body": "Price-volume-mix and gross-margin analysis shows whether sales changed because of pricing, demand or product mix, so teams can see how a pricing decision changes profitability before committing to it."
+      }
+    ],
+    "products": [
+      "IBM Planning Analytics",
+      "IBM Cognos Analytics"
+    ],
+    "industry": "Consumer Goods",
+    "region": "EMEA",
+    "publishedDate": "Dec 9, 2026",
+    "articleUrl": "https://www.ibm.com/new/product-blog/how-loreal-scales-financial-planning-across-150-countries-with-ibm",
+    "accentColor": "0043CE",
+    "heroImage": "https://assets.ibm.com/adobe/assets/urn:aaid:aem:e206cb3c-5064-41b9-8cad-0c0b49627ff3/as/IBM_AIOM_DATA_SH020_LIFT_v001_12K.png?fmt=png-alpha&smartcrop[base]=5x2&dpr=on%2C1&width=1536&height=614",
+    "architectureImage": "https://assets.ibm.com/adobe/assets/urn:aaid:aem:7819b2fc-e18b-44b3-8b54-6e1ad9f7f301/as/lorealdiagramv3.png?fmt=png-alpha&dpr=on%2C1&width=1536",
+    "architectureImageAspectRatio": "1536x864",
+    "architectureImageSourceUrl": "https://assets.ibm.com/adobe/assets/urn:aaid:aem:7819b2fc-e18b-44b3-8b54-6e1ad9f7f301/as/lorealdiagramv3.png?fmt=png-alpha&dpr=on%2C1&width=1536",
+    "architectureCaption": "L’Oréal Compass architecture diagram, shown left to right in four stages above a Finance and Product Master Data band. 1. Source data: transactional source systems SAP ECC Core, SAP S/4HANA Core, SAP BO, SAP HR and other systems, plus local-to-central mapping, where product mapping is managed centrally in NEO (SAP S/4HANA) and mapping from local to central is done manually for SAP ECC. 2. Data integration and transformation in BIS: data feeds into the technical layer (raw data), then a transformation layer applies automatic business rules for mapping, consolidation, aggregations and P&L by destination. 3. Compass: a BI and portal layer with Cognos Analytics (portal and BI) and monitoring sits above two IBM Planning Analytics (TM1) tiers on the TM1 platform. The local tier and the central tier each hold profitability/P&L by product, by customer and by boutique (PLB), costs and HR by cost center, budgetary nature, and gross margin analysis by products and distribution channel; the XFER path transfers data from local to central. Monitoring, data audit and access rights surround the planning models. 4. Output and consumption: Compass feeds the group data platform for finance and other business analytics, then SAP Business Finance Consolidation and external publication for the financial market, serving business applications such as supply, royalties, transfer prices, tax and replenishment.",
+    "capabilityCallouts": [
+      "TM1 multidimensional cubes in memory",
+      "Local simulation and central consolidation tiers",
+      "Cognos Compass Portal and Standard Reporting",
+      "Price-volume-mix and gross margin analysis"
+    ],
+    "quickShare": {
+      "headline": "L’Oréal unified financial planning across 150 countries, 40 brands and 100,000 SKUs with IBM Planning Analytics and Cognos Analytics",
+      "bullets": [
+        "Country forecasts don’t add up to a reliable global plan when product mappings and financial definitions don’t align; L’Oréal relied heavily on fragmented Excel spreadsheets, and local simulations competed with group reporting for capacity.",
+        "L’Oréal built Compass, its global financial planning and analysis platform, on IBM Planning Analytics and IBM Cognos Analytics, with a common financial model across 100,000 SKUs, 40 brands and 150 countries.",
+        "Local models support country simulations while central models consolidate results for global analysis; more than 3,000 users generate approximately 300,000 report executions in peak months.",
+        "Shared testing methods developed with IBM product and engineering teams reduced upgrade costs by up to a factor of 10, and during COVID online and offline P&L views helped teams adjust media and sales-support investments.",
+        "Next steps under evaluation include containerized Planning Analytics and Cognos on Red Hat OpenShift in a private cloud, migration to TM1 v12 and a roadmap to connect with watsonx Orchestrate."
+      ],
+      "callToAction": "Read the full story at ibm.com"
+    }
+  },
+  "73": {
+    "storyId": 73,
+    "style": "premium",
+    "customer": "Fiducia AI",
+    "headline": "Fiducia AI runs IBM OpenRAG and IBM Granite on IBM Power CPUs without GPUs to bring grounded AI to air-gapped environments",
+    "subheadline": "Document ingestion, retrieval and model inference stay inside the customer-controlled network, so sensitive data and prompts never leave",
+    "heroStatement": "Grounded AI, inside your air gap.",
+    "storyTheme": "Separating knowledge retrieval, model serving and application behavior lets AI run on CPUs inside environments the customer controls.",
+    "challengeTitle": "Customer Challenge",
+    "challenge": "Sensitive content such as industrial manuals, banking records and legal or compliance documents can’t be sent to an external model service. For organizations that restrict external connectivity, document processing, retrieval and model inference all have to run inside the approved environment, and a local model still needs relevant enterprise context.",
+    "challengeNarrative": "Every step from private data to answer must run inside the approved environment.",
+    "solutionTitle": "How IBM Helped",
+    "solution": "Fiducia AI deployed IBM Granite inference and the IBM OpenRAG stack on IBM Power CPUs without GPUs. KnowledgeX (OpenRAG) ingests, indexes and retrieves content, IntelliX serves Granite through vLLM, and SpeedShotX delivers agents and workflows to users, all inside the customer-controlled network.",
+    "solutionNarrative": "Retrieve with OpenRAG, serve Granite on Power CPUs, deliver through agents.",
+    "metrics": [
+      {
+        "value": "0 GPUs",
+        "label": "Required to run Granite inference and the OpenRAG stack on IBM Power CPUs"
+      },
+      {
+        "value": "Air-gapped",
+        "label": "Ingestion, retrieval and inference inside an isolated network"
+      },
+      {
+        "value": "3",
+        "label": "Fiducia solutions on the stack: KnowledgeX, IntelliX and SpeedShotX"
+      },
+      {
+        "value": "ppc64le",
+        "label": "Power architecture the stack was rebuilt and validated on"
+      }
+    ],
+    "outcomes": [
+      "Granite inference and the OpenRAG stack run on IBM Power CPUs without GPUs, an alternative to buying GPUs for every AI deployment",
+      "Fully air-gapped operation keeps sensitive documents, prompts and AI processing inside an isolated network",
+      "End users get grounded responses from approved enterprise knowledge within the environment their organization controls",
+      "The application architecture stayed intact on Power; the work centered on compiling, packaging and testing for ppc64le",
+      "Standardized benchmarks on an IBM Power S1112 against x86 cloud configurations are planned next (no results reported yet)"
+    ],
+    "impact": [
+      "Organizations with restrictive data requirements can query sensitive enterprise information without sending documents or prompts to external AI services or depending on internet availability.",
+      "Running on CPUs, and exploring activation of installed Power cores that haven’t been activated (\"dark cores\"), could reduce new hardware purchases, once activation, licensing and operating costs are included in total cost of ownership.",
+      "Separating retrieval, model serving and application behavior gives Fiducia a reusable foundation for new document collections and workflows without designing around a single model provider or hardware environment."
+    ],
+    "impactCards": [
+      {
+        "title": "AI without GPUs",
+        "body": "Fiducia deployed Granite inference and the OpenRAG stack on IBM Power CPUs without GPUs, an alternative to buying GPUs for every AI deployment."
+      },
+      {
+        "title": "Fully air-gapped",
+        "body": "Document ingestion, retrieval and model inference run inside a network isolated from external networks, so documents and prompts are not sent to external AI services."
+      },
+      {
+        "title": "Grounded in your documents",
+        "body": "KnowledgeX uses IBM OpenRAG to ingest, index, retrieve and rerank approved content so answers are grounded in the organization’s own knowledge."
+      },
+      {
+        "title": "Benchmarks next",
+        "body": "Fiducia plans standardized tests on an IBM Power S1112 against equivalent x86 cloud configurations, covering ingestion, retrieval quality, time to first token and total response latency."
+      }
+    ],
+    "products": [
+      "IBM OpenRAG",
+      "IBM Granite",
+      "IBM Power"
+    ],
+    "industry": "Artificial Intelligence",
+    "region": "AMER",
+    "publishedDate": "Dec 10, 2026",
+    "articleUrl": "https://www.ibm.com/new/product-blog/fiducia-ai-brings-grounded-ai-to-air-gapped-environments-with-ibm-openrag-and-ibm-power",
+    "accentColor": "0043CE",
+    "heroImage": "https://assets.ibm.com/is/image/ibm/operate-and-improve-back-office-processes-5:5x2?fmt=png-alpha&dpr=on%2C1&wid=1536&hei=614",
+    "architectureImage": "https://assets.ibm.com/adobe/assets/urn:aaid:aem:3073fe26-c51a-4e81-8cfe-b28bbe33ae3c/as/fiduciaopenragdiagram.png?fmt=png-alpha&dpr=on%2C1&width=1536",
+    "architectureImageAspectRatio": "1536x895",
+    "architectureImageSourceUrl": "https://assets.ibm.com/adobe/assets/urn:aaid:aem:3073fe26-c51a-4e81-8cfe-b28bbe33ae3c/as/fiduciaopenragdiagram.png?fmt=png-alpha&dpr=on%2C1&width=1536",
+    "architectureCaption": "Fiducia AI architecture, titled \"Sovereign. Air-gapped. Under your control.\" Enterprise data sources (documents such as PDF, Word and text, databases, enterprise applications, file shares and content repositories, and other sources) ingest documents into KnowledgeX, built on IBM OpenRAG, which runs document ingestion, indexing, retrieval and custom reranking. Relevant context passes to IntelliX, the model deployment and inference layer, which serves open-weight models via vLLM, including IBM Granite (for example 3.8 and 4.2) and other models (Llama, Gemma, Qwen), plus additional AI capabilities such as Whisper (speech-to-text) and YOLO (object detection). Model responses flow to SpeedShotX, a metadata-driven application platform with AI agents (task-specific agents and workflows) and custom experiences that integrate with enterprise applications, serving end users and applications who ask questions, get grounded, context-aware responses and complete tasks through AI agents. A dashed, potential-future connection links watsonx.data (enterprise data and analytics) to KnowledgeX and SpeedShotX. Supported deployment environments are IBM Power (ppc64le), x86 infrastructure and IBM Cloud, with deployment options on-premises, air-gapped or disconnected, hybrid and cloud: keep your data, models and inference within your control.",
+    "capabilityCallouts": [
+      "OpenRAG ingestion, retrieval and reranking",
+      "Granite served with vLLM on Power CPUs",
+      "Task-specific AI agents",
+      "On-prem, air-gapped, hybrid or cloud"
+    ],
+    "quickShare": {
+      "headline": "Fiducia AI runs IBM OpenRAG and IBM Granite on IBM Power CPUs without GPUs to bring grounded AI to air-gapped environments",
+      "bullets": [
+        "Sensitive content such as industrial manuals, banking records and legal or compliance documents can’t be sent to external model services, so ingestion, retrieval and inference must all run inside the approved environment.",
+        "Fiducia AI, based in San Ramon, California, built KnowledgeX on IBM OpenRAG (Docling, OpenSearch and Langflow) to ingest, index, retrieve and rerank approved content, with IntelliX serving IBM Granite through vLLM and SpeedShotX delivering agents and workflows.",
+        "Granite inference and the OpenRAG stack run on IBM Power CPUs without GPUs; Fiducia rebuilt the containers and applications for ppc64le while the application architecture stayed intact.",
+        "The architecture supports fully air-gapped operation, keeping documents, prompts and AI processing inside an isolated network and delivering grounded responses from approved enterprise knowledge.",
+        "Standardized tests on an IBM Power S1112 against x86 cloud configurations are planned next; the blog does not yet report performance or cost results."
+      ],
+      "callToAction": "Read the full story at ibm.com"
+    }
   }
 }

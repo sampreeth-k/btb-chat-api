@@ -355492,5 +355492,200 @@
       0.04846658185124397,
       -0.029630649834871292
     ]
+  },
+  {
+    "storyId": 72,
+    "company": "L’Oréal",
+    "title": "How L’Oréal scales financial planning across 150 countries with IBM",
+    "industry": [
+      "Consumer Goods",
+      "Retail"
+    ],
+    "region": "EMEA",
+    "articleUrl": "https://www.ibm.com/new/product-blog/how-loreal-scales-financial-planning-across-150-countries-with-ibm",
+    "chunkIndex": 0,
+    "text": "How L’Oréal scales financial planning across 150 countries with IBM. L’Oréal uses IBM Planning Analytics and Cognos Analytics software to unify financial planning for more than 3,000 users, 100,000 SKUs, across up to 300,000 reports per month. Published 09 December 2026. Authors: Laurent Mesnier, Soufiane Azizi, Ayushi Jain. Adding country forecasts together doesn’t create a reliable global plan when the underlying product mappings and financial definitions don’t align. For L’Oréal, pricing and investment decisions depend on understanding whether sales changed because of changing prices, greater demand or a different product mix. Fragmented spreadsheets once helped support that analysis. Without consistent definitions around the globe, finance teams must reconcile local differences manually before they can confidently compare performance or decide where to direct resources. The world’s largest cosmetics and beauty company, headquartered in Clichy, France, built its global financial planning and analysis platform, Compass, on IBM Planning Analytics and IBM Cognos Analytics. The goal was to establish a common financial model across 100,000 SKUs, 40 brands and 150 countries. The architecture also addresses a computing challenge: detailed local simulations can compete with group reporting for capacity during budgeting and financial close. Compass separates those workloads, allowing in-country teams to explore scenarios while central models consolidate results for global analysis."
+  },
+  {
+    "storyId": 72,
+    "company": "L’Oréal",
+    "title": "How L’Oréal scales financial planning across 150 countries with IBM",
+    "industry": [
+      "Consumer Goods",
+      "Retail"
+    ],
+    "region": "EMEA",
+    "articleUrl": "https://www.ibm.com/new/product-blog/how-loreal-scales-financial-planning-across-150-countries-with-ibm",
+    "chunkIndex": 1,
+    "text": "Scale of Compass and the use case. Today, more than 3,000 users at L’Oréal work with Compass, generating approximately 300,000 report executions in peak months. They share a consistent basis for planning and reporting while retaining the local detail needed to evaluate product profitability and investment choices. This post explores how L’Oréal combines shared data definitions, separate planning workloads and IBM analytic solutions. This approach helps country teams test pricing scenarios while giving global leaders a consistent basis for comparing profitability and directing investment across 40 brands and 150 countries. Before Compass, L’Oréal relied heavily on fragmented Excel spreadsheets for planning and performance tracking. Teams needed a consistent basis for budgeting, forecasting and reporting while retaining flexibility for local business requirements. Standardizing definitions and processes had to accompany the technology change, so a product or financial measure meant the same thing across countries. A core use case is price-volume-mix analysis, which separates changes in sales into the effects of pricing, quantities sold and the mix of products customers buy. Planning Analytics models the business and performs the underlying calculations, while Cognos Analytics presents the results for finance teams and business leaders."
+  },
+  {
+    "storyId": 72,
+    "company": "L’Oréal",
+    "title": "How L’Oréal scales financial planning across 150 countries with IBM",
+    "industry": [
+      "Consumer Goods",
+      "Retail"
+    ],
+    "region": "EMEA",
+    "articleUrl": "https://www.ibm.com/new/product-blog/how-loreal-scales-financial-planning-across-150-countries-with-ibm",
+    "chunkIndex": 2,
+    "text": "Price-volume-mix and gross margin analysis. The analysis runs at monthly financial close, when teams finalize the period’s results, and during simulation cycles. It covers essentially all L’Oréal sales, excluding acquisitions. Users can investigate whether growth comes from changed prices, increased demand or a different product mix. Then, they can adjust product priorities, pricing and advertising investment according to the data. Gross margin measures sales revenue after subtracting the cost of the products sold. Compass breaks down changes in margin by price, cost, volume and mix across products and distribution channels. Linking those effects helps teams assess how a pricing decision changes profitability before committing to it. The architecture diagram, source systems and transformation: In the architecture diagram, source systems on the left include SAP ECC, SAP S/4HANA, SAP BusinessObjects, SAP HR and other applications. They supply recorded business results and other source data. CSV file feeds enter the raw-data technical layer within the integration component called BIS (business information systems). The transformation layer standardizes and combines local data for group reporting by using the shared finance and product definitions shown in the diagram. It creates profit-and-loss views of revenue, expenses and profitability. NEO, L’Oréal’s SAP S/4HANA environment, manages product mapping centrally, while SAP ECC teams maintain local-to-central mappings manually."
+  },
+  {
+    "storyId": 72,
+    "company": "L’Oréal",
+    "title": "How L’Oréal scales financial planning across 150 countries with IBM",
+    "industry": [
+      "Consumer Goods",
+      "Retail"
+    ],
+    "region": "EMEA",
+    "articleUrl": "https://www.ibm.com/new/product-blog/how-loreal-scales-financial-planning-across-150-countries-with-ibm",
+    "chunkIndex": 3,
+    "text": "IBM Planning Analytics at the center of the diagram. At the center of the diagram, IBM Planning Analytics supplies planning and calculation capabilities through its server component TM1 engine. TM1 holds multidimensional data in memory, organizing it into cubes that users can analyze by dimensions such as product, country, customer and time. IBM provides the granularity and scalability that enables Compass models to cover profitability by product, customer and boutique, alongside costs, human resources and gross margin by distribution channel. Planning Analytics Workspace enables self-service dashboarding while Cognos Analytics delivers the Compass Portal and Standard Reporting. The central model has a theoretical space of approximately 10²⁷ possible data intersections. Each intersection combines members of dimensions such as product, customer, time and planning version. That figure describes the model’s potential combinations. Furthermore, it doesn’t represent a count of stored transactions or calculations executed for every report. The local tier hosts roughly 30 functional instances across 15 technical platforms. Some instances group countries together. However, France, China and the United States have dedicated instances. Country teams use these models for detailed simulations. The transfer path labeled XFER carries data into the central tier, where zone, division and group teams consolidate results and analyze the wider business."
+  },
+  {
+    "storyId": 72,
+    "company": "L’Oréal",
+    "title": "How L’Oréal scales financial planning across 150 countries with IBM",
+    "industry": [
+      "Consumer Goods",
+      "Retail"
+    ],
+    "region": "EMEA",
+    "articleUrl": "https://www.ibm.com/new/product-blog/how-loreal-scales-financial-planning-across-150-countries-with-ibm",
+    "chunkIndex": 4,
+    "text": "Local and central tiers, Cognos Analytics layer and downstream consumers. The two tiers serve distinct workloads. Local models support active simulation, while central models emphasize consolidated analysis and reporting. This separation lets L’Oréal isolate heavy compute demand and tailor model design to each purpose. It also establishes where teams can adapt local planning and where they must follow group standards. Cognos Analytics occupies the business intelligence and portal layer above both tiers. It supports Planning Analytics data sources and provides Compass users with reports over the TM1 cubes. Monitoring, data-audit components and access rights surround the planning models, supporting operation and oversight of the shared environment. On the right, Compass feeds the group data platform for finance and other business analytics, alongside SAP Business Finance Consolidation. The diagram also connects the group data platform to that consolidation system, which supports external financial publication. Business consumers span supply planning, replenishment, tax, royalties and transfer pricing, meaning prices applied to transactions between group entities."
+  },
+  {
+    "storyId": 72,
+    "company": "L’Oréal",
+    "title": "How L’Oréal scales financial planning across 150 countries with IBM",
+    "industry": [
+      "Consumer Goods",
+      "Retail"
+    ],
+    "region": "EMEA",
+    "articleUrl": "https://www.ibm.com/new/product-blog/how-loreal-scales-financial-planning-across-150-countries-with-ibm",
+    "chunkIndex": 5,
+    "text": "Results: COVID response, expanded use cases, upgrade costs and adoption. During COVID, Compass helped L’Oréal track the shift from physical retail to online sales. Teams added views to monitor and simulate online and offline profit and loss, then used them to adjust media and other sales-support investments. Customer identity alone couldn’t distinguish the channels because the same boutique or business could buy or sell through both. The analysis had to preserve that distinction. Planning Analytics has also expanded into supply-chain planning, including cost and gross-margin simulation by customer and distribution center, and into tracking transformation programs’ costs and expected value. These uses extend the same calculation capabilities to operational decisions. Finance and business users gain a consistent basis for discussing what has changed and where to direct resources. Operating costs improved too. Shared testing methods developed with IBM product and engineering teams reduced upgrade costs by up to a factor of 10. That result addresses the recurring expense of adopting new releases and validating them against L’Oréal’s demanding models. Adoption required its own investment. L’Oréal combined executive sponsorship with a dedicated internal team to support users and resolve difficulties. That support helped teams move from separate spreadsheets into standardized processes while learning how to exercise local flexibility within the common model."
+  },
+  {
+    "storyId": 72,
+    "company": "L’Oréal",
+    "title": "How L’Oréal scales financial planning across 150 countries with IBM",
+    "industry": [
+      "Consumer Goods",
+      "Retail"
+    ],
+    "region": "EMEA",
+    "articleUrl": "https://www.ibm.com/new/product-blog/how-loreal-scales-financial-planning-across-150-countries-with-ibm",
+    "chunkIndex": 6,
+    "text": "Next steps and the AI roadmap. L’Oréal sizes today’s infrastructure for peaks around closing, forecasting and budgeting. Its next step under evaluation includes containerized Planning Analytics and Cognos Analytics on Red Hat OpenShift in a private cloud, alongside migration to Planning Analytics TM1 v12. The aim is greater flexibility in allocating capacity while retaining control of the environment. With IBM Planning Analytics and IBM Cognos Analytics, L’Oréal has replaced fragmented spreadsheet planning with a common financial model across 100,000 SKUs, 40 brands and 150 countries. Local teams can test pricing and product scenarios while global leaders compare profitability and direct investment by using consistent data. During the shift to online sales, that foundation helped teams redirect investment toward the channels customers were using. Building on its widespread adoption of generative AI across the group, spearheaded by internal tools like L’Oréal GPT, L’Oréal plans to extend this AI maturity into its core financial planning. Working alongside IBM, the roadmap includes connecting Planning Analytics with watsonx Orchestrate AI platform capabilities as they become production ready. The goals include shortening financial closes, enabling questions in everyday language, generating written explanations of results and supporting AI-assisted scenario modeling. These plans extend the same practical objective: helping finance teams move from understanding performance to deciding how to respond."
+  },
+  {
+    "storyId": 72,
+    "company": "L’Oréal",
+    "title": "How L’Oréal scales financial planning across 150 countries with IBM",
+    "industry": [
+      "Consumer Goods",
+      "Retail"
+    ],
+    "region": "EMEA",
+    "articleUrl": "https://www.ibm.com/new/product-blog/how-loreal-scales-financial-planning-across-150-countries-with-ibm",
+    "chunkIndex": 7,
+    "text": "L’Oréal Compass architecture diagram (image description). The diagram is titled L’Oréal Compass Architecture Diagram, with a Finance and Product Master Data band across the top and four numbered stages from left to right. 1. Source Data: transactional source systems SAP ECC Core, SAP S/4HANA Core, SAP BO, SAP HR and Other Systems; and Local to Central Mapping, where product mapping is managed centrally in NEO (SAP S/4HANA) and mapping local to central is done manually for SAP ECC. 2. Data Integration and Transformation (BIS): Technical Layer (Raw Data), where data feeds into the technical layer, then a Transformation Layer with automatic business rules: mapping, consolidation, aggregations and P&L by destination. 3. Compass: a BI and Portal section with a portal, BI and Cognos Analytics plus monitoring, above two IBM Planning Analytics (TM1) tiers, Local and Central, each on the TM1 Platform X15. Each tier shows profitability/P&L by product, profitability/P&L by customer, profitability/P&L by boutique (PLB), costs and HR by cost center and budgetary nature, and gross margin analysis by products and distribution channel. An XFER transfer step moves data from the local tier to the central tier. Each tier has a Data Audit component, and monitoring and access rights sit beneath. 4. Output and Consumption: business applications (supply, royalties, transfer prices, tax, replenishment), the Group Data Platform for Finance and other métier analytics, SAP Business Finance Consolidation, and external publication for the financial market. A legend marks the arrow as data flow."
+  },
+  {
+    "storyId": 73,
+    "company": "Fiducia AI",
+    "title": "Fiducia AI brings grounded AI to air-gapped environments with IBM OpenRAG and IBM Power",
+    "industry": [
+      "Artificial Intelligence",
+      "Technology"
+    ],
+    "region": "AMER",
+    "articleUrl": "https://www.ibm.com/new/product-blog/fiducia-ai-brings-grounded-ai-to-air-gapped-environments-with-ibm-openrag-and-ibm-power",
+    "chunkIndex": 0,
+    "text": "Fiducia AI brings grounded AI to air-gapped environments with IBM OpenRAG and IBM Power. Fiducia AI combines IBM OpenRAG, Granite foundation models and Power servers to ground answers in enterprise documents and run AI on CPUs while keeping data and prompts within customer-controlled environments. Published 10 December 2026. Authors: Ganesh Harinath, Chad Jennings. Enterprise AI has to bring useful answers to sensitive data without taking that data outside the organization’s control. That requirement extends beyond the large language model to document processing, retrieval and the applications that handle user questions. For organizations that restrict external connectivity, every step on the path from private information to an answer needs to operate inside the approved environment. Fiducia AI, an enterprise AI company headquartered in San Ramon, California, built an architecture around that requirement by using IBM OpenRAG, IBM Granite and IBM Power. It deployed Granite inference and the OpenRAG stack on Power CPUs without GPUs, creating a deployment option for organizations that need AI grounded in their own knowledge. In an air-gapped deployment, document ingestion, retrieval and model inference run inside a network isolated from external networks. This setup enables users to query sensitive enterprise information without sending documents or prompts to external AI services. In this blog post, learn how Fiducia AI’s architecture brings enterprise knowledge and model execution into environments the customer controls. Explore what it took to run the stack on Power CPUs and how those choices support deployment flexibility and potential infrastructure savings."
+  },
+  {
+    "storyId": 73,
+    "company": "Fiducia AI",
+    "title": "Fiducia AI brings grounded AI to air-gapped environments with IBM OpenRAG and IBM Power",
+    "industry": [
+      "Artificial Intelligence",
+      "Technology"
+    ],
+    "region": "AMER",
+    "articleUrl": "https://www.ibm.com/new/product-blog/fiducia-ai-brings-grounded-ai-to-air-gapped-environments-with-ibm-openrag-and-ibm-power",
+    "chunkIndex": 1,
+    "text": "The use case: sensitive data, digital sovereignty and retrieval. The use case starts with information employees need but can’t send to an external model service. Industrial manuals, banking records and legal or compliance documents can contain sensitive operational details. Fiducia’s design prioritizes digital sovereignty, enabling the organization to retain control over where its data and AI processing reside. An air-gapped deployment goes further by operating without a connection to external networks or the internet. A local model still needs access to relevant enterprise information. Document collections can exceed the amount of text a model can handle in one request, and including entire collections adds unnecessary processing. Fiducia’s KnowledgeX, the company’s enterprise knowledge solution, uses OpenRAG to ingest and index approved content, then retrieve relevant passages when a user asks a question. Staff can query that content through an application rather than manually navigating multiple documents. For an industrial-manual query, for example, the intended flow retrieves the relevant instructions before the local model prepares a response. In the defense-oriented design, the same sequence runs entirely inside an approved network. Both examples describe intended applications of the architecture."
+  },
+  {
+    "storyId": 73,
+    "company": "Fiducia AI",
+    "title": "Fiducia AI brings grounded AI to air-gapped environments with IBM OpenRAG and IBM Power",
+    "industry": [
+      "Artificial Intelligence",
+      "Technology"
+    ],
+    "region": "AMER",
+    "articleUrl": "https://www.ibm.com/new/product-blog/fiducia-ai-brings-grounded-ai-to-air-gapped-environments-with-ibm-openrag-and-ibm-power",
+    "chunkIndex": 2,
+    "text": "The architecture: KnowledgeX and IBM OpenRAG, ingestion, indexing and reranking. The architecture diagram starts with enterprise data sources (on the left). Documents, databases and content repositories feed KnowledgeX, powered by IBM OpenRAG. OpenRAG combines Docling, OpenSearch and Langflow into a ready-to-use agentic RAG solution that prepares and indexes enterprise content, retrieves relevant information. It also orchestrates AI workflows that can reason across multiple steps and refine context to deliver grounded responses. This approach provides KnowledgeX with an integrated foundation for grounding AI, which Fiducia extends to meet enterprise requirements. First, approved documents enter the ingestion and indexing stages. Docling parses documents and divides them into smaller passages or chunks. OpenSearch stores document content and associated embeddings, numerical representations that support searches by meaning. This preparation lets the application find relevant material without sending an entire PDF, Word document or repository to the language model on every request. Next, KnowledgeX retrieves candidate passages for the user’s question and applies custom reranking. Reranking reassesses those results to prioritize the passages most relevant to the request. Fiducia also adds enterprise-data connectors and is optimizing ingestion and indexing for environments with limited resources."
+  },
+  {
+    "storyId": 73,
+    "company": "Fiducia AI",
+    "title": "Fiducia AI brings grounded AI to air-gapped environments with IBM OpenRAG and IBM Power",
+    "industry": [
+      "Artificial Intelligence",
+      "Technology"
+    ],
+    "region": "AMER",
+    "articleUrl": "https://www.ibm.com/new/product-blog/fiducia-ai-brings-grounded-ai-to-air-gapped-environments-with-ibm-openrag-and-ibm-power",
+    "chunkIndex": 3,
+    "text": "IntelliX, Granite, SpeedShotX and deployment elements. The diagram’s relevant-context connection carries the selected material to IntelliX, Fiducia’s model deployment and operation solution, separating knowledge retrieval from model execution. IntelliX serves Granite through a vLLM container (vLLM is software for running language models and serving their responses). Granite’s open weights make local execution possible. Fiducia has tested Granite 4.2 alongside models from Llama, Gemma and Qwen, giving it options to match model size and capabilities to the workload. The model-response connection in the diagram leads to SpeedShotX, Fiducia’s visual AI platform. It uses metadata, information describing the application or product structure, to configure custom experiences and task-specific AI agents. Those agents use models and connected services to carry out workflow steps. SpeedShotX combines enterprise context from KnowledgeX with IntelliX responses. It then presents answers or workflow results to users and enterprise applications. At the bottom of the diagram, IBM Power, x86 infrastructure and IBM Cloud are the deployment elements. Components can run together locally or across a hybrid arrangement that connects on-premises and cloud environments. For an air-gapped deployment, document processing, data stores and model execution must all remain inside the approved network. Required model files and software dependencies must be available locally, alongside internal identity checks, permissions and audit records."
+  },
+  {
+    "storyId": 73,
+    "company": "Fiducia AI",
+    "title": "Fiducia AI brings grounded AI to air-gapped environments with IBM OpenRAG and IBM Power",
+    "industry": [
+      "Artificial Intelligence",
+      "Technology"
+    ],
+    "region": "AMER",
+    "articleUrl": "https://www.ibm.com/new/product-blog/fiducia-ai-brings-grounded-ai-to-air-gapped-environments-with-ibm-openrag-and-ibm-power",
+    "chunkIndex": 4,
+    "text": "watsonx.data connection, running on IBM Power, dark cores and next steps. The dashed watsonx.data data store connections (at the top of the diagram) represent a potential future integration approach. Fiducia plans a loosely coupled connection through Model Context Protocol (MCP). That connection would access authorized enterprise data while KnowledgeX retains responsibility for retrieval and reranking. Running this architecture on Power required work across the software dependencies. Fiducia’s Power deployment uses ppc64le, a processor architecture different from the x86 architecture targeted by many AI packages. Fiducia rebuilt OpenRAG containers and dependencies, validated the Granite-serving runtime and rebuilt KnowledgeX and IntelliX for Power. The application architecture stayed intact; the work centered on compiling, packaging and testing software for the target hardware. The demonstrated CPU execution gives customers an alternative to buying GPUs for every AI deployment. Fiducia is also exploring installed Power processor cores that haven’t been activated, sometimes called “dark cores,” that customers could activate for AI workloads. Reusing that capacity could reduce new hardware purchases. Teams still need to include activation, software licensing and operating costs in the total cost of ownership calculation. Comparable performance and cost results are the next step. Fiducia plans standardized tests on an IBM Power S1112 against x86 cloud configurations with equivalent resources. The measurements will cover ingestion, retrieval quality and inference, including time to first token, how long users wait for the response to begin, and total response latency. Those results will help match infrastructure choices to acceptable user wait times and deployment costs."
+  },
+  {
+    "storyId": 73,
+    "company": "Fiducia AI",
+    "title": "Fiducia AI brings grounded AI to air-gapped environments with IBM OpenRAG and IBM Power",
+    "industry": [
+      "Artificial Intelligence",
+      "Technology"
+    ],
+    "region": "AMER",
+    "articleUrl": "https://www.ibm.com/new/product-blog/fiducia-ai-brings-grounded-ai-to-air-gapped-environments-with-ibm-openrag-and-ibm-power",
+    "chunkIndex": 5,
+    "text": "Reusable foundation and conclusion. Separating knowledge retrieval, model serving and application behavior gives Fiducia a reusable foundation for new document collections and workflows. Teams can adapt connectors or user experiences while retaining the same request path. Growth still requires capacity planning and workload testing, but it doesn’t require redesigning the application around a single model provider or hardware environment. IBM OpenRAG supplies the document-to-context foundation. Granite enables local model execution, and Power adds a demonstrated CPU deployment option. Together, they help Fiducia bring AI to organizations with restrictive data requirements and potentially reuse existing infrastructure. This architecture supports fully air-gapped operation, keeping sensitive documents, prompts and AI processing inside an isolated network. For financial institutions and other enterprises with strict security requirements, it enables access to enterprise knowledge without sending private information to external AI services or depending on internet availability. This secure setup enables end users to ask questions against approved enterprise knowledge and receive grounded responses within the environment their organization controls."
+  },
+  {
+    "storyId": 73,
+    "company": "Fiducia AI",
+    "title": "Fiducia AI brings grounded AI to air-gapped environments with IBM OpenRAG and IBM Power",
+    "industry": [
+      "Artificial Intelligence",
+      "Technology"
+    ],
+    "region": "AMER",
+    "articleUrl": "https://www.ibm.com/new/product-blog/fiducia-ai-brings-grounded-ai-to-air-gapped-environments-with-ibm-openrag-and-ibm-power",
+    "chunkIndex": 6,
+    "text": "Fiducia AI architecture diagram (image description). The diagram is headed \"Sovereign. Air-gapped. Under your control.\" with the tagline Enterprise AI solutions for a more secure, intelligent tomorrow, and notes that Fiducia AI combines IBM OpenRAG, Granite and IBM Power with its KnowledgeX, IntelliX and SpeedShotX products to deliver customizable AI solutions in customer-controlled environments. The Fiducia AI logo is shown with the tagline AI intelligence you can trust, and an IBM Silver Partner badge. Left to right: Enterprise Data Sources (documents such as PDF, Word and text, databases, enterprise applications, file shares and content repositories, other sources) feed, via ingest documents, KnowledgeX, built on IBM OpenRAG, with the stages document ingestion, indexing, retrieval and custom reranking. Relevant context passes to IntelliX (model deployment and inference): open-weight models via vLLM, including IBM Granite (for example 3.8, 4.2) and other models (Llama, Gemma, Qwen), and additional AI capabilities such as Whisper (speech-to-text) and YOLO (object detection). Model responses flow to SpeedShotX (metadata-driven application platform) with AI agents (task-specific agents and workflows) and custom experiences that integrate with enterprise applications. End users and applications ask questions, get grounded, context-aware responses, complete tasks through AI agents, and other use cases. A watsonx.data box (enterprise data and analytics) at the top is connected by dashed lines. Supported deployment environments: IBM Power (ppc64le), x86 infrastructure and IBM Cloud. Deployment options: on-premises, air-gapped or disconnected, hybrid and cloud. Keep your data, models and inference within your control."
   }
 ]
