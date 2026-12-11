@@ -673,7 +673,7 @@ function useCaseStoryIds(query, pool) {
  * Falls back to keyword-only when CORPUS is empty (e.g. cold start without
  * corpus.json) so the endpoint never goes dark.
  */
-async function retrieveHybrid(query, k, scope, relRatio) {
+async function retrieveHybrid(query, k, scope, relRatio, perStory) {
   const q        = query.toLowerCase();
   const rawTerms = q.split(/\s+/).filter(t => t.length > 1 && !STOP_WORDS.has(t));
   const terms    = expandTerms(rawTerms, q);
@@ -890,7 +890,7 @@ async function retrieveHybrid(query, k, scope, relRatio) {
     } else {
       // Max 2 chunks per story; 4 when the conversation pinned a project or the answer
       // is narrowed to one or two stories (a long interview needs more than two excerpts).
-      const maxPerStory = (scope && scope.project) || topStories.length <= 2 ? 4 : 2;
+      const maxPerStory = (scope && scope.project) || topStories.length <= 2 ? 4 : (perStory || 2);
       const chunkCounts = {};
       for (const { chunk, score } of chunkScored) {
         chunkCounts[chunk.storyId] = (chunkCounts[chunk.storyId] || 0) + 1;
@@ -1631,7 +1631,7 @@ const server = http.createServer(async (req, res) => {
     try {
       const result  = await retrieveHybrid(
         practiceQuery ? `${query} ${ACCURACY_RETRIEVAL_TERMS}` : query,
-        effectiveTopK, activeScope, practiceQuery ? 0.3 : (analyst ? 0.5 : undefined));
+        effectiveTopK, activeScope, practiceQuery ? 0.3 : (analyst ? 0.5 : undefined), practiceQuery ? 3 : undefined);
       topChunks     = result.chunks;
       topStories    = result.stories;
       retrievalMode = result.vectorMode ? 'hybrid' : 'keyword';
