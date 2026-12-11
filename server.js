@@ -279,9 +279,10 @@ function detectMultiStoryQuery(query) {
   if (!intentRe.test(qLow)) return null;
 
   for (const companyName of MULTI_STORY_COMPANIES) {
-    // Match any token of the company name (handles "Blue Pearl" → "blue", "pearl")
+    // Match any token of the company name (handles "Blue Pearl" → "blue", "pearl").
+    // Whole words only, so "Blueprints" does not match "blue".
     const tokens = companyName.split(/\s+/).filter(t => t.length >= 4);
-    const matches = tokens.some(t => qLow.includes(t));
+    const matches = tokens.some(t => new RegExp(`\\b${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`).test(qLow));
     if (matches) {
       const ids = COMPANY_STORY_INDEX[companyName];
       const stories = ids
