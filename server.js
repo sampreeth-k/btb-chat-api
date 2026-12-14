@@ -35,7 +35,7 @@ const { buildClipIndex, pickClip, clipGate } = require('./lib/proofclips');
 const { correctKnownMetrics } = require('./lib/metrics');
 const { quantityBonus } = require('./lib/quantity');
 const { formatAnalystAnswer, parseAnalystAnswer } = require('./lib/analyst-format');
-const { runDeepAnalyst, renderDeepText, legacyFields, pickLens } = require('./lib/analyst-deep');
+const { runDeepAnalyst, renderDeepText, legacyFields, pickLens, splitSections, storyFieldsText } = require('./lib/analyst-deep');
 
 // Clip for a story, or null when the question is not about that story.
 function clipFor(storyId, query, scope) {
@@ -1090,7 +1090,7 @@ function buildRagMessages(query, topChunks, scope, analyst) {
 // for the estimated cost in the usage log line; it never affects billing.
 const WX_USD_PER_M_TOKENS = parseFloat(process.env.WX_USD_PER_M_TOKENS || '0.7526');
 
-// opts is optional and used by detailed analyst mode (longer output, own model and timeout).
+// opts is optional and used by Deep Research and detailed analyst mode (longer output, own model and timeout).
 // Without it the call is identical to before.
 async function callWatsonx(messages, opts) {
   if (!WX_API_KEY || !WX_PROJECT_ID) {
@@ -1240,6 +1240,8 @@ function withConversation(messages, history) {
     ' Previous conversation is only for resolving references, not factual evidence. Base every factual claim and citation on the current story data.' },
     ...history, ...messages.slice(1)];
 }
+
+
 
 const server = http.createServer(async (req, res) => {
   const origin = req.headers.origin || '';
@@ -1694,23 +1696,47 @@ const server = http.createServer(async (req, res) => {
     // If it cannot run, fall through to the single-call path below.
     if (analyst && topChunks && topChunks.length) {
       try {
-        const byStory = new Map();
-        for (const { chunk } of topChunks) {
-          if (!byStory.has(chunk.storyId)) byStory.set(chunk.storyId, []);
-          byStory.get(chunk.storyId).push(chunk.text);
-        }
+        // A question about one named customer (or an active story scope) is read in full: every chunk of
+        // its articles, split into sections, plus the story's summary fields. Otherwise only the best
+        // retrieved chunks per story are used.
+        const profileIds = (activeScope && activeScope.storyIds && activeScope.storyIds.size)
+          ? activeScope.storyIds : namedCompanyStoryIds(query, STORIES);
+        const profileStories = profileIds.size && profileIds.size <= 3
+          ? STORIES.filter(s => profileIds.has(s.id)) : [];
         const items = [];
-        for (const s of topStories) {
-          const texts = byStory.get(s.id);
-          if (!texts) continue;
-          items.push({
-            storyId: s.id, company: s.company, title: s.title || '', industry: s.industry,
-            published: s.publishedDate || s.date || '',
-            passage: sanitizeForPrompt(texts.join('\n\n')).slice(0, 3600),
-          });
+        if (profileStories.length) {
+          for (const s of profileStories) {
+            const texts = CORPUS.filter(c => c.storyId === s.id)
+              .sort((a, b) => (a.chunkIndex || 0) - (b.chunkIndex || 0)).map(c => c.text);
+            const sections = splitSections(texts);
+            const fields = storyFieldsText(s);
+            if (fields) sections.push(fields);
+            sections.forEach(sec => items.push({
+              storyId: s.id, company: s.company, title: s.title || '', industry: s.industry,
+              published: s.publishedDate || s.date || '',
+              passage: sanitizeForPrompt(`[${s.company}: ${s.title || ''}]\n${sec}`),
+            }));
+          }
+        } else {
+          const byStory = new Map();
+          for (const { chunk } of topChunks) {
+            if (!byStory.has(chunk.storyId)) byStory.set(chunk.storyId, []);
+            byStory.get(chunk.storyId).push(chunk.text);
+          }
+          for (const s of topStories) {
+            const texts = byStory.get(s.id);
+            if (!texts) continue;
+            items.push({
+              storyId: s.id, company: s.company, title: s.title || '', industry: s.industry,
+              published: s.publishedDate || s.date || '',
+              passage: sanitizeForPrompt(texts.join('\n\n')).slice(0, 3600),
+            });
+          }
         }
         const deep = await runDeepAnalyst({
           question: query, items,
+          ...(profileStories.length ? { byPractice: false, byIndustry: false,
+            profile: [...new Set(profileStories.map(s => s.company))].join(' / ') } : {}),
           llm: (m, o) => callWatsonx(m, o),
           libraryTotal: STORIES.length,
           libraryUseCases: STORIES.filter(s => (s.story_type || '').toLowerCase().trim() === 'customer story').length,

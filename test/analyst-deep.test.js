@@ -273,3 +273,23 @@ test('technical-quality questions are grouped by quality in fixed order, not by 
   assert.deepStrictEqual(a.differences, []);
   assert.deepStrictEqual(out.storyOrder, [1, 2]);
 });
+
+test('profile mode reads an article section by section and counts articles, not rows', async () => {
+  const { splitSections, storyFieldsText } = require('../lib/analyst-deep');
+  const texts = ['a'.repeat(1600), 'b'.repeat(1600), 'c'.repeat(1600), 'd'.repeat(1600), 'e'.repeat(1600), 'f'.repeat(1600)];
+  const secs = splitSections(texts);
+  assert.ok(secs.length >= 2 && secs.length <= 6);
+  assert.strictEqual(secs.join('').replace(/\s/g, '').length, 9600);
+  assert.ok(/Business challenge: X/.test(storyFieldsText({ businessChallenge: 'X', outcomes: ['o1', 'o2'] })));
+  const items = [
+    { storyId: 9, company: 'Alpha', title: 'Alpha story', published: 'Feb 6, 2026', passage: '[Alpha: Alpha story]\n' + PASSAGE_A },
+    { storyId: 9, company: 'Alpha', title: 'Alpha story', published: 'Feb 6, 2026', passage: '[Alpha: Alpha story]\n' + PASSAGE_B },
+  ];
+  const synth = JSON.stringify({ overview: 'Alpha uses agents.', archetypes: [{ title: 'Design', label: 'Reported', rows: [1, 2] }], differences: [], trend: [], gaps: '' });
+  const out = await runDeepAnalyst({ question: 'Tell me about Alpha', items, llm: fakeLlm({ Alpha: EXTRACT.Alpha }, synth), libraryTotal: 70, libraryUseCases: 60, byPractice: false, byIndustry: false, profile: 'Alpha' });
+  const a = out.analyst;
+  assert.strictEqual(a.archetypes[0].rows.length, 2);
+  assert.deepStrictEqual(out.storyOrder, [9]);
+  assert.ok(/^Alpha: 2 findings from 1 article/.test(a.lead));
+  assert.ok(a.caveats.some(c => /turn Deep research off/i.test(c)));
+});
