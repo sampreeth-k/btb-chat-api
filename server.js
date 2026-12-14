@@ -35,7 +35,9 @@ const { buildClipIndex, pickClip, clipGate } = require('./lib/proofclips');
 const { correctKnownMetrics } = require('./lib/metrics');
 const { quantityBonus } = require('./lib/quantity');
 const { formatAnalystAnswer, parseAnalystAnswer } = require('./lib/analyst-format');
-const { runDeepAnalyst, renderDeepText, legacyFields, pickLens, splitSections, storyFieldsText } = require('./lib/analyst-deep');
+const { runDeepAnalyst, renderDeepText, legacyFields, pickLens, splitSections, storyFieldsText, isIndustryQuestion, parseJsonObject } = require('./lib/analyst-deep');
+const { planQuestion } = require('./lib/analyst-plan');
+const { recallStoryIds, pickChunks, clipsOf } = require('./lib/analyst-recall');
 
 // Clip for a story, or null when the question is not about that story.
 function clipFor(storyId, query, scope) {
@@ -1627,14 +1629,25 @@ const server = http.createServer(async (req, res) => {
     // Accuracy and technical-quality questions are answered by theme across many stories, so they search
     // wider (more stories, a lower relevance cut-off, theme words added to the retrieval query).
     const analystLens = analyst ? pickLens(query) : null;
-    const ANALYST_DEEP_K = analystLens ? analystLens.k : 24;
+    // For other analyst questions, one planning call turns the question into the points it asks for and the
+    // topic words a story must contain; those widen retrieval (lower cut-off, more passages, keyword recall).
+    const earlyProfileIds = analyst ? ((activeScope && activeScope.storyIds && activeScope.storyIds.size)
+      ? activeScope.storyIds : namedCompanyStoryIds(query, STORIES)) : new Set();
+    let analystPlan = null;
+    if (analyst && !analystLens && !isIndustryQuestion(query) && !(earlyProfileIds.size && earlyProfileIds.size <= 3)) {
+      analystPlan = await planQuestion((m, o) => callWatsonx(m, o), query, parseJsonObject).catch(() => null);
+    }
+    const planTerms = analystPlan ? analystPlan.terms : [];
+    const ANALYST_DEEP_K = analystLens ? analystLens.k : (analystPlan ? 30 : 24);
     const effectiveTopK = analyst ? ANALYST_DEEP_K : (isSuperlativeQuery ? Math.min(topK * 5, 20) : topK);
 
     let topStories, topChunks, retrievalMode;
     try {
       const result  = await retrieveHybrid(
-        analystLens ? `${query} ${analystLens.terms}` : query,
-        effectiveTopK, activeScope, analystLens ? analystLens.relRatio : (analyst ? 0.5 : undefined), analystLens ? analystLens.perStory : undefined);
+        analystLens ? `${query} ${analystLens.terms}` : (planTerms.length ? `${query} ${planTerms.join(' ')}` : query),
+        effectiveTopK, activeScope,
+        analystLens ? analystLens.relRatio : (analystPlan ? 0.25 : (analyst ? 0.5 : undefined)),
+        analystLens ? analystLens.perStory : (analystPlan ? 5 : undefined));
       topChunks     = result.chunks;
       topStories    = result.stories;
       retrievalMode = result.vectorMode ? 'hybrid' : 'keyword';
@@ -1723,14 +1736,35 @@ const server = http.createServer(async (req, res) => {
             if (!byStory.has(chunk.storyId)) byStory.set(chunk.storyId, []);
             byStory.get(chunk.storyId).push(chunk.text);
           }
-          for (const s of topStories) {
-            const texts = byStory.get(s.id);
-            if (!texts) continue;
-            items.push({
-              storyId: s.id, company: s.company, title: s.title || '', industry: s.industry,
-              published: s.publishedDate || s.date || '',
-              passage: sanitizeForPrompt(texts.join('\n\n')).slice(0, 3600),
-            });
+          if (!analystPlan) {
+            for (const s of topStories) {
+              const texts = byStory.get(s.id);
+              if (!texts) continue;
+              items.push({
+                storyId: s.id, company: s.company, title: s.title || '', industry: s.industry,
+                published: s.publishedDate || s.date || '',
+                passage: sanitizeForPrompt(texts.join('\n\n')).slice(0, 3600),
+              });
+            }
+          } else {
+            // Planned path: add stories whose chunks use the topic words but that the vector search missed, then
+            // read the best few chunks of every story (retrieval score plus topic-word hits), with video clips.
+            const scores = new Map(topChunks.map(({ chunk, score }) => [chunk, score]));
+            const storyById0 = new Map(STORIES.map(s => [s.id, s]));
+            const have = new Set(topStories.map(s => s.id));
+            const extra = activeScope ? [] : recallStoryIds(CORPUS, planTerms, have, 12)
+              .map(id => storyById0.get(id)).filter(Boolean);
+            for (const s of [...topStories, ...extra]) {
+              const own = CORPUS.filter(c => c.storyId === s.id);
+              const chosen = pickChunks(own, scores, planTerms, 5);
+              if (!chosen.length) continue;
+              items.push({
+                storyId: s.id, company: s.company, title: s.title || '', industry: s.industry,
+                published: s.publishedDate || s.date || '',
+                passage: sanitizeForPrompt(chosen.map(c => c.text).join('\n\n')).slice(0, 10000),
+                clips: clipsOf(chosen),
+              });
+            }
           }
         }
         const deep = await runDeepAnalyst({
@@ -1741,6 +1775,7 @@ const server = http.createServer(async (req, res) => {
           libraryTotal: STORIES.length,
           libraryUseCases: STORIES.filter(s => (s.story_type || '').toLowerCase().trim() === 'customer story').length,
           capped: topStories.length >= ANALYST_DEEP_K,
+          ...(analystPlan ? { plan: analystPlan } : {}),
         });
         if (deep) {
           const storyById = new Map(STORIES.map(s => [s.id, s]));
