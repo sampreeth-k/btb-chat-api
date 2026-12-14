@@ -1,7 +1,7 @@
-'use strict';
+﻿'use strict';
 const test = require('node:test');
 const assert = require('node:assert');
-const { planQuestion, countKinds, kindSentence, clipLink, fixSpeechNames, matchesTerms, verifyRows, makeFieldExtractSystem } = require('../lib/analyst-plan');
+const { planQuestion, checkKind, countKinds, kindSentence, clipLink, fixSpeechNames, matchesTerms, verifyRows, makeFieldExtractSystem } = require('../lib/analyst-plan');
 const { termHits, recallStoryIds, pickChunks, clipsOf } = require('../lib/analyst-recall');
 const { runDeepAnalyst, renderDeepText, parseJsonObject } = require('../lib/analyst-deep');
 
@@ -154,4 +154,11 @@ test('planned path drops rows whose text has none of the topic terms, when most 
   const names = out.analyst.archetypes.flatMap(a => a.rows.map(r => r.customer));
   assert.deepStrictEqual(names.sort(), ['Alpha', 'Beta']);
   assert.ok(out.analyst.caveats.some(c => /1 further row was removed/.test(c)));
+});
+
+test('checkKind downgrades a "measured" label when there is no figure or the text states a target', () => {
+  assert.strictEqual(checkKind('measured', 'Time to hire fell by more than 60%'), 'measured');
+  assert.strictEqual(checkKind('measured', "Grambling's first-year ambition is a 17-18% reduction in calls"), 'projected');
+  assert.strictEqual(checkKind('measured', 'The platform keeps latency low'), 'design');
+  assert.strictEqual(checkKind('design', 'would reach 90%'), 'design');
 });
