@@ -17,36 +17,40 @@ test('relationshipType and reportType detect the specialised questions only', ()
   assert.strictEqual(reportType('What are the main benefits?'), null);
 });
 
-test('reuse entries skip future plans and transcripts', () => {
+test('reuse entries rank completed reuse above plans and skip transcripts', () => {
   const corpus = [
     { storyId: 1, source: 'article', text: 'The agent was reused for the claims team and rolled out to the claims team in March.' },
     { storyId: 2, source: 'article', text: 'Beta plans to roll out the agent. It will be rolled out to billing in future.' },
-    { storyId: 2, source: 'transcript', text: 'It was rolled out to billing.' },
+    { storyId: 2, source: 'transcript', text: 'It was rolled out to billing and then also to the finance team.' },
   ];
   const entries = relationshipEntries('reuse', corpus, STORIES);
-  assert.deepStrictEqual(entries.map(e => e.story.id), [1]);
+  assert.strictEqual(entries[0].story.id, 1);
+  assert.ok(entries[0].firm > 0);
+  assert.ok(!entries.find(e => e.passage.includes('finance team')));
 });
 
-test('relationshipReport keeps only verbatim quotes and requires a distinct second use', async () => {
+test('relationshipReport takes sentences by number and requires a distinct second use', async () => {
   const passage = 'The pilot served the sales team. The same agent was then rolled out to the claims team.';
   const entries = [{ story: STORIES[0], quote: passage, passage }];
-  const llm = async () => JSON.stringify({ supported: true, firstUse: 'The pilot served the sales team.',
-    secondUse: 'rolled out to the claims team', reusedComponent: 'invented text', whatChanged: '', observedResult: '' });
+  const llm = async () => JSON.stringify({ supported: true, firstUse: 1, secondUse: 2, reusedComponent: 99, whatChanged: null, observedResult: null });
   const out = await relationshipReport({ type: 'reuse', entries, question: 'q', llm, helpers });
   assert.strictEqual(out.storyOrder[0], 1);
   const rows = out.analyst.archetypes[0].rows;
-  assert.ok(rows.find(r => r.label === 'Completed second use').quote);
+  assert.match(rows.find(r => r.label === 'Completed second use').quote, /claims team/);
   assert.strictEqual(rows.find(r => r.label === 'What carried over').quote, '');
-  const same = async () => JSON.stringify({ supported: true, firstUse: 'The pilot served the sales team.', secondUse: 'The pilot served the sales team.' });
+  const same = async () => JSON.stringify({ supported: true, firstUse: 1, secondUse: 1 });
   assert.strictEqual(await relationshipReport({ type: 'reuse', entries, question: 'q', llm: same, helpers }), null);
+  const plan = [{ story: STORIES[1], quote: 'x', passage: 'Beta plans to roll out the agent to billing next year.' }];
+  const planned = async () => JSON.stringify({ supported: true, secondUse: 1 });
+  assert.strictEqual(await relationshipReport({ type: 'reuse', entries: plan, question: 'q', llm: planned, helpers }), null);
 });
 
-test('a gate needs an exact blocked action', async () => {
+test('a gate needs the sentence that names the blocked action', async () => {
   const passage = 'Explicit human approval is required before the refund is issued.';
   const entries = [{ story: STORIES[0], quote: passage, passage }];
-  const none = async () => JSON.stringify({ supported: true, trigger: 'x', blockedAction: '' });
+  const none = async () => JSON.stringify({ supported: true, trigger: null, blockedAction: null });
   assert.strictEqual(await relationshipReport({ type: 'gate', entries, question: 'q', llm: none, helpers }), null);
-  const ok = async () => JSON.stringify({ supported: true, blockedAction: 'before the refund is issued' });
+  const ok = async () => JSON.stringify({ supported: true, blockedAction: 1 });
   const out = await relationshipReport({ type: 'gate', entries, question: 'q', llm: ok, helpers });
   assert.match(out.analyst.differences[0].text, /before the refund is issued/);
 });

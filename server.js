@@ -1838,7 +1838,7 @@ const server = http.createServer(async (req, res) => {
             })).sort((a, b) => b.score - a.score).slice(0, 2).map(c => c.text) : [];
             const articleChunks = [...new Set([...metricChunks, ...(byStoryText.get(storyId) || articleAll.slice(0, 3).map(c => c.text))])];
             const interviewChunks = interviewPassages.filter(c => c.storyId === storyId);
-            return { storyId, company: st.company, published: st.publishedDate || st.date || '',
+            return { storyId, company: st.company, industry: st.industry || '', published: st.publishedDate || st.date || '',
               article: sanitizeForPrompt(articleChunks.join('\n\n')).slice(0, 9500),
               interview: sanitizeForPrompt(interviewChunks.map(c => c.text).join('\n\n')), interviewChunks };
           }).filter(Boolean);
