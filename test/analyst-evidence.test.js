@@ -1,0 +1,94 @@
+﻿'use strict';
+const test = require('node:test');
+const assert = require('node:assert');
+const { relationshipType, relationshipEntries, relationshipReport } = require('../lib/analyst-relationships');
+const { reportType, analyzeWithEvidence } = require('../lib/analyst-report-tasks');
+const { rankInterviewChunks, addInterviewSources, interviewQuestion, transcriptCount } = require('../lib/analyst-transcripts');
+const helpers = require('../lib/analyst-deep');
+
+const STORIES = [{ id: 1, company: 'Acme', publishedDate: '2026-01-01' }, { id: 2, company: 'Beta', publishedDate: '2026-02-01' }];
+
+test('relationshipType and reportType detect the specialised questions only', () => {
+  assert.strictEqual(relationshipType('Which stories have a human approval gate before an action?'), 'gate');
+  assert.strictEqual(relationshipType('Which customers have completed reuse?'), 'reuse');
+  assert.strictEqual(relationshipType('What are the main benefits?'), null);
+  assert.strictEqual(reportType('Compare the video interview with the Blueprint article for each customer'), 'comparison');
+  assert.strictEqual(reportType('Rank the strongest business outcomes'), 'outcome');
+  assert.strictEqual(reportType('What are the main benefits?'), null);
+});
+
+test('reuse entries skip future plans and transcripts', () => {
+  const corpus = [
+    { storyId: 1, source: 'article', text: 'The agent was reused for the claims team and rolled out to the claims team in March.' },
+    { storyId: 2, source: 'article', text: 'Beta plans to roll out the agent. It will be rolled out to billing in future.' },
+    { storyId: 2, source: 'transcript', text: 'It was rolled out to billing.' },
+  ];
+  const entries = relationshipEntries('reuse', corpus, STORIES);
+  assert.deepStrictEqual(entries.map(e => e.story.id), [1]);
+});
+
+test('relationshipReport keeps only verbatim quotes and requires a distinct second use', async () => {
+  const passage = 'The pilot served the sales team. The same agent was then rolled out to the claims team.';
+  const entries = [{ story: STORIES[0], quote: passage, passage }];
+  const llm = async () => JSON.stringify({ supported: true, firstUse: 'The pilot served the sales team.',
+    secondUse: 'rolled out to the claims team', reusedComponent: 'invented text', whatChanged: '', observedResult: '' });
+  const out = await relationshipReport({ type: 'reuse', entries, question: 'q', llm, helpers });
+  assert.strictEqual(out.storyOrder[0], 1);
+  const rows = out.analyst.archetypes[0].rows;
+  assert.ok(rows.find(r => r.label === 'Completed second use').quote);
+  assert.strictEqual(rows.find(r => r.label === 'What carried over').quote, '');
+  const same = async () => JSON.stringify({ supported: true, firstUse: 'The pilot served the sales team.', secondUse: 'The pilot served the sales team.' });
+  assert.strictEqual(await relationshipReport({ type: 'reuse', entries, question: 'q', llm: same, helpers }), null);
+});
+
+test('a gate needs an exact blocked action', async () => {
+  const passage = 'Explicit human approval is required before the refund is issued.';
+  const entries = [{ story: STORIES[0], quote: passage, passage }];
+  const none = async () => JSON.stringify({ supported: true, trigger: 'x', blockedAction: '' });
+  assert.strictEqual(await relationshipReport({ type: 'gate', entries, question: 'q', llm: none, helpers }), null);
+  const ok = async () => JSON.stringify({ supported: true, blockedAction: 'before the refund is issued' });
+  const out = await relationshipReport({ type: 'gate', entries, question: 'q', llm: ok, helpers });
+  assert.match(out.analyst.differences[0].text, /before the refund is issued/);
+});
+
+test('a comparison needs a timestamped interview chunk containing the interview quote', async () => {
+  const interview = 'We kept the queue small because the downstream system cannot keep up with bursts.';
+  const article = 'The platform processes claims through a managed workflow service.';
+  const chunk = { storyId: 1, url: 'https://www.youtube.com/watch?v=abc', seconds: 90, text: interview };
+  const entry = { storyId: 1, company: 'Acme', published: '2026', article, interview, interviewChunks: [chunk] };
+  const reply = JSON.stringify({ articleQuote: 'processes claims through a managed workflow service',
+    interviewQuote: 'the downstream system cannot keep up with bursts', contribution: 'The interview adds a downstream limit.' });
+  let calls = 0;
+  const llm = async () => (++calls === 1 ? reply : '{"approved": true}');
+  const out = await analyzeWithEvidence({ type: 'comparison', entries: [entry], llm, libraryTotal: 70, question: 'q' }, helpers);
+  assert.strictEqual(out.analyst.archetypes[0].rows.length, 2);
+  assert.strictEqual(out.analyst.differences[0].interviewStoryId, 1);
+  const untimed = { ...entry, interviewChunks: [{ ...chunk, seconds: undefined }] };
+  calls = 0;
+  assert.strictEqual(await analyzeWithEvidence({ type: 'comparison', entries: [untimed], llm, libraryTotal: 70, question: 'q' }, helpers), null);
+});
+
+test('an outcome with only a target is rejected and a measured one is ranked with qualifiers', async () => {
+  const article = 'Queue depth was the bottleneck. The team added autoscaling workers. Processing time dropped by 40% for claims in the pilot region.';
+  const entry = { storyId: 1, company: 'Acme', published: '2026', article, interview: '', interviewChunks: [] };
+  const good = JSON.stringify({ bottleneck: 'Queue depth was the bottleneck', intervention: 'The team added autoscaling workers',
+    outcome: 'Processing time dropped by 40%', quote: 'The team added autoscaling workers. Processing time dropped by 40% for claims in the pilot region' });
+  const llm = async messages => /Review the original/.test(messages[0].content) ? '{"observed": true, "attribution": true}' : good;
+  const out = await analyzeWithEvidence({ type: 'outcome', entries: [entry], llm, libraryTotal: 70, question: 'q' }, helpers);
+  assert.match(out.analyst.differences[0].text, /for claims in the pilot region/);
+  const target = JSON.stringify({ intervention: 'The team added autoscaling workers', outcome: 'expected to drop by 40%' });
+  assert.strictEqual(await analyzeWithEvidence({ type: 'outcome', entries: [entry], llm: async () => target, libraryTotal: 70, question: 'q' }, helpers), null);
+});
+
+test('interview chunks carry timestamps and are added as interview sources', () => {
+  assert.ok(transcriptCount > 0);
+  assert.ok(interviewQuestion.test('what did the interview say'));
+  const chunks = rankInterviewChunks('real-time decisions latency', null, 1);
+  assert.ok(chunks.length && Number.isFinite(chunks[0].seconds));
+  const c = chunks[0];
+  const analyst = { archetypes: [{ rows: [{ ref: 'S1', quote: c.text.split(/\s+/).slice(0, 8).join(' ') }] }] };
+  const sources = [{ id: c.storyId, ref: 'S1', company: 'X', url: 'https://example.com' }];
+  addInterviewSources(analyst, [c.storyId], sources, [c]);
+  assert.strictEqual(sources[1].sourceType, 'interview');
+  assert.strictEqual(analyst.archetypes[0].rows[0].ref, 'S2');
+});

@@ -38,6 +38,10 @@ const { formatAnalystAnswer, parseAnalystAnswer } = require('./lib/analyst-forma
 const { runDeepAnalyst, renderDeepText, legacyFields, pickLens, splitSections, storyFieldsText, isIndustryQuestion, parseJsonObject } = require('./lib/analyst-deep');
 const { planQuestion } = require('./lib/analyst-plan');
 const { recallStoryIds, withTermHits, pickChunks, clipsOf } = require('./lib/analyst-recall');
+const analystHelpers = require('./lib/analyst-deep');
+const { relationshipType, relationshipEntries, relationshipReport } = require('./lib/analyst-relationships');
+const { reportType, analyzeWithEvidence } = require('./lib/analyst-report-tasks');
+const { rankInterviewChunks, addInterviewSources, interviewQuestion, transcriptCount } = require('./lib/analyst-transcripts');
 
 // Clip for a story, or null when the question is not about that story.
 function clipFor(storyId, query, scope) {
@@ -1270,7 +1274,7 @@ const server = http.createServer(async (req, res) => {
       max_query_chars:    MAX_QUERY_CHARS,
       max_analyst_query_chars: MAX_ANALYST_QUERY_CHARS,
       analyst_report_version:  ANALYST_REPORT_VERSION,
-      analyst_interviews: 0
+      analyst_interviews: transcriptCount
     }, cors);
   }
 
@@ -1714,7 +1718,8 @@ const server = http.createServer(async (req, res) => {
 
     // Detailed analyst: extract evidence per story, then group it (see lib/analyst-deep.js).
     // If it cannot run, fall through to the single-call path below.
-    if (analyst && topChunks && topChunks.length) {
+    let specialRun = false;
+    if (analyst && ((topChunks && topChunks.length) || interviewQuestion.test(query))) {
       try {
         // A question about one named customer (or an active story scope) is read in full: every chunk of
         // its articles, split into sections, plus the story's summary fields. Otherwise only the best
@@ -1784,7 +1789,69 @@ const server = http.createServer(async (req, res) => {
             }
           }
         }
-        const deep = await runDeepAnalyst({
+        // Report tasks: a documented approval gate or completed reuse, an article-versus-interview comparison, or
+        // a ranking of business outcomes. These read the exact passages and never fall back to the generic path,
+        // which could present planned reuse or a design intent as an implemented result.
+        const task = reportType(query);
+        const relationship = relationshipType(query);
+        specialRun = Boolean(task || relationship);
+        const explicitInterview = interviewQuestion.test(query);
+        const interviewScope = profileStories.length ? new Set(profileStories.map(x => x.id))
+          : activeScope && activeScope.storyIds && activeScope.storyIds.size ? activeScope.storyIds
+          : explicitInterview ? null : new Set(items.map(x => x.storyId));
+        const interviewPassages = (explicitInterview || task === 'comparison')
+          ? rankInterviewChunks(query, interviewScope, explicitInterview ? 3 : 1)
+              .filter(c => task !== 'comparison' || /youtube\.com|youtu\.be/i.test(c.url))
+              .slice(0, task === 'comparison' ? 32 : 18)
+          : [];
+        const storyLookup = new Map(STORIES.map(x => [x.id, x]));
+        if (!specialRun) {
+          for (const c of interviewPassages) {
+            const st = storyLookup.get(c.storyId);
+            if (!st) continue;
+            items.push({
+              storyId: st.id, company: st.company, title: c.title, industry: st.industry,
+              published: st.publishedDate || st.date || '', interviewText: c.text,
+              passage: sanitizeForPrompt(`Video interview, speaker ${c.speaker} at ${c.timestamp}. Use only explicit source statements.\n${c.text}`),
+            });
+          }
+        }
+        let taskEntries = [];
+        if (task) {
+          const byStoryText = new Map();
+          for (const { chunk } of topChunks || []) {
+            if (/^transcript/i.test(chunk.source || '')) continue;
+            if (!byStoryText.has(chunk.storyId)) byStoryText.set(chunk.storyId, []);
+            byStoryText.get(chunk.storyId).push(chunk.text);
+          }
+          const candidateIds = task === 'comparison'
+            ? [...new Set(interviewPassages.map(c => c.storyId))]
+            : topStories.slice(0, 24).map(x => x.id);
+          taskEntries = candidateIds.map(storyId => {
+            const st = storyLookup.get(storyId);
+            if (!st) return null;
+            const articleAll = CORPUS.filter(c => c.storyId === storyId && !/^transcript/i.test(c.source || ''));
+            const metricChunks = task === 'outcome' ? articleAll.map(c => ({
+              text: c.text,
+              score: (c.text.match(/\b(?:reduced|reduction|improved|saved|savings|faster|cut|retired|completed|increased)\b/gi) || []).length +
+                (c.text.match(/\d+\s*(?:%|percent|minutes?|hours?|days?|weeks?|months?|times\b)/gi) || []).length * 2,
+            })).sort((a, b) => b.score - a.score).slice(0, 2).map(c => c.text) : [];
+            const articleChunks = [...new Set([...metricChunks, ...(byStoryText.get(storyId) || articleAll.slice(0, 3).map(c => c.text))])];
+            const interviewChunks = interviewPassages.filter(c => c.storyId === storyId);
+            return { storyId, company: st.company, published: st.publishedDate || st.date || '',
+              article: sanitizeForPrompt(articleChunks.join('\n\n')).slice(0, 9500),
+              interview: sanitizeForPrompt(interviewChunks.map(c => c.text).join('\n\n')), interviewChunks };
+          }).filter(Boolean);
+        }
+        const analystModel = (m, o) => callWatsonx(m, o);
+        let deep;
+        if (relationship) {
+          deep = await relationshipReport({ type: relationship, question: query,
+            entries: relationshipEntries(relationship, CORPUS, STORIES), llm: analystModel, helpers: analystHelpers });
+        } else if (task) {
+          deep = await analyzeWithEvidence({ type: task, question: query, entries: taskEntries, llm: analystModel,
+            libraryTotal: STORIES.length }, analystHelpers);
+        } else deep = await runDeepAnalyst({
           question: query, items,
           ...(profileStories.length ? { byPractice: false, byIndustry: false,
             profile: [...new Set(profileStories.map(s => s.company))].join(' / ') } : {}),
@@ -1805,6 +1872,13 @@ const server = http.createServer(async (req, res) => {
               region: s.region, url: s.articleUrl || s.url || ''
             };
           });
+          addInterviewSources(deep.analyst, deep.storyOrder, sources, interviewPassages);
+          for (const summary of deep.analyst.differences || []) {
+            if (!summary.interviewStoryId) continue;
+            const cites = sources.filter(x => x.id === summary.interviewStoryId && x.sourceType === 'interview');
+            summary.text += cites.map(x => ' [' + x.ref + ']').join('');
+            delete summary.interviewStoryId;
+          }
           const text = renderDeepText(deep.analyst);
           const analystOut = Object.assign({}, legacyFields(deep.analyst), deep.analyst);
           return send(res, 200, {
@@ -1815,11 +1889,21 @@ const server = http.createServer(async (req, res) => {
           }, cors);
         }
         return send(res, 200, {
-          answer: "I don't have enough context in the library to answer that — try searching by product, industry, or region instead.",
+          answer: specialRun
+            ? 'None of the ' + STORIES.length + ' stories in the library documented this relationship with enough direct evidence to report it. Plans, intentions and generic statements were excluded.'
+            : "I don't have enough context in the library to answer that — try searching by product, industry, or region instead.",
           sources: [], answer_mode: 'no_context', retrieval_mode: retrievalMode, story_count: STORIES.length,
           report_status: 'none'
         }, cors);
       } catch (err) {
+        if (specialRun) {
+          console.error('[btb] evidence report failed:', err.message);
+          return send(res, 200, {
+            answer: 'Deep Research could not finish this evidence report. Please retry.',
+            sources: [], answer_mode: 'no_context', retrieval_mode: retrievalMode, story_count: STORIES.length,
+            report_status: 'degraded', degraded_reason: 'evidence_report_failed'
+          }, cors);
+        }
         console.error('[btb] deep analyst failed, using single-call path:', err.message);
       }
     }
