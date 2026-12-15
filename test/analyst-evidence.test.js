@@ -55,6 +55,25 @@ test('a gate needs the sentence that names the blocked action', async () => {
   assert.match(out.analyst.differences[0].text, /before the refund is issued/);
 });
 
+test('a roadmap sentence is not accepted as a completed second use', async () => {
+  const passage = 'The agent serves claims. The next step in the roadmap is to reuse the agent for safety teams.';
+  const entries = [{ story: STORIES[0], quote: passage, passage }];
+  const llm = async () => JSON.stringify({ supported: true, firstUse: 1, secondUse: 2 });
+  assert.strictEqual(await relationshipReport({ type: 'reuse', entries, question: 'q', llm, helpers }), null);
+});
+
+test('gate fields never repeat one sentence and HTML entities are decoded', async () => {
+  const passage = 'Nothing runs until a human reviewer approves the C&#43;&#43; plan. The reviewer rejects plans that fail checks.';
+  const entries = [{ story: STORIES[0], quote: passage, passage }];
+  const llm = async () => JSON.stringify({ supported: true, blockedAction: 1, trigger: 1, reviewer: 1, withhold: 2 });
+  const out = await relationshipReport({ type: 'gate', entries, question: 'q', llm, helpers });
+  const rows = out.analyst.archetypes[0].rows;
+  assert.match(rows.find(r => r.label === 'Action held for approval').quote, /C\+\+ plan/);
+  assert.strictEqual(rows.find(r => r.label === 'Trigger').quote, '');
+  assert.strictEqual(rows.find(r => r.label === 'Reviewer').quote, '');
+  assert.match(rows.find(r => r.label === 'If approval is withheld').quote, /rejects/);
+});
+
 test('a comparison needs a timestamped interview chunk containing the interview quote', async () => {
   const interview = 'We kept the queue small because the downstream system cannot keep up with bursts.';
   const article = 'The platform processes claims through a managed workflow service.';
