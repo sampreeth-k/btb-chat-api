@@ -64,6 +64,8 @@ const GIT_COMMIT    = process.env.GIT_COMMIT || 'unknown';
 const MAX_BODY_BYTES  = 8 * 1024;   // 8 KB — well above any legitimate query
 // Max query length (characters). Limits token cost and prompt-injection surface.
 const MAX_QUERY_CHARS = 500;
+const MAX_ANALYST_QUERY_CHARS = 2400;
+const ANALYST_REPORT_VERSION = 2;
 // Upstream request timeout (ms) — applied to IAM exchange, embedding, and
 // watsonx chat. Prevents any outbound call hanging indefinitely.
 // 55 s gives llama-3-3-70b-instruct enough runway; Code Engine itself has a
@@ -1264,7 +1266,11 @@ const server = http.createServer(async (req, res) => {
       watsonx_configured: Boolean(WX_API_KEY && WX_PROJECT_ID),
       model:              WX_MODEL,
       wx_url:             WX_URL,
-      git_commit:         GIT_COMMIT
+      git_commit:         GIT_COMMIT,
+      max_query_chars:    MAX_QUERY_CHARS,
+      max_analyst_query_chars: MAX_ANALYST_QUERY_CHARS,
+      analyst_report_version:  ANALYST_REPORT_VERSION,
+      analyst_interviews: 0
     }, cors);
   }
 
@@ -1325,8 +1331,9 @@ const server = http.createServer(async (req, res) => {
     if (!query) {
       return send(res, 400, { error: 'query is required' }, cors);
     }
-    if (query.length > MAX_QUERY_CHARS) {
-      return send(res, 400, { error: `Query too long — maximum ${MAX_QUERY_CHARS} characters.` }, cors);
+    const queryLimit = body.mode === 'analyst' ? MAX_ANALYST_QUERY_CHARS : MAX_QUERY_CHARS;
+    if (query.length > queryLimit) {
+      return send(res, 400, { error: `Query too long — maximum ${queryLimit} characters.`, max_query_chars: queryLimit }, cors);
     }
 
     // Project-aware follow-ups: a detail question ("What was the delivery timeline?",
@@ -1803,12 +1810,14 @@ const server = http.createServer(async (req, res) => {
           return send(res, 200, {
             answer: text, sources, proof_clips: [],
             answer_mode: 'watsonx_grounded', retrieval_mode: retrievalMode,
-            story_count: STORIES.length, analyst: analystOut
+            story_count: STORIES.length, analyst: analystOut,
+            report_status: 'structured'
           }, cors);
         }
         return send(res, 200, {
           answer: "I don't have enough context in the library to answer that — try searching by product, industry, or region instead.",
-          sources: [], answer_mode: 'no_context', retrieval_mode: retrievalMode, story_count: STORIES.length
+          sources: [], answer_mode: 'no_context', retrieval_mode: retrievalMode, story_count: STORIES.length,
+          report_status: 'none'
         }, cors);
       } catch (err) {
         console.error('[btb] deep analyst failed, using single-call path:', err.message);
@@ -1957,6 +1966,10 @@ const server = http.createServer(async (req, res) => {
       story_count:    STORIES.length
     };
     if (analystTable) resp.analyst = analystTable;
+    if (analyst) {
+      resp.report_status = 'degraded';
+      resp.degraded_reason = 'The structured research pipeline did not complete, so this is a single-pass grounded answer.';
+    }
     if (wxError) resp.wx_error = wxError;
 
     return send(res, 200, resp, cors);
