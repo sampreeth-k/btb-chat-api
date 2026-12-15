@@ -142,7 +142,7 @@ test('planned path says "None of the N articles" when no row is measured', async
 });
 
 test('planned path drops rows whose text has none of the topic terms, when most rows survive', async () => {
-  const off = Object.assign({}, REPLY.Beta, { finding: 'Brand colours were refreshed.', quote: '', fields: { f1: 'not stated', f2: 'not stated' } });
+  const off = Object.assign({}, REPLY.Beta, { finding: 'Brand colours were refreshed.', quote: '', fields: { f1: 'Brand colours were refreshed', f2: 'not stated' } });
   const llm = async (messages) => {
     if (messages[0].content.startsWith('You extract')) {
       const k = ['Alpha', 'Beta', 'Gamma'].find(x => messages[1].content.includes('Customer: ' + x));
@@ -279,4 +279,19 @@ test('tidyRows drops quote-less rows when most rows have a quote, even if the qu
   const r = tidyRows(rows, { needsQuote: false }, norm);
   assert.strictEqual(r.rows.length, 3);
   assert.strictEqual(r.dropped.noQuote, 1);
+});
+
+test('round 4: counterfactual "would", figure words, and result words are read correctly', () => {
+  assert.strictEqual(checkKind('design', 'roughly 98% faster than would normally be required with a bigger team', true), 'measured');
+  assert.strictEqual(checkKind('design', 'cut effort to one-twentieth of the usual', true), 'measured');
+  assert.strictEqual(checkKind('design', 'productivity roughly doubled', true), 'measured');
+  assert.strictEqual(checkKind('design', 'will double productivity next year', true), 'design');
+});
+
+test('round 4: tidyRows drops field-less rows when a compound question has field answers, and keeps rows without clips below 8 clips', () => {
+  const mk = (n, f, clip) => ({ storyId: n, customer: 'C' + n, design: 'd' + n, quote: 'q' + n, fields: f, missing: [], kind: 'other', clip });
+  const plan = { fields: [{ id: 'a', label: 'A' }, { id: 'b', label: 'B' }], needsClip: true };
+  const rows = [mk(1, [{ label: 'A', text: 'x' }], { url: 'u' }), mk(2, [{ label: 'A', text: 'y' }]), mk(3, [{ label: 'B', text: 'z' }]), mk(4, [])];
+  const t = tidyRows(rows, plan, s => String(s).toLowerCase());
+  assert.deepStrictEqual(t.rows.map(r => r.storyId), [1, 2, 3]);
 });
