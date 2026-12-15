@@ -1845,6 +1845,7 @@ const server = http.createServer(async (req, res) => {
         }
         const analystModel = (m, o) => callWatsonx(m, o);
         let deep;
+        const analystTrace = {};
         if (relationship) {
           deep = await relationshipReport({ type: relationship, question: query,
             entries: relationshipEntries(relationship, CORPUS, STORIES), llm: analystModel, helpers: analystHelpers });
@@ -1861,6 +1862,7 @@ const server = http.createServer(async (req, res) => {
           capped: topStories.length >= ANALYST_DEEP_K,
           ...(analystPlan ? { concurrency: 8 } : {}),
           ...(analystPlan ? { plan: analystPlan } : {}),
+          ...(process.env.BTB_ANALYST_TRACE === '1' ? { trace: analystTrace } : {}),
         });
         if (deep) {
           const storyById = new Map(STORIES.map(s => [s.id, s]));
@@ -1885,7 +1887,8 @@ const server = http.createServer(async (req, res) => {
             answer: text, sources, proof_clips: [],
             answer_mode: 'watsonx_grounded', retrieval_mode: retrievalMode,
             story_count: STORIES.length, analyst: analystOut,
-            report_status: 'structured'
+            report_status: 'structured',
+            ...(process.env.BTB_ANALYST_TRACE === '1' ? { analyst_trace: Object.assign({ candidates: items.map(i => i.company) }, analystTrace) } : {})
           }, cors);
         }
         return send(res, 200, {
