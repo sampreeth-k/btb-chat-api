@@ -183,6 +183,8 @@ test('planQuestion reads the criterion, needs_clip and needs_quote; criterion on
   assert.deepStrictEqual([b.criterion, b.needsClip, b.needsQuote], ['', false, false]);
   assert.match(makeFieldExtractSystem(PLAN_C), /"meets": true/);
   assert.doesNotMatch(makeFieldExtractSystem(PLAN), /meets/);
+  assert.match(makeFieldExtractSystem(PLAN_C), /"measures"/);
+  assert.doesNotMatch(makeFieldExtractSystem(Object.assign({}, PLAN, { wantsMeasure: false })), /"measures"/);
 });
 
 test('a figure that does not meet the question\'s test is not counted as measured', async () => {
@@ -191,7 +193,7 @@ test('a figure that does not meet the question\'s test is not counted as measure
   const rows = out.analyst.archetypes.flatMap(a => a.rows);
   assert.strictEqual(rows.find(r => r.customer === 'Alpha').measure, 'Figure for something else');
   assert.match(out.analyst.lead, /None of the 2 articles state a measured result \(an observed result under peak load\)/);
-  const ok = await runDeepAnalyst({ question: 'q?', items: ITEMS.slice(0, 2), llm: llmWith({ Alpha: { meets: true } }), plan: PLAN_C, byPractice: false, libraryTotal: 10, libraryUseCases: 8, capped: false });
+  const ok = await runDeepAnalyst({ question: 'q?', items: ITEMS.slice(0, 2), llm: llmWith({ Alpha: { meets: true, measures: 'requests per minute at peak' } }), plan: PLAN_C, byPractice: false, libraryTotal: 10, libraryUseCases: 8, capped: false });
   assert.match(ok.analyst.lead, /1 reports a measured result/);
   assert.match(ok.analyst.lead, /"Measured" here means an observed result under peak load\./);
 });
@@ -294,4 +296,24 @@ test('round 4: tidyRows drops field-less rows when a compound question has field
   const rows = [mk(1, [{ label: 'A', text: 'x' }], { url: 'u' }), mk(2, [{ label: 'A', text: 'y' }]), mk(3, [{ label: 'B', text: 'z' }]), mk(4, [])];
   const t = tidyRows(rows, plan, s => String(s).toLowerCase());
   assert.deepStrictEqual(t.rows.map(r => r.storyId), [1, 2, 3]);
+});
+
+test('metric gate: a figure with no stated meaning is not "measured"; a quote without the figure is replaced by the passage sentence', async () => {
+  const passage = 'Bob identified and explained the problem. Developers completed the correction in approximately 25 minutes. The team also added a new test suite.';
+  const item = [{ storyId: 9, company: 'Delta', title: 'D', published: 'Mar 3, 2026', passage }];
+  const base = { relevant: true, label: 'Reported', evidence: 'measured', scope: 'one fix', fields: { f1: 'a fix', f2: '25 minutes' },
+    finding: 'Developers completed the correction in 25 minutes.', quote: 'Bob identified and explained the problem.' };
+  const run = reply => runDeepAnalyst({ question: 'q?', items: item, llm: async m => (m[0].content.startsWith('You extract') ? JSON.stringify(reply) : '{}'),
+    plan: PLAN_C, byPractice: false, libraryTotal: 10, libraryUseCases: 8, capped: false });
+  // The model says the figure meets the test but never says what the figure counts: it is a figure for something else.
+  const noMeaning = await run(Object.assign({}, base, { meets: true }));
+  assert.strictEqual(noMeaning.analyst.archetypes[0].rows[0].measure, 'Figure for something else');
+  // With a meaning, the row is measured and its quote is the passage sentence that carries the figure.
+  const withMeaning = await run(Object.assign({}, base, { meets: true, measures: 'time to complete the correction, in minutes' }));
+  const row = withMeaning.analyst.archetypes[0].rows[0];
+  assert.match(row.measure, /^Measured result/);
+  assert.match(row.quote, /25 minutes/);
+  // A figure that the passage does not contain anywhere cannot stay "measured".
+  const noFigure = await run(Object.assign({}, base, { meets: true, measures: 'x', finding: 'Developers completed it in 40 minutes.', fields: { f1: 'a fix', f2: 'not stated' } }));
+  assert.notStrictEqual((noFigure.analyst.archetypes[0].rows[0] || {}).measure, 'Measured result');
 });

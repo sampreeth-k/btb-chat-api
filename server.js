@@ -1778,12 +1778,12 @@ const server = http.createServer(async (req, res) => {
               const own = CORPUS.filter(c => c.storyId === s.id);
               const chosen = analystPlan.needsClip
                 ? pickChunks(own.filter(c => c.videoId), scores, planTerms, 3).concat(pickChunks(own.filter(c => !c.videoId), scores, planTerms, 2))
-                : pickChunks(own, scores, planTerms, 5, { figures: analystPlan.wantsMeasure });
+                : pickChunks(own, scores, planTerms, 7, { figures: analystPlan.wantsMeasure });
               if (!chosen.length) continue;
               items.push({
                 storyId: s.id, company: s.company, title: s.title || '', industry: s.industry, storyType: s.story_type || '',
                 published: s.publishedDate || s.date || '',
-                passage: sanitizeForPrompt(chosen.map(c => c.text).join('\n\n')).slice(0, 10000),
+                passage: sanitizeForPrompt(chosen.map(c => c.text).join('\n\n')).slice(0, 12000),
                 clips: clipsOf(chosen),
               });
             }
