@@ -1,7 +1,7 @@
-﻿'use strict';
+'use strict';
 const test = require('node:test');
 const assert = require('node:assert');
-const { planQuestion, checkKind, countKinds, kindSentence, clipLink, fixSpeechNames, matchesTerms, verifyRows, makeFieldExtractSystem } = require('../lib/analyst-plan');
+const { planQuestion, tidyRows, figuresOf, checkKind, countKinds, kindSentence, clipLink, fixSpeechNames, matchesTerms, verifyRows, makeFieldExtractSystem } = require('../lib/analyst-plan');
 const { termHits, recallStoryIds, pickChunks, clipsOf } = require('../lib/analyst-recall');
 const { runDeepAnalyst, renderDeepText, parseJsonObject } = require('../lib/analyst-deep');
 
@@ -30,7 +30,7 @@ test('the field extraction prompt starts with "You extract" and lists every fiel
 
 test('countKinds counts each article once, by its strongest evidence', () => {
   const c = countKinds([{ storyId: 1, kind: 'design' }, { storyId: 1, kind: 'measured' }, { storyId: 2, kind: 'design' }, { storyId: 3, kind: 'projected' }]);
-  assert.deepStrictEqual(c, { measured: 1, projected: 1, design: 1, other: 0, total: 3 });
+  assert.deepStrictEqual(c, { measured: 1, projected: 1, figure: 0, design: 1, other: 0, total: 3 });
   assert.match(kindSentence(c), /Of the 3 articles that match, 1 reports a measured result, 1 states a target or projection, 1 describes the design or practice only\./);
 });
 
@@ -161,4 +161,75 @@ test('checkKind downgrades a "measured" label when there is no figure or the tex
   assert.strictEqual(checkKind('measured', "Grambling's first-year ambition is a 17-18% reduction in calls"), 'projected');
   assert.strictEqual(checkKind('measured', 'The platform keeps latency low'), 'design');
   assert.strictEqual(checkKind('design', 'would reach 90%'), 'design');
+});
+
+// ---- round 2: question-specific measure test, badge only when asked, clip questions, tidy rows ----
+const PLAN_C = Object.assign({}, PLAN, { criterion: 'an observed result under peak load' });
+function llmWith(overrides) {
+  return async (messages) => {
+    if (messages[0].content.startsWith('You extract')) {
+      const k = ['Alpha', 'Beta', 'Gamma'].find(x => messages[1].content.includes('Customer: ' + x));
+      return JSON.stringify(Object.assign({}, REPLY[k], overrides[k] || {}));
+    }
+    return SYNTH;
+  };
+}
+
+test('planQuestion reads the criterion, needs_clip and needs_quote; criterion only counts with wants_measure', async () => {
+  const mk = o => async () => JSON.stringify(Object.assign({ fields: [{ label: 'A', ask: 'what' }], terms: ['queue'] }, o));
+  const a = await planQuestion(mk({ wants_measure: true, criterion: 'a tested accuracy rate', needs_clip: true, needs_quote: true }), 'q', parseJsonObject);
+  assert.deepStrictEqual([a.criterion, a.needsClip, a.needsQuote], ['a tested accuracy rate', true, true]);
+  const b = await planQuestion(mk({ wants_measure: false, criterion: 'ignored' }), 'q', parseJsonObject);
+  assert.deepStrictEqual([b.criterion, b.needsClip, b.needsQuote], ['', false, false]);
+  assert.match(makeFieldExtractSystem(PLAN_C), /"meets": true/);
+  assert.doesNotMatch(makeFieldExtractSystem(PLAN), /meets/);
+});
+
+test('a figure that does not meet the question\'s test is not counted as measured', async () => {
+  const llm = llmWith({ Alpha: { meets: false } });
+  const out = await runDeepAnalyst({ question: 'q?', items: ITEMS.slice(0, 2), llm, plan: PLAN_C, byPractice: false, libraryTotal: 10, libraryUseCases: 8, capped: false });
+  const rows = out.analyst.archetypes.flatMap(a => a.rows);
+  assert.strictEqual(rows.find(r => r.customer === 'Alpha').measure, 'Figure for something else');
+  assert.match(out.analyst.lead, /None of the 2 articles state a measured result \(an observed result under peak load\)/);
+  const ok = await runDeepAnalyst({ question: 'q?', items: ITEMS.slice(0, 2), llm: llmWith({ Alpha: { meets: true } }), plan: PLAN_C, byPractice: false, libraryTotal: 10, libraryUseCases: 8, capped: false });
+  assert.match(ok.analyst.lead, /1 reports a measured result/);
+  assert.match(ok.analyst.lead, /"Measured" here means an observed result under peak load\./);
+});
+
+test('no measure badge and no premise sentence when the question does not ask about measurement', async () => {
+  const plan = Object.assign({}, PLAN, { wantsMeasure: false });
+  const out = await runDeepAnalyst({ question: 'q?', items: ITEMS.slice(0, 2), llm: planned(SYNTH), plan, byPractice: false, libraryTotal: 10, libraryUseCases: 8, capped: false });
+  assert.ok(out.analyst.archetypes.flatMap(a => a.rows).every(r => r.measure === ''));
+  assert.doesNotMatch(out.analyst.lead, /measured result|None of the/);
+  assert.doesNotMatch(renderDeepText(out.analyst), /Design only|Measured result/);
+});
+
+test('a clip question reports how many articles have a timestamped moment, and drops rows without one', async () => {
+  const plan = Object.assign({}, PLAN, { wantsMeasure: false, needsClip: true });
+  const clips = id => [{ text: id === 1 ? P1 : 'Workers read from a queue and scale on their own, said the lead.', videoId: 'V' + id, startSec: 5 }];
+  const items = [1, 2, 3].map(id => Object.assign({}, ITEMS[0], { storyId: id, company: ['Alpha', 'Beta', 'Gamma'][id - 1], clips: id === 3 ? [] : clips(id) }));
+  const gamma = { Gamma: { relevant: true, evidence: 'design', fields: { f1: 'queue', f2: 'not stated' }, finding: 'A queue absorbs peak load at Gamma.', quote: 'Workers read from a queue and scale on their own' } };
+  const out = await runDeepAnalyst({ question: 'q?', items, llm: llmWith(gamma), plan, byPractice: false, libraryTotal: 10, libraryUseCases: 8, capped: false });
+  const rows = out.analyst.archetypes.flatMap(a => a.rows);
+  assert.ok(rows.length >= 2);
+  assert.match(out.analyst.lead, /\d of the \d articles? have a quote linked to a timestamped video moment/);
+});
+
+test('tidyRows drops repeated figures, "not stated" rows, product pages and quote-less rows, but never below two rows', () => {
+  const norm = s => String(s || '').toLowerCase();
+  const row = (storyId, customer, design, quote, fields, storyType) => ({ storyId, customer, design, quote, fields, storyType: storyType || 'customer story' });
+  const rows = [
+    row(1, 'Bud', 'Reached 97% accuracy', 'q1', [{}]),
+    row(1, 'Bud', 'Accuracy of 97%', 'q2', [{}]),
+    row(2, 'Mitie', 'Cut cost 30%', '', [{}]),
+    row(3, 'Zed', 'not stated', '', []),
+    row(4, 'IBM Bob', 'Bob helps developers', 'x', [{}], 'rollup / insight'),
+    row(5, 'Qux', 'Saved 12 hours', 'q5', [{}]),
+  ];
+  const t = tidyRows(rows, { needsQuote: true }, norm);
+  assert.deepStrictEqual(t.rows.map(r => r.customer), ['Bud', 'Qux']);
+  assert.deepStrictEqual(t.dropped, { dup: 1, empty: 1, notCustomer: 1, noQuote: 1, noClip: 0 });
+  const two = tidyRows([rows[0], rows[2]], { needsQuote: true }, norm);
+  assert.strictEqual(two.rows.length, 2);
+  assert.deepStrictEqual(figuresOf('Up 97% and USD 150,000'), ['150000', '97%']);
 });

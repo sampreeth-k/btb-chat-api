@@ -1754,12 +1754,22 @@ const server = http.createServer(async (req, res) => {
             const have = new Set(topStories.map(s => s.id));
             const extra = activeScope ? [] : recallStoryIds(CORPUS, planTerms, have, 12)
               .map(id => storyById0.get(id)).filter(Boolean);
-            for (const s of [...topStories, ...extra]) {
+            let candidates = [...topStories, ...extra];
+            // A question that asks for a video moment or a timestamp can only be answered from stories that have a video transcript.
+            if (analystPlan.needsClip) {
+              const withVideo = new Set(CORPUS.filter(c => c.videoId).map(c => c.storyId));
+              const seen = new Set(candidates.map(s => s.id));
+              candidates = candidates.filter(s => withVideo.has(s.id))
+                .concat(STORIES.filter(s => withVideo.has(s.id) && !seen.has(s.id)));
+            }
+            for (const s of candidates) {
               const own = CORPUS.filter(c => c.storyId === s.id);
-              const chosen = pickChunks(own, scores, planTerms, 5);
+              const chosen = analystPlan.needsClip
+                ? pickChunks(own.filter(c => c.videoId), scores, planTerms, 3).concat(pickChunks(own.filter(c => !c.videoId), scores, planTerms, 2))
+                : pickChunks(own, scores, planTerms, 5);
               if (!chosen.length) continue;
               items.push({
-                storyId: s.id, company: s.company, title: s.title || '', industry: s.industry,
+                storyId: s.id, company: s.company, title: s.title || '', industry: s.industry, storyType: s.story_type || '',
                 published: s.publishedDate || s.date || '',
                 passage: sanitizeForPrompt(chosen.map(c => c.text).join('\n\n')).slice(0, 10000),
                 clips: clipsOf(chosen),
