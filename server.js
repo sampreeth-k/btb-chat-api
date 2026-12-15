@@ -37,7 +37,7 @@ const { quantityBonus } = require('./lib/quantity');
 const { formatAnalystAnswer, parseAnalystAnswer } = require('./lib/analyst-format');
 const { runDeepAnalyst, renderDeepText, legacyFields, pickLens, splitSections, storyFieldsText, isIndustryQuestion, parseJsonObject } = require('./lib/analyst-deep');
 const { planQuestion } = require('./lib/analyst-plan');
-const { recallStoryIds, pickChunks, clipsOf } = require('./lib/analyst-recall');
+const { recallStoryIds, withTermHits, pickChunks, clipsOf } = require('./lib/analyst-recall');
 
 // Clip for a story, or null when the question is not about that story.
 function clipFor(storyId, query, scope) {
@@ -1752,7 +1752,7 @@ const server = http.createServer(async (req, res) => {
             const scores = new Map(topChunks.map(({ chunk, score }) => [chunk, score]));
             const storyById0 = new Map(STORIES.map(s => [s.id, s]));
             const have = new Set(topStories.map(s => s.id));
-            const extra = activeScope ? [] : recallStoryIds(CORPUS, planTerms, have, 12)
+            const extra = activeScope ? [] : withTermHits(CORPUS, recallStoryIds(CORPUS, planTerms, have, 18, { figures: analystPlan.wantsMeasure }), planTerms)
               .map(id => storyById0.get(id)).filter(Boolean);
             let candidates = [...topStories, ...extra];
             // A question that asks for a video moment or a timestamp can only be answered from stories that have a video transcript.
@@ -1766,7 +1766,7 @@ const server = http.createServer(async (req, res) => {
               const own = CORPUS.filter(c => c.storyId === s.id);
               const chosen = analystPlan.needsClip
                 ? pickChunks(own.filter(c => c.videoId), scores, planTerms, 3).concat(pickChunks(own.filter(c => !c.videoId), scores, planTerms, 2))
-                : pickChunks(own, scores, planTerms, 5);
+                : pickChunks(own, scores, planTerms, 5, { figures: analystPlan.wantsMeasure });
               if (!chosen.length) continue;
               items.push({
                 storyId: s.id, company: s.company, title: s.title || '', industry: s.industry, storyType: s.story_type || '',
@@ -1785,6 +1785,7 @@ const server = http.createServer(async (req, res) => {
           libraryTotal: STORIES.length,
           libraryUseCases: STORIES.filter(s => (s.story_type || '').toLowerCase().trim() === 'customer story').length,
           capped: topStories.length >= ANALYST_DEEP_K,
+          ...(analystPlan ? { concurrency: 8 } : {}),
           ...(analystPlan ? { plan: analystPlan } : {}),
         });
         if (deep) {

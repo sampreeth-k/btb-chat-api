@@ -2,7 +2,7 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const { planQuestion, tidyRows, figuresOf, checkKind, countKinds, kindSentence, clipLink, fixSpeechNames, matchesTerms, verifyRows, makeFieldExtractSystem } = require('../lib/analyst-plan');
-const { termHits, recallStoryIds, pickChunks, clipsOf } = require('../lib/analyst-recall');
+const { termHits, recallStoryIds, withTermHits, pickChunks, clipsOf, fallbackQuote } = require('../lib/analyst-recall');
 const { runDeepAnalyst, renderDeepText, parseJsonObject } = require('../lib/analyst-deep');
 
 const norm = s => String(s).toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
@@ -75,7 +75,7 @@ test('recall finds stories the search missed, and picks the chunks that state th
     { storyId: 3, text: 'peak queue depth stayed flat', chunkIndex: 0 },
     { storyId: 3, text: 'more peak queue words', chunkIndex: 1 },
   ];
-  assert.deepStrictEqual(recallStoryIds(corpus, ['queue', 'peak', 'burst'], new Set([1]), 5), [3]);
+  assert.deepStrictEqual(recallStoryIds(corpus, ['queue', 'peak', 'burst'], new Set([1]), 5, { floor: 0 }), [3]);
   assert.strictEqual(termHits('Queue and PEAK', ['queue', 'peak', 'zzz']), 2);
   const own = corpus.filter(c => c.storyId === 3);
   const scores = new Map([[own[0], 0.2], [own[1], 0.1]]);
@@ -232,4 +232,51 @@ test('tidyRows drops repeated figures, "not stated" rows, product pages and quot
   const two = tidyRows([rows[0], rows[2]], { needsQuote: true }, norm);
   assert.strictEqual(two.rows.length, 2);
   assert.deepStrictEqual(figuresOf('Up 97% and USD 150,000'), ['150000', '97%']);
+});
+
+test('checkKind decides from wording: number words count as figures, "planning" the noun is not a plan, and a result upgrades a design row only on request', () => {
+  assert.strictEqual(checkKind('measured', 'cut the project from nine months to six weeks'), 'measured');
+  assert.strictEqual(checkKind('measured', 'a time saving of 20% in marketing planning and reporting'), 'measured');
+  assert.strictEqual(checkKind('measured', 'aims to cut time by 20%'), 'projected');
+  assert.strictEqual(checkKind('measured', 'it moved to production in a weekend'), 'measured');
+  assert.strictEqual(checkKind('design', 'reduced the timeline from nine months to six weeks'), 'design');
+  assert.strictEqual(checkKind('design', 'reduced the timeline from nine months to six weeks', true), 'measured');
+  assert.strictEqual(checkKind('design', 'will reduce the timeline to six weeks', true), 'design');
+  assert.strictEqual(checkKind('other', 'a queue sits in front of workers', true), 'other');
+});
+
+test('recall falls back to one-term chunks when too few stories match, and withTermHits drops stories with no topic word', () => {
+  const corpus = [
+    { storyId: 1, text: 'queue and peak', chunkIndex: 0 },
+    { storyId: 2, text: 'burst only', chunkIndex: 0 },
+    { storyId: 3, text: 'nothing relevant', chunkIndex: 0 },
+  ];
+  assert.deepStrictEqual(recallStoryIds(corpus, ['queue', 'peak', 'burst'], new Set(), 5, { floor: 3 }), [1, 2]);
+  assert.deepStrictEqual(recallStoryIds(corpus, ['queue', 'peak', 'burst'], new Set(), 5, { floor: 0 }), [1]);
+  assert.deepStrictEqual(withTermHits(corpus, [1, 2, 3], ['burst', 'queue']), [1, 2]);
+});
+
+test('fallbackQuote returns a word-for-word passage sentence that matches the topic, or nothing', () => {
+  const p = 'Intro line is short. The fleet saved USD 150,000 in annual fuel costs through speed monitoring. Unrelated closing remark about weather here today.';
+  assert.strictEqual(fallbackQuote(p, ['fuel', 'cost'], 'saved fuel costs'), 'The fleet saved USD 150,000 in annual fuel costs through speed monitoring.');
+  assert.strictEqual(fallbackQuote(p, ['kubernetes'], 'saved fuel costs'), '');
+  assert.ok(p.includes(fallbackQuote(p, ['fuel'], 'fuel costs')));
+});
+
+test('a row whose model quote is invalid gets a verbatim passage sentence as its quote', async () => {
+  const P = 'The platform reduced upgrade costs by up to a factor of ten after the shared test suite was adopted in 2025.';
+  const llm = async (m) => m[0].content.startsWith('You extract')
+    ? JSON.stringify({ relevant: true, label: 'Reported', evidence: 'measured', fields: { f1: 'x' }, finding: 'Upgrade costs fell tenfold.', quote: 'invented words that are not in the text' })
+    : '{}';
+  const plan = { fields: [{ id: 'f1', label: 'Result', ask: 'result' }], terms: ['upgrade', 'cost'], shape: 'table', wantsMeasure: false, criterion: '', needsClip: false, needsQuote: false };
+  const r = await runDeepAnalyst({ question: 'q', items: [{ storyId: 1, company: 'Acme', title: 'T', published: 'Jan 1, 2026', passage: P }], llm, libraryTotal: 1, libraryUseCases: 1, plan });
+  assert.strictEqual(r.analyst.archetypes[0].rows[0].quote, P);
+});
+
+test('tidyRows drops quote-less rows when most rows have a quote, even if the question did not ask', () => {
+  const norm = s => String(s).toLowerCase();
+  const rows = [1, 2, 3, 4].map(i => ({ storyId: i, customer: 'C' + i, design: 'd' + i, quote: i < 4 ? 'q' + i : '', fields: [{}], storyType: 'customer story' }));
+  const r = tidyRows(rows, { needsQuote: false }, norm);
+  assert.strictEqual(r.rows.length, 3);
+  assert.strictEqual(r.dropped.noQuote, 1);
 });
