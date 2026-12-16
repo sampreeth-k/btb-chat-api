@@ -153,7 +153,8 @@ test('planned path drops rows whose text has none of the topic terms, when most 
   const out = await runDeepAnalyst({ question: 'q?', items: ITEMS, llm, plan: PLAN, byPractice: false, libraryTotal: 10, libraryUseCases: 8, capped: false });
   const names = out.analyst.archetypes.flatMap(a => a.rows.map(r => r.customer));
   assert.deepStrictEqual(names.sort(), ['Alpha', 'Beta']);
-  assert.ok(out.analyst.caveats.some(c => /1 further row was removed/.test(c)));
+  // A field that the article does not support counts as not stated, so the row is removed as empty or as off topic.
+  assert.ok(out.analyst.caveats.some(c => /1 further row was removed|1 stated nothing for this question/.test(c)));
 });
 
 test('checkKind downgrades a "measured" label when there is no figure or the text states a target', () => {

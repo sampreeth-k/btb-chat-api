@@ -1100,7 +1100,32 @@ const WX_USD_PER_M_TOKENS = parseFloat(process.env.WX_USD_PER_M_TOKENS || '0.752
 
 // opts is optional and used by Deep Research and detailed analyst mode (longer output, own model and timeout).
 // Without it the call is identical to before.
+// watsonx allows a few requests per second per instance. Pace request starts, and retry a rate-limit reply with
+// back-off, so a burst (several extractions at once, or several users) slows down instead of failing.
+const WX_MIN_GAP_MS = parseInt(process.env.WX_MIN_GAP_MS || '140', 10);
+const WX_RETRIES = 5;
+let _wxNextSlot = 0;
+async function wxPace() {
+  const now = Date.now();
+  const at = Math.max(now, _wxNextSlot);
+  _wxNextSlot = at + WX_MIN_GAP_MS;
+  if (at > now) await new Promise(r => setTimeout(r, at - now));
+}
 async function callWatsonx(messages, opts) {
+  let lastErr;
+  for (let attempt = 0; attempt < WX_RETRIES; attempt++) {
+    await wxPace();
+    try { return await callWatsonxOnce(messages, opts); }
+    catch (e) {
+      lastErr = e;
+      if (!/rate_limit_reached|"status_code":\s*429/.test(String(e && e.message))) throw e;
+      await new Promise(r => setTimeout(r, 400 * Math.pow(2, attempt) + Math.floor(Math.random() * 300)));
+    }
+  }
+  throw lastErr;
+}
+
+async function callWatsonxOnce(messages, opts) {
   if (!WX_API_KEY || !WX_PROJECT_ID) {
     throw new Error('WATSONX_API_KEY / WATSONX_PROJECT_ID not configured');
   }
