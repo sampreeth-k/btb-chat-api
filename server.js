@@ -42,6 +42,12 @@ const analystHelpers = require('./lib/analyst-deep');
 const { relationshipType, relationshipEntries, relationshipReport } = require('./lib/analyst-relationships');
 const { reportType, analyzeWithEvidence } = require('./lib/analyst-report-tasks');
 const { rankInterviewChunks, addInterviewSources, interviewQuestion, transcriptCount } = require('./lib/analyst-transcripts');
+const research = require('./lib/research');
+const { createResearchService } = require('./lib/research-jobs');
+const { createChatService } = require('./lib/chat-bob');
+const { loadDiagrams } = require('./lib/diagrams');
+const { createUploadStore, createVision, UploadError, MAX_BYTES: UPLOAD_MAX_BYTES } = require('./lib/upload');
+const { createBobLlm, withFallback } = require('./lib/bob-llm');
 
 // Clip for a story, or null when the question is not about that story.
 function clipFor(storyId, query, scope) {
@@ -1233,6 +1239,26 @@ function readBody(req) {
   });
 }
 
+// Upload bodies carry a base64 file, so they get their own larger cap (8 MB file ~ 10.7 MB base64).
+const MAX_UPLOAD_BODY_BYTES = Math.ceil(UPLOAD_MAX_BYTES * 4 / 3) + 4096;
+function readBodyLimited(req, limit) {
+  return new Promise((resolve, reject) => {
+    const parts = [];
+    let bytes = 0; let over = false;
+    req.on('data', chunk => {
+      if (over) return;
+      bytes += chunk.length;
+      if (bytes > limit) { over = true; parts.length = 0; return reject(new UploadError('The file is larger than ' + (UPLOAD_MAX_BYTES / 1024 / 1024) + ' MB.', 413)); }
+      parts.push(chunk);
+    });
+    req.on('end', () => {
+      try { resolve(JSON.parse(Buffer.concat(parts).toString('utf8') || '{}')); }
+      catch (e) { reject(new UploadError('Invalid JSON body', 400)); }
+    });
+    req.on('error', reject);
+  });
+}
+
 function checkRateLimit(ip) {
   const now    = Date.now();
   const window = 60_000;
@@ -1276,6 +1302,81 @@ function withConversation(messages, history) {
 
 
 
+/* ── Deep Research (access-code gated async jobs) ─────────────────────────── */
+
+// RESEARCH_LLM=bob routes report writing through Bob Shell (BOB_API_KEY), with watsonx as the
+// fallback. Anything else uses watsonx only. Bob spend is billed to the owner of BOB_API_KEY.
+const RESEARCH_LLM = (process.env.RESEARCH_LLM || 'watsonx').toLowerCase();
+const RESEARCH_CODES = (process.env.RESEARCH_ACCESS_CODES || '').split(',').map(s => s.trim()).filter(Boolean);
+// RESEARCH_OPEN=true lets any visitor run Deep Research without an access code. Spend is then
+// bounded only by the per-IP limit, the concurrency cap and RESEARCH_DAILY_MAX (default 200 jobs/day).
+const RESEARCH_OPEN = String(process.env.RESEARCH_OPEN || '').toLowerCase() === 'true';
+let researchEngine = 'watsonx';
+let bobDirect = null; // raw Bob adapter: image reading must not fall back to a text-only model
+let researchLlm = (m, o) => callWatsonx(m, o);
+if (RESEARCH_LLM === 'bob') {
+  if (process.env.BOB_API_KEY) {
+    const bob = createBobLlm({
+      apiKey: process.env.BOB_API_KEY,
+      bin: process.env.BOB_BIN || 'bob',
+      teamId: process.env.BOB_TEAM_ID || '',
+      maxCost: parseFloat(process.env.BOB_MAX_COST || '0.5'),
+      maxProcs: parseInt(process.env.BOB_MAX_PROCS || '2', 10),
+      timeoutMs: parseInt(process.env.BOB_TIMEOUT_MS || '150000', 10),
+      onUsage: u => console.log('[bob] usage ' + JSON.stringify(u)),
+    });
+    bobDirect = bob;
+    researchLlm = withFallback(bob, (m, o) => callWatsonx(m, o),
+      { onFallback: e => console.warn('[bob] falling back to watsonx: ' + e.message) });
+    researchEngine = 'bob';
+  } else {
+    console.warn('[btb] RESEARCH_LLM=bob but BOB_API_KEY is not set; using watsonx');
+  }
+}
+let researchService = null;
+try {
+  researchService = createResearchService({
+    data: research.loadData(), llm: researchLlm, codes: RESEARCH_CODES,
+    open: RESEARCH_OPEN,
+    dailyMax: parseInt(process.env.RESEARCH_DAILY_MAX || '200', 10),
+    maxConcurrent: parseInt(process.env.RESEARCH_MAX_CONCURRENT || '2', 10),
+    perIpPerHour: parseInt(process.env.RESEARCH_PER_IP_PER_HOUR || '6', 10),
+  });
+} catch (e) {
+  console.warn('[btb] Deep Research data not loaded: ' + e.message);
+}
+
+/* ── Ask Blueprints on Bob (POST /v1/chat-bob) ──────────────────────────────── */
+
+// Only available when Bob is the configured engine. Every answer sentence and table cell is
+// verified against the article text; /v1/chat is untouched and remains the fallback for the UI.
+let chatBobService = null;
+let uploadStore = null;
+const UPLOAD_PER_IP_PER_HOUR = parseInt(process.env.CHAT_UPLOAD_PER_IP_PER_HOUR || '10', 10);
+const _uploadHits = new Map();
+function uploadBlocked(ip) {
+  const t = Date.now();
+  const list = (_uploadHits.get(ip) || []).filter(x => t - x < 3600000);
+  if (list.length >= UPLOAD_PER_IP_PER_HOUR) { _uploadHits.set(ip, list); return true; }
+  list.push(t); _uploadHits.set(ip, list);
+  return false;
+}
+if (researchEngine === 'bob') {
+  try {
+    const chatData = research.loadData();
+    loadDiagrams(chatData);
+    uploadStore = createUploadStore({ vision: bobDirect ? createVision(bobDirect) : null });
+    chatBobService = createChatService({
+      data: chatData, llm: researchLlm, stories: STORIES, engine: 'bob',
+      dailyMax: parseInt(process.env.CHAT_BOB_DAILY_MAX || '500', 10),
+      perIpPerHour: parseInt(process.env.CHAT_BOB_PER_IP_PER_HOUR || '40', 10),
+      maxConcurrent: parseInt(process.env.CHAT_BOB_MAX_CONCURRENT || '3', 10),
+    });
+  } catch (e) {
+    console.warn('[btb] Bob chat not available: ' + e.message);
+  }
+}
+
 const server = http.createServer(async (req, res) => {
   const origin = req.headers.origin || '';
   const cors   = corsHeaders(origin);
@@ -1299,8 +1400,100 @@ const server = http.createServer(async (req, res) => {
       max_query_chars:    MAX_QUERY_CHARS,
       max_analyst_query_chars: MAX_ANALYST_QUERY_CHARS,
       analyst_report_version:  ANALYST_REPORT_VERSION,
-      analyst_interviews: transcriptCount
+      analyst_interviews: transcriptCount,
+      research_available: Boolean(researchService && (RESEARCH_OPEN || RESEARCH_CODES.length)),
+      research_open:      RESEARCH_OPEN,
+      research_engine:    researchEngine,
+      chat_bob_available: Boolean(chatBobService),
+      chat_upload_available: Boolean(uploadStore)
     }, cors);
+  }
+
+  // Upload a document or image: POST /v1/chat-bob/upload {name, data_base64} -> {upload_id, ...}
+  if (req.method === 'POST' && req.url.split('?')[0] === '/v1/chat-bob/upload') {
+    if (!chatBobService || !uploadStore) return send(res, 503, { error: 'Uploads are unavailable.' }, cors);
+    const ip = (req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
+    if (uploadBlocked(ip)) return send(res, 429, { error: 'Too many uploads from this address. Please try again later.' }, cors);
+    try {
+      const body = await readBodyLimited(req, MAX_UPLOAD_BODY_BYTES);
+      const b64 = typeof (body && body.data_base64) === 'string' ? body.data_base64 : '';
+      if (!b64 || !/^[A-Za-z0-9+/]+={0,2}$/.test(b64.replace(/\s+/g, ''))) {
+        return send(res, 400, { error: 'data_base64 is required and must be base64.' }, cors);
+      }
+      const buf = Buffer.from(b64, 'base64');
+      const out = await uploadStore.add({ name: typeof body.name === 'string' ? body.name : 'upload', buf });
+      return send(res, 200, out, cors);
+    } catch (e) {
+      if (e instanceof UploadError) {
+        if (e.status === 413) res.on('finish', () => req.destroy()); // stop reading an oversized body once the 413 is sent
+        return send(res, e.status, { error: e.message }, cors);
+      }
+      console.error('[btb] upload error: ' + e.message);
+      return send(res, 500, { error: 'The file could not be processed.' }, cors);
+    }
+  }
+
+  // Ask Blueprints on Bob: POST /v1/chat-bob {query, conversation_history?, table?: {columns: []}}
+  if (req.method === 'POST' && req.url.split('?')[0] === '/v1/chat-bob') {
+    if (!chatBobService) return send(res, 503, { error: 'The Bob assistant is unavailable.' }, cors);
+    const ip = (req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
+    let body;
+    try { body = await readBody(req); }
+    catch (e) { return send(res, 400, { error: e.message }, cors); }
+    const query = typeof (body && body.query) === 'string' ? body.query.trim() : '';
+    if (!query || query.length > MAX_ANALYST_QUERY_CHARS) {
+      return send(res, 400, { error: `query is required (max ${MAX_ANALYST_QUERY_CHARS} chars)` }, cors);
+    }
+    const history = sanitizeHistory(body.conversation_history);
+    if (history.length && history[history.length - 1].role === 'user' && history[history.length - 1].content === query) history.pop();
+    const tableSpec = body.table && Array.isArray(body.table.columns)
+      ? { columns: body.table.columns.filter(c => typeof c === 'string').slice(0, 8) } : undefined;
+    let upload;
+    if (body.upload_id !== undefined && body.upload_id !== null && body.upload_id !== '') {
+      upload = uploadStore ? uploadStore.get(body.upload_id) : null;
+      if (!upload) return send(res, 410, { error: 'That upload has expired. Please upload the file again.' }, cors);
+    }
+    const blocked = chatBobService.admit(ip);
+    if (blocked) return send(res, blocked.status, { error: blocked.error }, cors);
+    try {
+      const out = await chatBobService.answer({ query, history, tableSpec, upload });
+      if (!out) return send(res, 502, { error: 'The Bob assistant could not be reached. Please try again.' }, cors);
+      return send(res, 200, out, cors);
+    } catch (e) {
+      console.error('[btb] chat-bob error: ' + e.message);
+      return send(res, 500, { error: 'The Bob assistant hit an error. Please try again.' }, cors);
+    }
+  }
+
+  // Deep Research jobs: POST /v1/research {query} -> job; GET /v1/research/:id -> job.
+  if (req.url.split('?')[0].startsWith('/v1/research') && (req.method === 'POST' || req.method === 'GET')) {
+    if (!researchService) return send(res, 503, { error: 'Deep Research is unavailable.' }, cors);
+    if (!researchService.authorized(req.headers['x-api-key'])) {
+      return send(res, 401, { error: 'A valid access code is required.' }, cors);
+    }
+    const route = req.url.split('?')[0].replace(/\/$/, '');
+    if (req.method === 'POST' && route === '/v1/research') {
+      const ip = (req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
+      if (researchService.limited(ip)) {
+        return send(res, 429, { error: 'Research limit reached. Please try again later.' }, cors);
+      }
+      let body;
+      try { body = await readBody(req); }
+      catch (e) { return send(res, 400, { error: e.message }, cors); }
+      const q = typeof (body && body.query) === 'string' ? body.query.trim() : '';
+      if (!q || q.length > MAX_ANALYST_QUERY_CHARS) {
+        return send(res, 400, { error: `query is required (max ${MAX_ANALYST_QUERY_CHARS} chars)` }, cors);
+      }
+      const started = researchService.start(q);
+      if (started.error) return send(res, started.status, { error: started.error }, cors);
+      return send(res, 202, researchService.view(started.job), cors);
+    }
+    const m = req.method === 'GET' && /^\/v1\/research\/([0-9a-f-]{36})$/.exec(route);
+    if (m) {
+      const job = researchService.get(m[1]);
+      return job ? send(res, 200, job, cors) : send(res, 404, { error: 'Research job not found or expired.' }, cors);
+    }
+    return send(res, 404, { error: 'Not found' }, cors);
   }
 
   // /debug-auth removed: exposed credential prefixes and could trigger live
