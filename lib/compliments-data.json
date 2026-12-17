@@ -1,0 +1,532 @@
+[
+ {
+  "text": "It’s a solution that we can trust… tested and proven by many clients around the world.",
+  "author": "Not named in the transcript (labelled 'Speaker 1')",
+  "org": "Mitie",
+  "recipient": "IBM Maximo",
+  "ranking": 5,
+  "notes": "Explicit trust statement; 'tested and proven by many clients' is a reference-grade endorsement.",
+  "source": "Video interview 16:03",
+  "link": "https://www.youtube.com/watch?v=GlWRs-eEeus&t=963s"
+ },
+ {
+  "text": "What I love about this… I don’t need to understand… that’s the beautiful piece… the magic part.",
+  "author": "Not named in the transcript (labelled 'Speaker 1')",
+  "org": "Baypoint Advisors",
+  "recipient": "Astra DB",
+  "ranking": 5,
+  "notes": "'What I love' - first-person enthusiasm; 'magic part' is a strong positive.",
+  "source": "Video interview 10:47",
+  "link": "https://www.youtube.com/watch?v=5CyBHv_FivQ&t=647s"
+ },
+ {
+  "text": "That’s where Astra really shines… it feeds really good information… lowers hallucinations.",
+  "author": "Not named in the transcript (labelled 'Speaker 1')",
+  "org": "Baypoint Advisors",
+  "recipient": "Astra DB",
+  "ranking": 5,
+  "notes": "'Really shines' plus a concrete benefit (lower hallucination).",
+  "source": "Video interview 16:55",
+  "link": "https://www.youtube.com/watch?v=5CyBHv_FivQ&t=1015s"
+ },
+ {
+  "text": "I honestly don’t believe we would have completed this project… without that team.",
+  "author": "Not named in the transcript (labelled 'Speaker 1')",
+  "org": "Baypoint Advisors",
+  "recipient": "Astra DB",
+  "ranking": 5,
+  "notes": "Says the project would not have been completed without the team - strongest form of credit.",
+  "source": "Video interview 19:45",
+  "link": "https://www.youtube.com/watch?v=5CyBHv_FivQ&t=1185s"
+ },
+ {
+  "text": "The entire integration solution from IBM… easy to connect… robust… capable to support all the volume.",
+  "author": "Not named in the transcript (labelled 'Speaker 1')",
+  "org": "AXA Brazil",
+  "recipient": "IBM webMethods",
+  "ranking": 5,
+  "notes": "Praises ease of connection, robustness and capacity of the whole IBM integration solution.",
+  "source": "Video interview 7:33",
+  "link": "https://www.youtube.com/watch?v=YJ5rBoRMuiY&t=453s"
+ },
+ {
+  "text": "It brings the security, observability as part of the product. So it's a perfect layer for the whole ecosystem.",
+  "author": "Sagar Chikula (CIO, FlexiVan)",
+  "org": "FlexiVan",
+  "recipient": "IBM webMethods",
+  "ranking": 5,
+  "notes": "'Perfect layer for the whole ecosystem' - superlative.",
+  "source": "Video interview 14:37–15:42",
+  "link": "https://youtu.be/CL-SqeGd4DY?t=877"
+ },
+ {
+  "text": "Bob is excellent at planning and translating the code base and also making proposals for library replacements.",
+  "author": "Jurrien Theunisz (Lead Architect, Migrato)",
+  "org": "Migrato",
+  "recipient": "IBM Bob",
+  "ranking": 5,
+  "notes": "'Excellent' at planning and translating a code base.",
+  "source": "Video interview 17:59–18:16",
+  "link": "https://www.youtube.com/watch?v=UOPALYGxhx4&t=1079s"
+ },
+ {
+  "text": "He did it in 15 minutes, which usually takes us a couple of days and a lot of testing, et cetera, to build this type of resolvement for this customer. That for me was more or less the tick in the box, yes, we need IBM Bob.",
+  "author": "Oscar Dubbeldam (CEO, Migrato)",
+  "org": "Migrato",
+  "recipient": "IBM Bob",
+  "ranking": 5,
+  "notes": "Says 15 minutes vs days; 'yes, we need IBM Bob' - adoption decision.",
+  "source": "Video interview 13:29–14:04",
+  "link": "https://www.youtube.com/watch?v=UOPALYGxhx4&t=809s"
+ },
+ {
+  "text": "I would tell you that out of 45, 40 of those deals have IBM and Bob included in some part of the process. That's how confident we are.",
+  "author": "Saireshan Govender (CEO and Founder, Blue Pearl)",
+  "org": "Blue Pearl",
+  "recipient": "IBM Bob",
+  "ranking": 5,
+  "notes": "40 of 45 deals include IBM and Bob - strong confidence statement.",
+  "source": "Video interview 20:01–20:16",
+  "link": "https://www.youtube.com/watch?v=ZXHzfjLhhaU&t=1201s"
+ },
+ {
+  "text": "Bob immediately prepared a snippet of code that would make sure that there was no hard coding in the application. Now, we've never come across an AI code generator that could do that. We've never come across that before, right?",
+  "author": "Saireshan Govender (CEO and Founder, Blue Pearl)",
+  "org": "Blue Pearl",
+  "recipient": "IBM Bob",
+  "ranking": 5,
+  "notes": "'Never come across an AI code generator that could do that' - superlative.",
+  "source": "Video interview 4:51–5:15",
+  "link": "https://www.youtube.com/watch?v=ZXHzfjLhhaU&t=291s"
+ },
+ {
+  "text": "Bob has been so phenomenal in the testing side of things because it's helped us to identify the testing methodology to be used for the validation of this application, and it's helped us to develop those testing plans, and in certain cases, execute those testing plans and give us results around that. Now, you think of how many roles have been consolidated into one IDE product. It's absolutely phenomenal, a game-changer, right?",
+  "author": "Saireshan Govender (CEO and Founder, Blue Pearl)",
+  "org": "Blue Pearl",
+  "recipient": "IBM Bob",
+  "ranking": 5,
+  "notes": "'Absolutely phenomenal, a game-changer'.",
+  "source": "Video interview 6:46–7:19",
+  "link": "https://www.youtube.com/watch?v=ZXHzfjLhhaU&t=406s"
+ },
+ {
+  "text": "Oh there's been a tremendous time savings factor in this process. It used to take me several hours to just pull the information from the original resources, reorganize it, put it in the same format and then be able to analyze it. That has really been cut down by leaps and bounds.",
+  "author": "Lorri McCausland (CEO and Co-founder, LRM Lender Consultants)",
+  "org": "TrilliCom",
+  "recipient": "IBM watsonx",
+  "ranking": 5,
+  "notes": "'Tremendous time savings'; hours reduced by 'leaps and bounds'.",
+  "source": "Video interview 14:19–14:41",
+  "link": "https://www.youtube.com/watch?v=oNluidbXP7I&t=859s"
+ },
+ {
+  "text": "What is really unique about the Bob experience is that we could use it to actually plan, build schedules and describe how we want this project to be realized.",
+  "author": "Claude Rheaume (CEO, TrilliCom)",
+  "org": "TrilliCom",
+  "recipient": "IBM Bob",
+  "ranking": 5,
+  "notes": "Says the Bob experience is 'really unique'.",
+  "source": "Video interview 15:19–15:32",
+  "link": "https://www.youtube.com/watch?v=oNluidbXP7I&t=919s"
+ },
+ {
+  "text": "So Bob comes in and he's brilliant at coming up with those unit test scenarios and repeat them as we go through the lifecycle. So between those three points, you have a massive change in how you do software development.",
+  "author": "Claude Rheaume (CEO, TrilliCom)",
+  "org": "TrilliCom",
+  "recipient": "IBM Bob",
+  "ranking": 5,
+  "notes": "'Brilliant' plus 'massive change in how you do software development'.",
+  "source": "Video interview 15:52–16:08",
+  "link": "https://www.youtube.com/watch?v=oNluidbXP7I&t=952s"
+ },
+ {
+  "text": "And we have been very successful together. And we have also been able to work not only on roadblocks, but we have also been able to work on the value for us and for other customers with new features, with more powerful algorithms to do forecasting, things like that. So it was great.",
+  "author": "Laurent Messnier (Global Finance Transformation Solutions Director, L’Oréal)",
+  "org": "L’Oréal",
+  "recipient": "IBM Planning Analytics",
+  "ranking": 5,
+  "notes": "'Very successful together... it was great' - explicit partnership praise.",
+  "source": "Video interview 14:03–15:25",
+  "link": "https://www.youtube.com/watch?v=dDnw5ZiPcew&t=843s"
+ },
+ {
+  "text": "Novacomp reports that IBM Bob is far more than a code generator. It provides contextual, detailed codebase analysis, proactively suggests structural improvements and upgrades and even lays out roadmaps for future upgrade options.",
+  "author": "IBM product blog author, reporting Novacomp",
+  "org": "Novacomp",
+  "recipient": "IBM Bob",
+  "ranking": 5,
+  "notes": "Paraphrased customer view; 'far more than a code generator' plus 98% faster upgrade.",
+  "source": "Article S44-P04",
+  "link": "https://www.ibm.com/new/product-blog/novacomp-simplifying-a-complex-modernization-with-ibm-bob"
+ },
+ {
+  "text": "watsonx.data let us connect historical data with our innovation projects in a clean and scalable way. We did not have to build everything ourselves. It just worked.",
+  "author": "Daniel Expósito García (HabberTec)",
+  "org": "RFEA (Royal Spanish Athletics Federation) / HabberTec",
+  "recipient": "IBM watsonx.data",
+  "ranking": 5,
+  "notes": "Direct named quote; 'It just worked' is a strong endorsement.",
+  "source": "Article S50-P14",
+  "link": "https://www.ibm.com/new/product-blog/how-spains-elite-athletes-found-their-competitive-edge-by-reimagining-their-data"
+ },
+ {
+  "text": "It all starts and ends in Maximo… all SLAs, contracts, costs, materials and work allocation are done with Maximo.",
+  "author": "Not named in the transcript (labelled 'Speaker 1')",
+  "org": "Mitie",
+  "recipient": "IBM Maximo",
+  "ranking": 4,
+  "notes": "Positions Maximo as the system of record for ~2-3M tickets/month; strong dependence, not a superlative.",
+  "source": "Video interview 6:03",
+  "link": "https://www.youtube.com/watch?v=GlWRs-eEeus&t=363s"
+ },
+ {
+  "text": "We got it to the enterprise grade when we moved… to Astra.",
+  "author": "Not named in the transcript (labelled 'Speaker 1')",
+  "org": "Bud Financial",
+  "recipient": "Astra DB",
+  "ranking": 4,
+  "notes": "Credits the move to Astra with reaching enterprise grade.",
+  "source": "Video interview 9:47",
+  "link": "https://www.youtube.com/watch?v=TK32_bZuSII&t=587s"
+ },
+ {
+  "text": "One of the very good points of watsonx.data… we can integrate… process in place… no ETL.",
+  "author": "Not named in the transcript (labelled 'Speaker 1')",
+  "org": "Edsvard",
+  "recipient": "IBM watsonx.data",
+  "ranking": 4,
+  "notes": "Calls out a specific strength (no-ETL integration).",
+  "source": "Video interview 19:05",
+  "link": "https://www.youtube.com/watch?v=E5K6YbkeaCY&t=1145s"
+ },
+ {
+  "text": "What really worked was choosing the IBM watsonx.data platform that actually helped us scale.",
+  "author": "Not named in the transcript (labelled 'Speaker 1')",
+  "org": "Shorthills AI",
+  "recipient": "IBM watsonx.data",
+  "ranking": 4,
+  "notes": "Names the platform choice as what worked and helped them scale.",
+  "source": "Video interview 14:22",
+  "link": "https://www.youtube.com/watch?v=KZ_MTqbBqsU&t=862s"
+ },
+ {
+  "text": "We saw over 14 million uniques hit our platform during the three weeks of the US Open. That's a pretty good increase year over year. Live likelihood to win really helped solve for us the casual fan—it also helped expand our audiences to maybe a different fan as well.",
+  "author": "Brian Ryerson (Senior Director of Digital Strategy, USTA)",
+  "org": "US Open / USTA",
+  "recipient": "IBM watsonx",
+  "ranking": 4,
+  "notes": "Credits the live win-likelihood feature with reaching casual fans; business outcome attached.",
+  "source": "Video interview 18:09–19:03",
+  "link": "https://www.youtube.com/watch?v=QNs-0w1E3cY&t=1089s"
+ },
+ {
+  "text": "It's 31 years. So it's a longstanding partnership. And Rahul and I have worked together for many of those years to kind of really help drive that US Open experience.",
+  "author": "Brian Ryerson (Senior Director of Digital Strategy, USTA)",
+  "org": "US Open / USTA",
+  "recipient": "IBM Consulting",
+  "ranking": 4,
+  "notes": "31-year relationship; positive about long-term partnership.",
+  "source": "Video interview 15:59–16:11",
+  "link": "https://www.youtube.com/watch?v=QNs-0w1E3cY&t=959s"
+ },
+ {
+  "text": "Having everything in one place is brilliant because it gives people what they need in the moment.",
+  "author": "Dr. Michael Conward (CTO and co-founder, MyLua Health)",
+  "org": "MyLua",
+  "recipient": "IBM watsonx Orchestrate",
+  "ranking": 4,
+  "notes": "'Brilliant' - explicit positive adjective.",
+  "source": "Video interview 23:10–23:35",
+  "link": "https://www.youtube.com/watch?v=R5w4OzEha6c&t=1390s"
+ },
+ {
+  "text": "It wasn't just kind of take your login and go. There was a lot of support to help you and guide you along the way.",
+  "author": "Dr. Dave Myers (Chief Scientist, Knockri)",
+  "org": "Knockri",
+  "recipient": "IBM watsonx Orchestrate",
+  "ranking": 4,
+  "notes": "Praises the level of IBM support and guidance.",
+  "source": "Video interview 27:11–28:07",
+  "link": "https://www.youtube.com/watch?v=Qxll-gb4zKk&t=1631s"
+ },
+ {
+  "text": "That's where the web method really helped to accommodate all different channels.",
+  "author": "Sagar Chikula (CIO, FlexiVan)",
+  "org": "FlexiVan",
+  "recipient": "IBM webMethods",
+  "ranking": 4,
+  "notes": "webMethods credited with accommodating all channels.",
+  "source": "Video interview 19:23–20:49",
+  "link": "https://youtu.be/CL-SqeGd4DY?t=1163"
+ },
+ {
+  "text": "It also helps out with our storytelling and even our editorial and our content workflows—what story should we be telling about this match? When did these shifts happen? This is part innovation, but now also quite frankly... foundational as well.",
+  "author": "Brian Ryerson (Senior Director of Digital Strategy, USTA)",
+  "org": "US Open / USTA",
+  "recipient": "IBM watsonx",
+  "ranking": 4,
+  "notes": "Calls the capability 'foundational' to editorial workflows.",
+  "source": "Video interview 19:10–20:08",
+  "link": "https://www.youtube.com/watch?v=QNs-0w1E3cY&t=1150s"
+ },
+ {
+  "text": "We upgraded… in 90 days… without any P1 or P2s… massive leap.",
+  "author": "Not named in the transcript (labelled 'Speaker 1')",
+  "org": "Mitie",
+  "recipient": "IBM Maximo",
+  "ranking": 4,
+  "notes": "Upgrade in 90 days with no P1/P2 incidents - strong positive outcome.",
+  "source": "Video interview 13:04",
+  "link": "https://www.youtube.com/watch?v=GlWRs-eEeus&t=784s"
+ },
+ {
+  "text": "These processes… only possible… with API management that you have in place from IBM.",
+  "author": "Not named in the transcript (labelled 'Speaker 1')",
+  "org": "AXA Brazil",
+  "recipient": "IBM webMethods",
+  "ranking": 4,
+  "notes": "States the processes are only possible with IBM API management.",
+  "source": "Video interview 10:34",
+  "link": "https://www.youtube.com/watch?v=YJ5rBoRMuiY&t=634s"
+ },
+ {
+  "text": "Power11… super impressive and very useful for this use case.",
+  "author": "Not named in the transcript (labelled 'Speaker 1')",
+  "org": "Edsvard",
+  "recipient": "IBM Power",
+  "ranking": 4,
+  "notes": "'Super impressive and very useful'.",
+  "source": "Video interview 25:34",
+  "link": "https://www.youtube.com/watch?v=E5K6YbkeaCY&t=1534s"
+ },
+ {
+  "text": "Choose tools… backed by quality players… that can actually help scale.",
+  "author": "Not named in the transcript (labelled 'Speaker 1')",
+  "org": "Shorthills AI",
+  "recipient": "IBM watsonx.data",
+  "ranking": 4,
+  "notes": "Endorses IBM as a quality vendor that can help scale.",
+  "source": "Video interview 20:52",
+  "link": "https://www.youtube.com/watch?v=KZ_MTqbBqsU&t=1252s"
+ },
+ {
+  "text": "But of course, there is similarities, but IBM Bob goes a little bit further beyond in vulnerabilities, in testing, and in documentation, et cetera. And so that made us the decision, yes, we go for IBM Bob.",
+  "author": "Oscar Dubbeldam (CEO, Migrato)",
+  "org": "Migrato",
+  "recipient": "IBM Bob",
+  "ranking": 4,
+  "notes": "Comparative preference: Bob goes further on vulnerabilities, testing and docs.",
+  "source": "Video interview 14:57–15:11",
+  "link": "https://www.youtube.com/watch?v=UOPALYGxhx4&t=897s"
+ },
+ {
+  "text": "So Bob gave very clear choices to us, which dependencies we can change and how we want to change the structure, and then map these Java dependencies to C++ alternatives.",
+  "author": "Jurrien Theunisz (Lead Architect, Migrato)",
+  "org": "Migrato",
+  "recipient": "IBM Bob",
+  "ranking": 4,
+  "notes": "Praises clarity of Bob's choices and dependency mapping.",
+  "source": "Video interview 8:04–8:54",
+  "link": "https://www.youtube.com/watch?v=UOPALYGxhx4&t=484s"
+ },
+ {
+  "text": "When we actually got into the work side of things and we started to do it with the .NET code base, we brought that nine-month project timeline for BookiePrice down to six weeks.",
+  "author": "Saireshan Govender (CEO and Founder, Blue Pearl)",
+  "org": "Blue Pearl",
+  "recipient": "IBM Bob",
+  "ranking": 4,
+  "notes": "Quantified: 9-month timeline cut to 6 weeks.",
+  "source": "Video interview 15:04–15:19",
+  "link": "https://www.youtube.com/watch?v=ZXHzfjLhhaU&t=904s"
+ },
+ {
+  "text": "The close co-innovation we have been able to build together was really crucial and is still crucial to be able to push the boundaries we are facing.",
+  "author": "Laurent Messnier (Global Finance Transformation Solutions Director, L’Oréal)",
+  "org": "L’Oréal",
+  "recipient": "IBM Planning Analytics",
+  "ranking": 4,
+  "notes": "Calls co-innovation with IBM 'really crucial'.",
+  "source": "Video interview 18:20–20:05",
+  "link": "https://www.youtube.com/watch?v=dDnw5ZiPcew&t=1100s"
+ },
+ {
+  "text": "So when we implemented the Maximo Application Suite, the biggest benefit that we saw was a singular system. Prior, we had multiple Maximo production Maximos. We actually had three. And through the use of the Maximo Application Suite, we’ve consolidated down to one. And what this allows us to do is have a single point of information.",
+  "author": "Jaime Barnett (Supervisor, Work and Asset Management, Tucson Electric Power)",
+  "org": "Tucson Electric Power",
+  "recipient": "IBM Maximo Application Suite",
+  "ranking": 4,
+  "notes": "Names consolidation to a single system as the biggest benefit.",
+  "source": "Video interview 07:06–07:30",
+  "link": "https://www.youtube.com/watch?v=2xlAPloMfMg&t=426s"
+ },
+ {
+  "text": "Prior, they had a more manual system. And even at the end for compliance, a person had to go to an Excel spreadsheet with, say, 50 tabs, and they’d go input the meter readings on each one of those. And they have to print the report for state auditors. Now, since it’s in Maximo, we’ve developed a report where they go, say, show me all the inspection data for the past year. It prints it segregated, so they’ve eliminated hours worth of manual inputting of data to get a report, all because we’re starting to collect this through Maximo Mobile.",
+  "author": "Jaime Barnett (Supervisor, Work and Asset Management, Tucson Electric Power)",
+  "org": "Tucson Electric Power",
+  "recipient": "IBM Maximo Mobile",
+  "ranking": 4,
+  "notes": "Eliminated hours of manual data entry.",
+  "source": "Video interview 03:26–04:00",
+  "link": "https://www.youtube.com/watch?v=2xlAPloMfMg&t=206s"
+ },
+ {
+  "text": "But through the utility network and the enhancements of Maximo Spatial, it was really a simple process. I was happily surprised with that where you didn’t prior you had to do a lot of configuration, but it was much more automated. And we were able to do some demonstration proof of concepts rather quickly.",
+  "author": "Jaime Barnett (Supervisor, Work and Asset Management, Tucson Electric Power)",
+  "org": "Tucson Electric Power",
+  "recipient": "IBM Maximo Spatial",
+  "ranking": 4,
+  "notes": "'Happily surprised' by simplicity; quick proofs of concept.",
+  "source": "Video interview 06:30–06:52",
+  "link": "https://www.youtube.com/watch?v=2xlAPloMfMg&t=390s"
+ },
+ {
+  "text": "IBM’s Confluent Data Streaming Platform has been a game-changer for Airy.",
+  "author": "IBM product blog author (not credited in the corpus text)",
+  "org": "Airy (blog on IBM Confluent)",
+  "recipient": "IBM Confluent Data Streaming Platform",
+  "ranking": 4,
+  "notes": "Strong adjective ('game-changer'), but the sentence is the blog's narration, not a direct customer quote.",
+  "source": "Article S37-P31",
+  "link": "https://www.ibm.com/new/product-blog/building-ai-agents-and-copilots-with-confluent-airy-and-apache-flink"
+ },
+ {
+  "text": "Connecting the data changed everything. Our analysis is deeper, smarter and far more useful for the athletes.",
+  "author": "Daniel Expósito García (HabberTec)",
+  "org": "RFEA (Royal Spanish Athletics Federation) / HabberTec",
+  "recipient": "IBM watsonx.data",
+  "ranking": 4,
+  "notes": "Direct named quote; strong but about the outcome of connecting data.",
+  "source": "Article S50-P20",
+  "link": "https://www.ibm.com/new/product-blog/how-spains-elite-athletes-found-their-competitive-edge-by-reimagining-their-data"
+ },
+ {
+  "text": "As a lean startup with limited resources, this capability has proved invaluable in responding quickly to the demands of their customers.",
+  "author": "IBM product blog author, reporting Busie",
+  "org": "Busie",
+  "recipient": "IBM Confluent",
+  "ranking": 4,
+  "notes": "'Invaluable'; blog narration, not a direct quote.",
+  "source": "Article S33-P20",
+  "link": "https://www.ibm.com/new/product-blog/busie-building-a-transportation-charter-platform-from-the-ground-up-with-ibm-confluent"
+ },
+ {
+  "text": "30 times faster performance.",
+  "author": "Not named in the transcript (labelled 'Speaker 1')",
+  "org": "Wikimedia",
+  "recipient": "Astra DB",
+  "ranking": 3,
+  "notes": "Performance claim stated as fact; positive but not an explicit compliment.",
+  "source": "Video interview 18:13",
+  "link": "https://www.youtube.com/watch?v=LtoM-0IhKnY&t=1093s"
+ },
+ {
+  "text": "More than 40 million transactions… availability of almost 99.99%.",
+  "author": "Not named in the transcript (labelled 'Speaker 1')",
+  "org": "AXA Brazil",
+  "recipient": "IBM webMethods",
+  "ranking": 3,
+  "notes": "Outcome stated as fact (40M+ transactions, ~99.99% availability); implied praise.",
+  "source": "Video interview 19:54",
+  "link": "https://www.youtube.com/watch?v=YJ5rBoRMuiY&t=1194s"
+ },
+ {
+  "text": "Humans can't scale structured interviews. AI is totally changing the ballgame.",
+  "author": "Dr. Dave Myers (Chief Scientist, Knockri)",
+  "org": "Knockri",
+  "recipient": "IBM watsonx Orchestrate",
+  "ranking": 3,
+  "notes": "Praise is for AI generally; it is attributed to Orchestrate by the clip's tagging.",
+  "source": "Video interview 8:29–9:56",
+  "link": "https://www.youtube.com/watch?v=Qxll-gb4zKk&t=509s"
+ },
+ {
+  "text": "When they come to a match and they have 17 matches to choose from, if they see that momentum shift that just started, that's a really interesting point of—what just happened? How do I go figure that out? That's where it really helps us start their storytelling points.",
+  "author": "Brian Ryerson (Senior Director of Digital Strategy, USTA)",
+  "org": "US Open / USTA",
+  "recipient": "IBM SlamTracker",
+  "ranking": 3,
+  "notes": "Positive about usefulness for the team; modest tone.",
+  "source": "Video interview 4:15–4:43",
+  "link": "https://www.youtube.com/watch?v=QNs-0w1E3cY&t=255s"
+ },
+ {
+  "text": "IBM has done that job for us… it’s part of the entire offering… under the same suite.",
+  "author": "Not named in the transcript (labelled 'Speaker 1')",
+  "org": "Mitie",
+  "recipient": "IBM Maximo",
+  "ranking": 3,
+  "notes": "Positive that IBM delivered; modest tone.",
+  "source": "Video interview 10:00",
+  "link": "https://www.youtube.com/watch?v=GlWRs-eEeus&t=600s"
+ },
+ {
+  "text": "Solved the performance step… managing ourselves was too costly.",
+  "author": "Not named in the transcript (labelled 'Speaker 1')",
+  "org": "Bud Financial",
+  "recipient": "Astra DB",
+  "ranking": 3,
+  "notes": "Positive outcome; cost framing.",
+  "source": "Video interview 9:47",
+  "link": "https://www.youtube.com/watch?v=TK32_bZuSII&t=587s"
+ },
+ {
+  "text": "90% reduction in development time.",
+  "author": "Not named in the transcript (labelled 'Speaker 1')",
+  "org": "Wikimedia",
+  "recipient": "Astra DB",
+  "ranking": 3,
+  "notes": "Quantified benefit (90% less development time).",
+  "source": "Video interview 18:20",
+  "link": "https://www.youtube.com/watch?v=LtoM-0IhKnY&t=1100s"
+ },
+ {
+  "text": "Huge volume… cost would be higher in cloud… works for us and it’s worth it.",
+  "author": "Not named in the transcript (labelled 'Speaker 1')",
+  "org": "AXA Brazil",
+  "recipient": "IBM webMethods",
+  "ranking": 3,
+  "notes": "Cost-benefit judgement: 'works for us and it's worth it'.",
+  "source": "Video interview 21:50",
+  "link": "https://www.youtube.com/watch?v=YJ5rBoRMuiY&t=1310s"
+ },
+ {
+  "text": "And this is where Watson X orchestrate comes into play. So we can get all of the pieces and say, you go do this part when this part is finished, come back and do this one, and so on and so forth.",
+  "author": "Claude Rheaume (CEO, TrilliCom)",
+  "org": "TrilliCom",
+  "recipient": "IBM watsonx Orchestrate",
+  "ranking": 3,
+  "notes": "Positive about orchestration role; descriptive.",
+  "source": "Video interview 8:35–8:45",
+  "link": "https://www.youtube.com/watch?v=oNluidbXP7I&t=515s"
+ },
+ {
+  "text": "We have been able to unify the global FP&A process across 40 brands and 150 countries.",
+  "author": "Laurent Messnier (Global Finance Transformation Solutions Director, L’Oréal)",
+  "org": "L’Oréal",
+  "recipient": "IBM Planning Analytics",
+  "ranking": 3,
+  "notes": "Scale outcome stated as fact (40 brands, 150 countries).",
+  "source": "Video interview 16:50–17:57",
+  "link": "https://www.youtube.com/watch?v=dDnw5ZiPcew&t=1010s"
+ },
+ {
+  "text": "We deployed it in less than one year to be able to quickly use it at full speed and scale.",
+  "author": "Laurent Messnier (Global Finance Transformation Solutions Director, L’Oréal)",
+  "org": "L’Oréal",
+  "recipient": "IBM Planning Analytics",
+  "ranking": 3,
+  "notes": "Speed-of-deployment outcome; implied praise.",
+  "source": "Video interview 01:23–02:45",
+  "link": "https://www.youtube.com/watch?v=dDnw5ZiPcew&t=83s"
+ },
+ {
+  "text": "Let’s look at things and how we can use Maximo out of the box more instead of adding. There are times for customizations, but if you can use the product out of the box in the long run, it will cost you less to maintain that. And we’ve seen that here at TEP is that upgrades don’t require, they do require testing, but we’re not worried that a simple upgrade is going to cause the foundation of our application to crumble. It’s just that we’re adding additional capabilities.",
+  "author": "Jaime Barnett (Supervisor, Work and Asset Management, Tucson Electric Power)",
+  "org": "Tucson Electric Power",
+  "recipient": "IBM Maximo",
+  "ranking": 3,
+  "notes": "Recommends running Maximo out-of-the-box; positive on upgrade safety.",
+  "source": "Video interview 08:40–09:11",
+  "link": "https://www.youtube.com/watch?v=2xlAPloMfMg&t=520s"
+ }
+]

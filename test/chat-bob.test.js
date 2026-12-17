@@ -505,6 +505,63 @@ test('interviews: tables are filled from article text only', async () => {
 
 
 
+/* positive statements mode */
+
+const POS_Q = "Create a table of positive statements toward IBM or its products, e.g. Airy 'game-changer'. Columns, in order: text of the compliment, name of the author, their organization, recipient of the compliment (product or individual), Ranking (a score of 1 to 5, where 5 is most positive), any notes or explanation.";
+test('positive: the full six-column wording yields six columns in order, with no model call', async () => {
+  const llm = stub();
+  const out = await svc(llm).answer({ query: POS_Q });
+  assert.strictEqual(llm.calls.length, 0);
+  assert.deepStrictEqual(out.table.columns, ['Text of the compliment', 'Author', 'Organization', 'Recipient (product or individual)', 'Ranking (1-5)', 'Notes / explanation']);
+  assert(out.table.rows.every(r => r.cells.length === 6));
+  assert.strictEqual(out.answer_mode, 'bob_grounded');
+});
+test('positive: an example in the request does not narrow the table', async () => {
+  const out = await svc(stub()).answer({ query: POS_Q });
+  assert(out.table.total > 20);
+  assert(new Set(out.table.rows.map(r => r.company)).size > 5);
+});
+test('positive: rankings are 1 to 5 and sorted highest first', async () => {
+  const out = await svc(stub()).answer({ query: POS_Q });
+  const r = out.table.rows.map(x => Number(x.cells[4].text));
+  assert(r.every(n => n >= 1 && n <= 5));
+  assert.deepStrictEqual(r, r.slice().sort((a, b) => b - a));
+});
+test('positive: several rows can come from one customer', async () => {
+  const out = await svc(stub()).answer({ query: 'table of positive statements about Baypoint Advisors' });
+  assert(out.table.rows.length > 1);
+  assert(out.table.rows.every(r => r.company === 'Baypoint Advisors'));
+});
+test('positive: an unnamed speaker is shown as not named, never invented', async () => {
+  const out = await svc(stub()).answer({ query: 'table of positive statements about Mitie' });
+  assert(out.table.rows.length >= 1);
+  assert(out.table.rows.some(r => /^Not named/.test(r.cells[1].text)));
+});
+test('positive: a product filter works', async () => {
+  const out = await svc(stub()).answer({ query: 'list the compliments for Maximo as a table' });
+  assert(out.table.rows.length >= 1);
+  assert(out.table.rows.every(r => /maximo/i.test(r.cells[3].text)));
+});
+test('positive: fewer than two recognised columns falls back to all seven', async () => {
+  const out = await svc(stub()).answer({ query: 'positive statements table', tableSpec: { columns: ['text'] } });
+  assert.strictEqual(out.table.columns.length, 7);
+});
+test('positive: the source column links to the video or article', async () => {
+  const out = await svc(stub()).answer({ query: 'positive statements table with columns: compliment, organization, source' });
+  assert.deepStrictEqual(out.table.columns, ['Text of the compliment', 'Organization', 'Source']);
+  assert(out.table.rows.every(r => /^https:\/\//.test(r.cells[2].href)));
+});
+test('positive: ordinary tables still go through the normal path', async () => {
+  const out = await svc(stub()).answer({ query: 'table of Acme and Birch with columns: Company, Industry' });
+  assert.deepStrictEqual(out.table.columns, ['Company', 'Industry']);
+  assert.strictEqual(out.table.plain, undefined);
+});
+test('positive: "top 5" limits the rows', async () => {
+  const out = await svc(stub()).answer({ query: 'top 5 positive statements table' });
+  assert.strictEqual(out.table.rows.length, 5);
+  assert.strictEqual(out.table.truncated, true);
+});
+
 (async () => {
   console.log('chat-bob');
   let passed = 0;
