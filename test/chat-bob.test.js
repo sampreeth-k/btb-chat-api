@@ -444,6 +444,65 @@ test('upload: end to end with the store', async () => {
   assert(/4\.2 million/.test(out.answer));
 });
 
+/* ── video interviews ────────────────────────────────────────────────────── */
+
+const V = require('../lib/interviews');
+const transcript = '[Speaker 2] (0:00:03 - 0:00:20)\nWelcome to client stories, tell us about the refund agent.\n\n[Speaker 1] (0:01:05 - 0:01:40)\nOur approvers used to wait two days, and now the agent drafts every refund so the human approver only signs off.\n\n';
+const interview = [{ storyId: 'story-S01', title: 'Acme interview', url: 'https://www.youtube.com/watch?v=abc', transcript }];
+const withInterview = () => { const d = data(); const out = V.addInterviews(d, interview); return { d, out }; };
+
+test('interviews: a transcript becomes S##-I blocks with a timestamped link', () => {
+  const { d, out } = withInterview();
+  assert.strictEqual(out.added, 2);
+  assert.strictEqual(d.blockOwner['S01-I01'], 'S01');
+  assert(/^Video interview transcript, Speaker 1, 1:05: Our approvers/.test(d.blocks['S01-I01']));
+  assert.strictEqual(d.interviews['S01-I01'].url, 'https://www.youtube.com/watch?v=abc&t=65');
+  assert.strictEqual(d.interviews['S01-I01'].timestamp, '1:05');
+});
+test('interviews: an interview for a story the data does not hold is skipped and reported', () => {
+  const d = data();
+  const out = V.addInterviews(d, [{ storyId: 'nope', title: 't', url: 'https://x.example', transcript }]);
+  assert.strictEqual(out.added, 0);
+  assert.deepStrictEqual(out.skipped, ['nope']);
+});
+test('interviews: a non-YouTube link is kept as is', () => {
+  assert.strictEqual(V.interviewUrl('https://www.ibm.com/new/blog/x', 65), 'https://www.ibm.com/new/blog/x');
+});
+test('interviews: an interview question offers spoken passages and the source carries the video link', async () => {
+  const { d } = withInterview();
+  const llm = async (messages) => {
+    const user = messages[messages.length - 1].content;
+    assert(/\[S01-I01\] Acme: Video interview transcript, Speaker 1, 1:05:/.test(user));
+    return JSON.stringify({ sentences: [{ text: 'In the video interview, the Acme speaker said the agent drafts every refund.', pids: ['S01-I01'], quote: 'the agent drafts every refund' }] });
+  };
+  const out = await C.createChatService({ data: d, llm, stories }).answer({ query: 'What did Acme say in the video interview about refunds?' });
+  assert.strictEqual(out.answer_mode, 'bob_grounded');
+  assert.strictEqual(out.sources[0].interviews[0].url, 'https://www.youtube.com/watch?v=abc&t=65');
+  assert.strictEqual(out.sources[0].interviews[0].timestamp, '1:05');
+});
+test('interviews: a question across customers still reaches stories with an interview', async () => {
+  const { d } = withInterview();
+  const llm = async (messages) => {
+    assert(/-I0\d\]/.test(messages[messages.length - 1].content));
+    return JSON.stringify({ sentences: [] });
+  };
+  await C.createChatService({ data: d, llm, stories }).answer({ query: 'What did customers say in their video interviews?' });
+});
+test('interviews: a sentence quoting words that were not spoken is rejected', async () => {
+  const { d } = withInterview();
+  const llm = async () => JSON.stringify({ sentences: [{ text: 'In the video interview the speaker praised the dashboard.', pids: ['S01-I01'], quote: 'the dashboard is wonderful' }] });
+  const out = await C.createChatService({ data: d, llm, stories }).answer({ query: 'What did Acme say in the video interview?' });
+  assert.strictEqual(out.answer_mode, 'bob_unverified');
+});
+test('interviews: tables are filled from article text only', async () => {
+  const { d } = withInterview();
+  const seen = [];
+  const llm = async (messages) => { seen.push(messages[messages.length - 1].content); return JSON.stringify({ rows: [] }); };
+  await C.createChatService({ data: d, llm, stories }).answer({ query: 'Make a table of customers with columns: Company, Problem', tableSpec: undefined });
+  assert(seen.length && seen.every(u => !/-I\d\d\]/.test(u)));
+});
+
+
 
 
 (async () => {

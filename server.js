@@ -46,6 +46,7 @@ const research = require('./lib/research');
 const { createResearchService } = require('./lib/research-jobs');
 const { createChatService } = require('./lib/chat-bob');
 const { loadDiagrams } = require('./lib/diagrams');
+const { loadInterviews } = require('./lib/interviews');
 const { createUploadStore, createVision, UploadError, MAX_BYTES: UPLOAD_MAX_BYTES } = require('./lib/upload');
 const { createBobLlm, withFallback } = require('./lib/bob-llm');
 
@@ -1365,6 +1366,7 @@ if (researchEngine === 'bob') {
   try {
     const chatData = research.loadData();
     loadDiagrams(chatData);
+    loadInterviews(chatData);
     uploadStore = createUploadStore({ vision: bobDirect ? createVision(bobDirect) : null });
     chatBobService = createChatService({
       data: chatData, llm: researchLlm, stories: STORIES, engine: 'bob',
