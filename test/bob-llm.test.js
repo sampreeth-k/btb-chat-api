@@ -102,6 +102,37 @@ test('a healthy primary is used and no fallback runs', async () => {
   assert.strictEqual(await llm(MSG), 'bob');
   assert.strictEqual(fb, 0);
 });
+test('opts.files are written into the workspace, raw drops the no-tools prefix, maxTurns overrides', async () => {
+  const fs = require('fs'); const path = require('path');
+  const seen = {};
+  const inner = fakeSpawn(ok('seen'));
+  const spawn = (bin, args, sopts) => {
+    if (seen.files) return inner(bin, args, sopts);
+    seen.files = fs.readdirSync(sopts.cwd);
+    seen.bytes = fs.readFileSync(path.join(sopts.cwd, 'image.png')).length;
+    return inner(bin, args, sopts);
+  };
+  const llm = createBobLlm({ apiKey: 'k1', spawn, maxTurns: 2 });
+  await llm([{ role: 'user', content: 'Read image.png' }], { files: { 'image.png': Buffer.alloc(7, 1) }, raw: true, maxTurns: 4 });
+  assert.deepStrictEqual(seen.files, ['image.png']);
+  assert.strictEqual(seen.bytes, 7);
+  const c = inner.calls[0];
+  assert(!/Do not use tools/.test(c.stdin) && /Read image\.png/.test(c.stdin));
+  assert.strictEqual(c.args[c.args.indexOf('--max-turns') + 1], '4');
+  await llm(MSG, {});
+  assert.strictEqual(inner.calls[1].args[inner.calls[1].args.indexOf('--max-turns') + 1], '2');
+  assert(/Do not use tools/.test(inner.calls[1].stdin));
+});
+test('unsafe upload file names are rejected before anything runs', async () => {
+  const spawn = fakeSpawn(ok('x'));
+  const llm = createBobLlm({ apiKey: 'k1', spawn });
+  for (const bad of ['../evil.png', 'a/b.png', '.hidden', 'a b.png', '']) {
+    await assert.rejects(() => llm(MSG, { files: { [bad]: Buffer.alloc(1) } }), /unsafe file name/);
+  }
+  assert.strictEqual(spawn.calls.length, 0);
+});
+
+
 
 (async () => {
   let failed = 0;

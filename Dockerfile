@@ -6,6 +6,9 @@ RUN npm install -g --registry=https://registry.npmjs.org/ @ibm/bob \
  && npm cache clean --force
 
 WORKDIR /app
+# Runtime dependencies for document uploads (unpdf, mammoth, jszip).
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev && npm cache clean --force
 COPY . .
 
 ENV NODE_ENV=production PORT=8080

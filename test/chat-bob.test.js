@@ -6,7 +6,7 @@ const C = require('../lib/chat-bob');
 const tests = [];
 function test(name, fn) { tests.push([name, fn]); }
 
-/* ── synthetic data ───────────────────────────────────────────────────────── */
+/* â”€â”€ synthetic data â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
 const blocks = {
   'S01-P01': 'Acme faced slow manual refunds, and every refund above 500 dollars waited for a human approver.',
@@ -63,7 +63,7 @@ function stub(mutate) {
 }
 const svc = (llm, extra) => C.createChatService(Object.assign({ data: data(), llm, stories }, extra));
 
-/* ── column parsing ───────────────────────────────────────────────────────── */
+/* â”€â”€ column parsing â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
 test('parseColumns: "columns: A, B and C"', () => {
   assert.deepStrictEqual(C.parseColumns('make a table with columns: Company, Problem and Outcome').columns, ['Company', 'Problem', 'Outcome']);
@@ -92,7 +92,7 @@ test('isFollowUp', () => {
   assert.strictEqual(C.isFollowUp('which customers used watsonx Orchestrate in finance operations'), false);
 });
 
-/* ── tables ───────────────────────────────────────────────────────────────── */
+/* â”€â”€ tables â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
 test('table: meta columns come from stories.json without the model', async () => {
   const llm = stub();
@@ -204,7 +204,7 @@ test('table: more than 15 stories is truncated and says so', async () => {
   assert.strictEqual(out.table.truncated, true);
 });
 
-/* ── questions and multi-turn ─────────────────────────────────────────────── */
+/* â”€â”€ questions and multi-turn â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
 test('qa: verified sentence gets a citation and a source', async () => {
   const out = await svc(stub()).answer({ query: 'How did Acme handle refunds?' });
@@ -258,7 +258,7 @@ test('history_note for answers drops the citation tags', async () => {
   assert(!/\[S\d+\]/.test(out.history_note));
 });
 
-/* ── admission ────────────────────────────────────────────────────────────── */
+/* â”€â”€ admission â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
 test('admit: per-IP hourly limit', () => {
   let t = 0;
@@ -290,7 +290,161 @@ test('admit: concurrency cap', async () => {
   assert.strictEqual(s.admit('x'), null);
 });
 
-/* ── run ──────────────────────────────────────────────────────────────────── */
+/* â”€â”€ architecture diagrams â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+
+const D = require('../lib/diagrams');
+const diagText = 'TRANSCRIPTION\n\nTitle: Acme refund flow\n\nBox 1: Refund Agent\n- Drafts the refund\n\nBox 2: Approval Queue\n- Human approver signs off';
+const withDiagram = () => {
+  const d = data();
+  const out = D.addDiagrams(d, { 1: { id: 'story-S01', ok: true, url: 'x', text: diagText } });
+  return { d, out };
+};
+
+test('diagrams: transcription becomes S##-D blocks owned by the story', () => {
+  const { d, out } = withDiagram();
+  assert(out.added >= 1);
+  assert.strictEqual(d.blockOwner['S01-D00'], 'S01');
+  assert(/^Architecture diagram: /.test(d.blocks['S01-D00']));
+  assert(!/TRANSCRIPTION/.test(d.blocks['S01-D00']));
+});
+test('diagrams: unknown story ids and failed descriptions are skipped', () => {
+  const d = data();
+  const out = D.addDiagrams(d, { 1: { id: 'nope', ok: true, text: 'x y z' }, 2: { id: 'story-S01', ok: false, text: 'bad' } });
+  assert.strictEqual(out.added, 0);
+});
+test('diagrams: an architecture question offers the diagram block and flags the source', async () => {
+  const { d } = withDiagram();
+  const llm = async (messages) => {
+    const user = messages[messages.length - 1].content;
+    assert(/\[S01-D00\] Acme: Architecture diagram:/.test(user));
+    return JSON.stringify({ sentences: [{ text: 'The architecture diagram shows an Approval Queue where a human approver signs off.', pids: ['S01-D00'], quote: 'Approval Queue - Human approver signs off' }] });
+  };
+  const out = await C.createChatService({ data: d, llm, stories: [Object.assign({}, stories[0], { architectureImage: 'https://img.example/a.png' })] })
+    .answer({ query: 'What does the Acme architecture diagram show?' });
+  assert.strictEqual(out.answer_mode, 'bob_grounded');
+  assert.strictEqual(out.sources[0].diagram, true);
+  assert.strictEqual(out.sources[0].diagram_url, 'https://img.example/a.png');
+});
+test('diagrams: a non-architecture question does not offer diagram blocks', async () => {
+  const { d } = withDiagram();
+  const llm = async (messages) => {
+    assert(!/-D\d\d\]/.test(messages[messages.length - 1].content));
+    return JSON.stringify({ sentences: [] });
+  };
+  await C.createChatService({ data: d, llm, stories }).answer({ query: 'How much did Acme cut handling time?' });
+});
+test('diagrams: a sentence with a label not on the diagram is rejected', async () => {
+  const { d } = withDiagram();
+  const llm = async () => JSON.stringify({ sentences: [{ text: 'The architecture diagram shows a Vault.', pids: ['S01-D00'], quote: 'Vault' }] });
+  const out = await C.createChatService({ data: d, llm, stories }).answer({ query: 'What does the Acme architecture diagram show?' });
+  assert.strictEqual(out.answer_mode, 'bob_unverified');
+});
+
+/* â”€â”€ run â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── uploads ─────────────────────────────────────────────────────────────── */
+
+const { createUploadStore } = require('../lib/upload');
+const makeUpload = (blocksObj) => ({ id: 'u1', name: 'plan.pptx', kind: 'document', sid: 'U00', blocks: blocksObj, at: 0, index: null });
+const UBLOCKS = {
+  'U00-P00': 'Slide 1: Project Zephyr Roadmap',
+  'U00-P01': 'Slide 2: Budget is 4.2 million dollars. Launch date is March 9 2027. Sponsor: Dana Whitfield.',
+};
+// Stub for upload prompts: cites the first evidence line it is shown, or whatever "pick" says.
+function uploadStub(pick) {
+  const calls = [];
+  const fn = async (messages) => {
+    const user = messages[messages.length - 1].content;
+    calls.push(messages);
+    const lines = [...user.matchAll(/^\[(U00-P\d{2})\] Your upload: (.*)$/gm)].map(m => ({ pid: m[1], text: m[2] }));
+    const l = pick ? pick(lines) : lines[0];
+    return JSON.stringify({ sentences: [{ text: l.text.split(/\s+/).slice(0, 20).join(' '), pids: [l.pid], quote: l.text.split(/\s+/).slice(0, 6).join(' ') }] });
+  };
+  fn.calls = calls;
+  return fn;
+}
+
+test('upload: answers only from the document, with a no-link upload source', async () => {
+  const llm = uploadStub(ls => ls.find(x => /Budget/.test(x.text)));
+  const out = await svc(llm).answer({ query: 'What is the budget?', upload: makeUpload(UBLOCKS) });
+  assert.strictEqual(out.answer_mode, 'bob_grounded');
+  assert(/Budget is 4\.2 million dollars/.test(out.answer));
+  assert.deepStrictEqual(out.sources, [{ ref: 'S1', company: 'Your upload', name: 'plan.pptx', upload: true }]);
+  assert.deepStrictEqual(out.upload, { name: 'plan.pptx' });
+  const prompt = llm.calls[0][1].content;
+  assert(/Document name: plan\.pptx/.test(prompt));
+  assert(!/Acme|Birch|Cedar/.test(prompt));            // no Blueprints evidence leaks into an upload question
+  assert(/Zephyr Roadmap/.test(prompt));
+});
+
+test('upload: a sentence quoting text that is not in the document is dropped', async () => {
+  const llm = async () => JSON.stringify({ sentences: [{ text: 'The budget is 9 million dollars.', pids: ['U00-P01'], quote: 'The budget is 9 million dollars' }] });
+  const out = await svc(llm).answer({ query: 'budget?', upload: makeUpload(UBLOCKS) });
+  assert.strictEqual(out.answer_mode, 'bob_unverified');
+  assert.strictEqual(out.verification.reasons.quote_not_verbatim, 1);
+  assert(!/9 million/.test(out.answer));
+});
+
+test('upload: a number that is not in the document is dropped', async () => {
+  const llm = async () => JSON.stringify({ sentences: [{ text: 'The budget is 5 million dollars.', pids: ['U00-P01'], quote: 'Budget is 4.2 million dollars' }] });
+  const out = await svc(llm).answer({ query: 'budget?', upload: makeUpload(UBLOCKS) });
+  assert.strictEqual(out.verification.reasons.number_not_in_source, 1);
+});
+
+test('upload: a block id from the shared articles is rejected', async () => {
+  const llm = async () => JSON.stringify({ sentences: [{ text: 'Acme built an agent.', pids: ['S01-P02'], quote: 'Acme built an agent' }] });
+  const out = await svc(llm).answer({ query: 'what did Acme build?', upload: makeUpload(UBLOCKS) });
+  assert.strictEqual(out.answer_mode, 'bob_unverified');
+  assert.strictEqual(out.verification.reasons.pid_not_offered, 1);
+});
+
+test('upload: the shared data and index are not changed, and nothing leaks between requests', async () => {
+  const d = data();
+  const before = JSON.stringify({ b: d.blocks, o: d.blockOwner, s: d.stories.map(x => x.sid) });
+  const s = C.createChatService({ data: d, llm: uploadStub(), stories });
+  const up = makeUpload(UBLOCKS);
+  await s.answer({ query: 'what is this?', upload: up });
+  assert.strictEqual(JSON.stringify({ b: d.blocks, o: d.blockOwner, s: d.stories.map(x => x.sid) }), before);
+  assert(up.index && up.index.bySid.U00.length === 2);       // the index is cached on the upload, not shared
+  const out = await C.createChatService({ data: d, llm: stub(), stories }).answer({ query: 'Which customers used watsonx Orchestrate?' });
+  assert(out.sources.length > 0 && !out.sources.some(x => x.upload));
+});
+
+test('upload: a long document sends the opening blocks plus the best matches, not everything', async () => {
+  const many = {};
+  for (let i = 0; i < 40; i++) many[`U00-P${String(i).padStart(2, '0')}`] = i === 33 ? 'The migration cutover happens on a Saturday night in October.' : `Filler paragraph number ${i} about unrelated office matters.`;
+  const llm = uploadStub(ls => ls.find(x => /cutover/.test(x.text)) || ls[0]);
+  const out = await svc(llm).answer({ query: 'When does the migration cutover happen?', upload: makeUpload(many) });
+  const lines = llm.calls[0][1].content.match(/^\[U00-P\d\d\]/gm);
+  assert(lines.length <= 10 && lines.length >= 2);
+  assert(lines.includes('[U00-P00]') && lines.includes('[U00-P33]'));
+  assert(/cutover/.test(out.answer));
+});
+
+test('upload: a short follow-up carries the earlier question topic', async () => {
+  const many = {};
+  for (let i = 0; i < 30; i++) many[`U00-P${String(i).padStart(2, '0')}`] = i === 20 ? 'The sponsor of the programme is Dana Whitfield.' : `Filler paragraph ${i} about unrelated office matters.`;
+  const llm = uploadStub(ls => ls.find(x => /sponsor/.test(x.text)) || ls[0]);
+  const history = [{ role: 'user', content: 'Who is the sponsor?' }, { role: 'assistant', content: 'The sponsor is somebody.' }];
+  await svc(llm).answer({ query: 'and their role?', history, upload: makeUpload(many) });
+  assert(/sponsor of the programme/.test(llm.calls[0][1].content));
+});
+
+test('upload: a model failure gives null, like the other paths', async () => {
+  const out = await svc(async () => { throw new Error('down'); }).answer({ query: 'budget?', upload: makeUpload(UBLOCKS) });
+  assert.strictEqual(out, null);
+});
+
+test('upload: end to end with the store', async () => {
+  const fs = require('fs'); const path = require('path');
+  const store = createUploadStore({});
+  const r = await store.add({ name: 'small.pptx', buf: fs.readFileSync(path.join(__dirname, 'fixtures', 'small.pptx')) });
+  const llm = uploadStub(ls => ls.find(x => /Budget/.test(x.text)) || ls[0]);
+  const out = await svc(llm).answer({ query: 'What is the budget?', upload: store.get(r.upload_id) });
+  assert.strictEqual(out.answer_mode, 'bob_grounded');
+  assert(/4\.2 million/.test(out.answer));
+});
+
+
 
 (async () => {
   console.log('chat-bob');
