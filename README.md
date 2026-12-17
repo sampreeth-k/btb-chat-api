@@ -27,6 +27,23 @@ The IBM Enterprise repository holds the frontend and is served via IBM GitHub Pa
 | `POST` | `/v1/chat` | Main chat endpoint. Body: `{ "query": "...", "top_k": 3 }` |
 | `POST` | `/v1/research` | Start a Deep Research job. Body: `{ "query": "..." }`. Requires an `X-API-Key` access code unless `RESEARCH_OPEN=true`. Returns `202` with a job. |
 | `GET` | `/v1/research/:id` | Poll a job (`running`, `complete`, `failed`). Jobs are in memory and expire after 30 minutes. |
+| `POST` | `/v1/chat-bob` | Ask Blueprints on Bob. Body: `{ "query", "conversation_history"?, "table"?: {"columns": []}, "upload_id"? }`. Handles user-defined tables, multi-turn Q&A and architecture-diagram questions; every sentence is verified against the articles. With `upload_id` it answers only from that upload. |
+| `POST` | `/v1/chat-bob/upload` | Upload a PDF, DOCX, PPTX or image. Body: `{ "name", "data_base64" }` (max 8 MB). Returns `{ upload_id, ... }`. Documents are parsed in Node (Bob cannot read them); images are read by Bob vision. Uploads live in memory for 30 minutes. |
+
+### Ask Blueprints on Bob (`/v1/chat-bob`)
+
+Needs `BOB_API_KEY` and `RESEARCH_LLM=bob`. `/health` reports `chat_bob_available` and `chat_upload_available`.
+Architecture diagrams are described in `research/diagram-descriptions.json` and used for diagram questions.
+Measured Bob cost per call: text 0.011 to 0.023 Bobcoins, table 0.05 to 0.08, Q&A turn 0.02 to 0.05, image about 0.035. Latency 7 to 38 s.
+
+| Variable | Default | Description |
+|---|---|---|
+| `CHAT_BOB_DAILY_MAX` | `500` | Requests per UTC day across all visitors. |
+| `CHAT_BOB_PER_IP_PER_HOUR` | `40` | Requests per IP per hour. |
+| `CHAT_BOB_MAX_CONCURRENT` | `3` | Concurrent requests. |
+| `CHAT_UPLOAD_PER_IP_PER_HOUR` | `10` | Uploads per IP per hour. |
+
+
 
 `/debug-auth` returns 404 in all environments.
 
