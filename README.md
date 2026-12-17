@@ -25,8 +25,36 @@ The IBM Enterprise repository holds the frontend and is served via IBM GitHub Pa
 | `GET` | `/health` | Liveness + config check. Returns `git_commit`, model, story count, corpus chunk count. |
 | `GET` | `/debug-retrieval?q=` | Returns raw hybrid retrieval scores for a query (no LLM call). **Gated** — requires `X-Debug-Key: <value>` header; `?key=` query-string fallback removed (URLs appear in proxy logs). Returns 404 when `DEBUG_RETRIEVAL_KEY` env var is unset (production default). |
 | `POST` | `/v1/chat` | Main chat endpoint. Body: `{ "query": "...", "top_k": 3 }` |
+| `POST` | `/v1/research` | Start a Deep Research job. Body: `{ "query": "..." }`. Requires an `X-API-Key` access code unless `RESEARCH_OPEN=true`. Returns `202` with a job. |
+| `GET` | `/v1/research/:id` | Poll a job (`running`, `complete`, `failed`). Jobs are in memory and expire after 30 minutes. |
 
 `/debug-auth` returns 404 in all environments.
+
+### Deep Research engine
+
+Report sections are written by `RESEARCH_LLM`. Every sentence is then verified in Node against the
+stored source quotes (`lib/research.js`), so the engine only drafts prose. `/health` reports
+`research_available` and `research_engine`.
+
+| Variable | Default | Description |
+|---|---|---|
+| `RESEARCH_ACCESS_CODES` | *(unset)* | Comma-separated access codes. With none set and `RESEARCH_OPEN` off, every research request returns 401. |
+| `RESEARCH_OPEN` | *(unset)* | `true` lets any visitor run Deep Research with no code. Spend is then bounded only by the limits below. |
+| `RESEARCH_DAILY_MAX` | `200` | Research jobs per UTC day across all visitors; further requests get 503. `0` disables the cap. |
+| `RESEARCH_LLM` | `watsonx` | `bob` runs each call through `bob run` and falls back to watsonx on error. |
+| `BOB_API_KEY` | *(unset)* | Bob Shell API key. Use an Inference key for a dedicated team. Store as a secret. |
+| `BOB_TEAM_ID` | *(unset)* | Only needed for a `general` key type. |
+| `BOB_BIN` | `bob` | Path to the Bob Shell executable. It must be installed in the image. |
+| `BOB_MAX_COST` | `0.5` | Bobcoin cap per call (`--max-cost`). |
+| `BOB_MAX_PROCS` | `2` | Concurrent Bob processes. |
+| `BOB_TIMEOUT_MS` | `150000` | Per-call timeout. |
+| `RESEARCH_MAX_CONCURRENT` | `2` | Concurrent research jobs. |
+| `RESEARCH_PER_IP_PER_HOUR` | `6` | Jobs per IP per hour. |
+
+Bob spend is charged to the owner of `BOB_API_KEY`, against that user's team Bobcoin budget. Bob runs
+in an empty temp workspace with all tool groups except `read` disabled, in `ask` mode. After three
+consecutive Bob failures it is skipped for five minutes and watsonx is used. Each call logs
+`[bob] usage {...}` with `session_costs`, since Bob has no per-key usage report.
 
 ---
 
@@ -62,6 +90,43 @@ ibmcloud ce app update -n btb-chat-api-prod --image private.us.icr.io/btb-beyond
 
 Set `WATSONX_API_KEY` and `WATSONX_PROJECT_ID` on the app (preferably as a Code Engine secret).
 There is no auto-deploy: pushing to `main` does not update the live service until you run the build and app update above.
+
+
+### Enabling Bob for Deep Research
+
+The repo has a `Dockerfile` (Node 22, with `@ibm/bob` installed). Bob Shell needs Node >= 22.15, so the
+Node 20 buildpack cannot run it. Switch the build to the Dockerfile once, then deploy as above:
+
+```bash
+ibmcloud ce build update -n btb-chat-api-test-build-l2xzr --strategy dockerfile --dockerfile Dockerfile --size medium
+```
+
+Store the Bob key as a secret (never in the repo), and deploy with `RESEARCH_LLM` unset first. Confirm
+`/health`, then switch:
+
+```bash
+ibmcloud ce secret create -n btb-bob --from-literal BOB_API_KEY=<inference key>
+ibmcloud ce app update -n btb-chat-api-prod --env-from-secret btb-bob --env RESEARCH_OPEN=true --env RESEARCH_DAILY_MAX=200
+ibmcloud ce app update -n btb-chat-api-prod --env RESEARCH_LLM=bob   # last, after /health looks right
+```
+
+`/health` should then show `research_engine: "bob"`. To roll back, unset `RESEARCH_LLM` (watsonx only).
+
+
+Measure cost and latency before going live (needs Node >= 22.15 and `npm i -g @ibm/bob`; the key stays in
+your shell only):
+
+```bash
+RESEARCH_LLM=bob BOB_API_KEY=<inference key> BOB_MAX_PROCS=3 node tools/research-run.js "How are customers using IBM Bob?"
+```
+
+Each Bob call prints `[bob] {...session_costs...}` to stderr, followed by a total of calls, Bobcoins and wall
+time. Use that total times your expected traffic to set `RESEARCH_DAILY_MAX` and the team spending limit.
+Reports are not yet measured: earlier sequential tests showed about 0.03 to 0.05 Bobcoins and 50 to 70 s per call.
+
+
+
+
 
 
 ---

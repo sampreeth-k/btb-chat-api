@@ -42,6 +42,9 @@ const analystHelpers = require('./lib/analyst-deep');
 const { relationshipType, relationshipEntries, relationshipReport } = require('./lib/analyst-relationships');
 const { reportType, analyzeWithEvidence } = require('./lib/analyst-report-tasks');
 const { rankInterviewChunks, addInterviewSources, interviewQuestion, transcriptCount } = require('./lib/analyst-transcripts');
+const research = require('./lib/research');
+const { createResearchService } = require('./lib/research-jobs');
+const { createBobLlm, withFallback } = require('./lib/bob-llm');
 
 // Clip for a story, or null when the question is not about that story.
 function clipFor(storyId, query, scope) {
@@ -1276,6 +1279,48 @@ function withConversation(messages, history) {
 
 
 
+/* ── Deep Research (access-code gated async jobs) ─────────────────────────── */
+
+// RESEARCH_LLM=bob routes report writing through Bob Shell (BOB_API_KEY), with watsonx as the
+// fallback. Anything else uses watsonx only. Bob spend is billed to the owner of BOB_API_KEY.
+const RESEARCH_LLM = (process.env.RESEARCH_LLM || 'watsonx').toLowerCase();
+const RESEARCH_CODES = (process.env.RESEARCH_ACCESS_CODES || '').split(',').map(s => s.trim()).filter(Boolean);
+// RESEARCH_OPEN=true lets any visitor run Deep Research without an access code. Spend is then
+// bounded only by the per-IP limit, the concurrency cap and RESEARCH_DAILY_MAX (default 200 jobs/day).
+const RESEARCH_OPEN = String(process.env.RESEARCH_OPEN || '').toLowerCase() === 'true';
+let researchEngine = 'watsonx';
+let researchLlm = (m, o) => callWatsonx(m, o);
+if (RESEARCH_LLM === 'bob') {
+  if (process.env.BOB_API_KEY) {
+    const bob = createBobLlm({
+      apiKey: process.env.BOB_API_KEY,
+      bin: process.env.BOB_BIN || 'bob',
+      teamId: process.env.BOB_TEAM_ID || '',
+      maxCost: parseFloat(process.env.BOB_MAX_COST || '0.5'),
+      maxProcs: parseInt(process.env.BOB_MAX_PROCS || '2', 10),
+      timeoutMs: parseInt(process.env.BOB_TIMEOUT_MS || '150000', 10),
+      onUsage: u => console.log('[bob] usage ' + JSON.stringify(u)),
+    });
+    researchLlm = withFallback(bob, (m, o) => callWatsonx(m, o),
+      { onFallback: e => console.warn('[bob] falling back to watsonx: ' + e.message) });
+    researchEngine = 'bob';
+  } else {
+    console.warn('[btb] RESEARCH_LLM=bob but BOB_API_KEY is not set; using watsonx');
+  }
+}
+let researchService = null;
+try {
+  researchService = createResearchService({
+    data: research.loadData(), llm: researchLlm, codes: RESEARCH_CODES,
+    open: RESEARCH_OPEN,
+    dailyMax: parseInt(process.env.RESEARCH_DAILY_MAX || '200', 10),
+    maxConcurrent: parseInt(process.env.RESEARCH_MAX_CONCURRENT || '2', 10),
+    perIpPerHour: parseInt(process.env.RESEARCH_PER_IP_PER_HOUR || '6', 10),
+  });
+} catch (e) {
+  console.warn('[btb] Deep Research data not loaded: ' + e.message);
+}
+
 const server = http.createServer(async (req, res) => {
   const origin = req.headers.origin || '';
   const cors   = corsHeaders(origin);
@@ -1299,8 +1344,42 @@ const server = http.createServer(async (req, res) => {
       max_query_chars:    MAX_QUERY_CHARS,
       max_analyst_query_chars: MAX_ANALYST_QUERY_CHARS,
       analyst_report_version:  ANALYST_REPORT_VERSION,
-      analyst_interviews: transcriptCount
+      analyst_interviews: transcriptCount,
+      research_available: Boolean(researchService && (RESEARCH_OPEN || RESEARCH_CODES.length)),
+      research_open:      RESEARCH_OPEN,
+      research_engine:    researchEngine
     }, cors);
+  }
+
+  // Deep Research jobs: POST /v1/research {query} -> job; GET /v1/research/:id -> job.
+  if (req.url.split('?')[0].startsWith('/v1/research') && (req.method === 'POST' || req.method === 'GET')) {
+    if (!researchService) return send(res, 503, { error: 'Deep Research is unavailable.' }, cors);
+    if (!researchService.authorized(req.headers['x-api-key'])) {
+      return send(res, 401, { error: 'A valid access code is required.' }, cors);
+    }
+    const route = req.url.split('?')[0].replace(/\/$/, '');
+    if (req.method === 'POST' && route === '/v1/research') {
+      const ip = (req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
+      if (researchService.limited(ip)) {
+        return send(res, 429, { error: 'Research limit reached. Please try again later.' }, cors);
+      }
+      let body;
+      try { body = await readBody(req); }
+      catch (e) { return send(res, 400, { error: e.message }, cors); }
+      const q = typeof (body && body.query) === 'string' ? body.query.trim() : '';
+      if (!q || q.length > MAX_ANALYST_QUERY_CHARS) {
+        return send(res, 400, { error: `query is required (max ${MAX_ANALYST_QUERY_CHARS} chars)` }, cors);
+      }
+      const started = researchService.start(q);
+      if (started.error) return send(res, started.status, { error: started.error }, cors);
+      return send(res, 202, researchService.view(started.job), cors);
+    }
+    const m = req.method === 'GET' && /^\/v1\/research\/([0-9a-f-]{36})$/.exec(route);
+    if (m) {
+      const job = researchService.get(m[1]);
+      return job ? send(res, 200, job, cors) : send(res, 404, { error: 'Research job not found or expired.' }, cors);
+    }
+    return send(res, 404, { error: 'Not found' }, cors);
   }
 
   // /debug-auth removed: exposed credential prefixes and could trigger live
