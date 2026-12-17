@@ -123,7 +123,7 @@ RESEARCH_LLM=bob BOB_API_KEY=<inference key> BOB_MAX_PROCS=3 node tools/research
 
 Each Bob call prints `[bob] {...session_costs...}` to stderr, followed by a total of calls, Bobcoins and wall
 time. Use that total times your expected traffic to set `RESEARCH_DAILY_MAX` and the team spending limit.
-Reports are not yet measured: earlier sequential tests showed about 0.03 to 0.05 Bobcoins and 50 to 70 s per call.
+Measured on the deployed app (2 reports): 4 and 5 Bob calls, 0.076 and 0.095 Bobcoins per report, 59 s and 44 s wall time. Calls cost 0.014 to 0.025 Bobcoins each. A report can use up to 10 calls (about 0.2 Bobcoins), so RESEARCH_DAILY_MAX=200 caps spend at roughly 20 to 40 Bobcoins a day.
 
 
 
