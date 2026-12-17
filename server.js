@@ -44,6 +44,7 @@ const { reportType, analyzeWithEvidence } = require('./lib/analyst-report-tasks'
 const { rankInterviewChunks, addInterviewSources, interviewQuestion, transcriptCount } = require('./lib/analyst-transcripts');
 const research = require('./lib/research');
 const { createResearchService } = require('./lib/research-jobs');
+const { createChatService } = require('./lib/chat-bob');
 const { createBobLlm, withFallback } = require('./lib/bob-llm');
 
 // Clip for a story, or null when the question is not about that story.
@@ -1321,6 +1322,24 @@ try {
   console.warn('[btb] Deep Research data not loaded: ' + e.message);
 }
 
+/* ── Ask Blueprints on Bob (POST /v1/chat-bob) ──────────────────────────────── */
+
+// Only available when Bob is the configured engine. Every answer sentence and table cell is
+// verified against the article text; /v1/chat is untouched and remains the fallback for the UI.
+let chatBobService = null;
+if (researchEngine === 'bob') {
+  try {
+    chatBobService = createChatService({
+      data: research.loadData(), llm: researchLlm, stories: STORIES, engine: 'bob',
+      dailyMax: parseInt(process.env.CHAT_BOB_DAILY_MAX || '500', 10),
+      perIpPerHour: parseInt(process.env.CHAT_BOB_PER_IP_PER_HOUR || '40', 10),
+      maxConcurrent: parseInt(process.env.CHAT_BOB_MAX_CONCURRENT || '3', 10),
+    });
+  } catch (e) {
+    console.warn('[btb] Bob chat not available: ' + e.message);
+  }
+}
+
 const server = http.createServer(async (req, res) => {
   const origin = req.headers.origin || '';
   const cors   = corsHeaders(origin);
@@ -1347,8 +1366,36 @@ const server = http.createServer(async (req, res) => {
       analyst_interviews: transcriptCount,
       research_available: Boolean(researchService && (RESEARCH_OPEN || RESEARCH_CODES.length)),
       research_open:      RESEARCH_OPEN,
-      research_engine:    researchEngine
+      research_engine:    researchEngine,
+      chat_bob_available: Boolean(chatBobService)
     }, cors);
+  }
+
+  // Ask Blueprints on Bob: POST /v1/chat-bob {query, conversation_history?, table?: {columns: []}}
+  if (req.method === 'POST' && req.url.split('?')[0] === '/v1/chat-bob') {
+    if (!chatBobService) return send(res, 503, { error: 'The Bob assistant is unavailable.' }, cors);
+    const ip = (req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
+    let body;
+    try { body = await readBody(req); }
+    catch (e) { return send(res, 400, { error: e.message }, cors); }
+    const query = typeof (body && body.query) === 'string' ? body.query.trim() : '';
+    if (!query || query.length > MAX_ANALYST_QUERY_CHARS) {
+      return send(res, 400, { error: `query is required (max ${MAX_ANALYST_QUERY_CHARS} chars)` }, cors);
+    }
+    const history = sanitizeHistory(body.conversation_history);
+    if (history.length && history[history.length - 1].role === 'user' && history[history.length - 1].content === query) history.pop();
+    const tableSpec = body.table && Array.isArray(body.table.columns)
+      ? { columns: body.table.columns.filter(c => typeof c === 'string').slice(0, 8) } : undefined;
+    const blocked = chatBobService.admit(ip);
+    if (blocked) return send(res, blocked.status, { error: blocked.error }, cors);
+    try {
+      const out = await chatBobService.answer({ query, history, tableSpec });
+      if (!out) return send(res, 502, { error: 'The Bob assistant could not be reached. Please try again.' }, cors);
+      return send(res, 200, out, cors);
+    } catch (e) {
+      console.error('[btb] chat-bob error: ' + e.message);
+      return send(res, 500, { error: 'The Bob assistant hit an error. Please try again.' }, cors);
+    }
   }
 
   // Deep Research jobs: POST /v1/research {query} -> job; GET /v1/research/:id -> job.
