@@ -94,20 +94,21 @@ There is no auto-deploy: pushing to `main` does not update the live service unti
 
 ### Enabling Bob for Deep Research
 
-The repo has a `Dockerfile` (Node 22, with `@ibm/bob` installed). Bob Shell needs Node >= 22.15, so the
-Node 20 buildpack cannot run it. Switch the build to the Dockerfile once, then deploy as above:
+Deep Research runs as its own app, `btb-chat-api-bob`, separate from `btb-chat-api-prod`. The repo has a
+`Dockerfile` (Node 22, with `@ibm/bob` installed). Bob Shell needs Node >= 22.15, so the Node 20 buildpack
+cannot run it. The build is `btb-chat-api-bob-build` (Dockerfile strategy, branch `bob-research`):
 
 ```bash
-ibmcloud ce build update -n btb-chat-api-test-build-l2xzr --strategy dockerfile --dockerfile Dockerfile --size medium
+ibmcloud ce buildrun submit -b btb-chat-api-bob-build -n <new-run-name> -w
+ibmcloud ce app update -n btb-chat-api-bob --image private.us.icr.io/btb-beyond-the-blueprints/btb-chat-api-bob:latest
 ```
 
-Store the Bob key as a secret (never in the repo), and deploy with `RESEARCH_LLM` unset first. Confirm
-`/health`, then switch:
+The app runs open (`RESEARCH_OPEN=true`, `RESEARCH_DAILY_MAX=200`, `ALLOWED_ORIGINS` set to the site origin) on
+watsonx. Store the Bob key as a secret (never in the repo), then switch:
 
 ```bash
 ibmcloud ce secret create -n btb-bob --from-literal BOB_API_KEY=<inference key>
-ibmcloud ce app update -n btb-chat-api-prod --env-from-secret btb-bob --env RESEARCH_OPEN=true --env RESEARCH_DAILY_MAX=200
-ibmcloud ce app update -n btb-chat-api-prod --env RESEARCH_LLM=bob   # last, after /health looks right
+ibmcloud ce app update -n btb-chat-api-bob --env-from-secret btb-bob --env RESEARCH_LLM=bob
 ```
 
 `/health` should then show `research_engine: "bob"`. To roll back, unset `RESEARCH_LLM` (watsonx only).
