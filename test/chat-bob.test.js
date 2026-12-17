@@ -243,6 +243,12 @@ test('multi-turn: a new named company overrides the history', async () => {
   const out = await svc(stub()).answer({ query: 'What about Cedar?', history });
   assert.strictEqual(out.sources[0].company, 'Cedar');
 });
+test('multi-turn: "which of these" after a table is scoped to the tabulated stories', async () => {
+  const history = [{ role: 'assistant', content: '[Table: columns=Company | Industry; stories=Acme, Birch] 2 stories tabulated.' }];
+  const out = await svc(stub()).answer({ query: 'Which of these handled refunds?', history });
+  const names = out.sources.map(s => s.company);
+  assert(names.length && names.every(n => n === 'Acme' || n === 'Birch'));
+});
 test('qa: bullet requests render one bullet per sentence', async () => {
   const out = await svc(stub()).answer({ query: 'List how Acme handled refunds in bullets' });
   assert(/^- /.test(out.answer));
