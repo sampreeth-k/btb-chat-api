@@ -570,6 +570,14 @@ test('positive: "top 5" limits the rows', async () => {
   assert.strictEqual(out.table.rows.length, 5);
   assert.strictEqual(out.table.truncated, true);
 });
+test('positive: the curated library includes the clip library rows', async () => {
+  const rows = require('../lib/compliments.js').ROWS;
+  assert(rows.length >= 64);
+  assert(rows.every(r => r.ranking >= 1 && r.ranking <= 5));
+  assert(rows.every(r => /^https:\/\/www\.youtube\.com\/watch\?v=[\w-]+&t=\d+s$/.test(r.link) || /^https:\/\//.test(r.link)));
+  assert.strictEqual(new Set(rows.map(r => r.text)).size, rows.length);
+  assert(rows.some(r => r.org === 'Knockri' && /bolted on/.test(r.text)));
+});
 
 (async () => {
   console.log('chat-bob');

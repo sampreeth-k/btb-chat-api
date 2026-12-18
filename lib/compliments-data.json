@@ -528,5 +528,115 @@
   "notes": "Recommends running Maximo out-of-the-box; positive on upgrade safety.",
   "source": "Video interview 08:40–09:11",
   "link": "https://www.youtube.com/watch?v=2xlAPloMfMg&t=520s"
+ },
+ {
+  "text": "I’m uploading that policy into Lexxari, and I’m doing that in a matter of a minute at this point.",
+  "author": "Mark Murphy (CEO and founder, Claims Connection Group)",
+  "org": "Claims Connection Group",
+  "recipient": "IBM watsonx.ai",
+  "ranking": 4,
+  "notes": "Quantified outcome: policy review reduced from up to 45 minutes to about one minute. Lightly cleaned from the transcript.",
+  "source": "Video interview 22:09–22:37",
+  "link": "https://www.youtube.com/watch?v=PWWUgu4_5d4&t=1329s"
+ },
+ {
+  "text": "We’re able to extract the data for your specific policy, figure out what the removal expenses are, the mitigation expenses are immediately.",
+  "author": "Mark Murphy (CEO and founder, Claims Connection Group)",
+  "org": "Claims Connection Group",
+  "recipient": "IBM watsonx Orchestrate",
+  "ranking": 4,
+  "notes": "Immediate coverage and mitigation answers for agents and contractors during catastrophe events. Lightly cleaned from the transcript.",
+  "source": "Video interview 4:15–5:16",
+  "link": "https://www.youtube.com/watch?v=PWWUgu4_5d4&t=255s"
+ },
+ {
+  "text": "It felt targeted to my specific needs, so I trusted the information more.",
+  "author": "Dr. Michael Conward (CTO and co-founder, MyLua Health)",
+  "org": "MyLua",
+  "recipient": "IBM watsonx.ai",
+  "ranking": 4,
+  "notes": "Mother’s testimonial relayed by the CTO; personalised answers increased trust. Lightly cleaned from the transcript.",
+  "source": "Video interview 22:30–23:10",
+  "link": "https://www.youtube.com/watch?v=R5w4OzEha6c&t=1350s"
+ },
+ {
+  "text": "Trying to do that at scale and with accuracy and in real time, and making sure that we’re providing accurate information to fans all around the world—it’s truly collaborative between our teams.",
+  "author": "Brian Ryerson (Senior Director of Digital Strategy, USTA)",
+  "org": "US Open / USTA",
+  "recipient": "IBM Consulting",
+  "ranking": 4,
+  "notes": "Explicit endorsement of the IBM and USTA working relationship. Lightly cleaned from the transcript.",
+  "source": "Video interview 15:11–15:53",
+  "link": "https://www.youtube.com/watch?v=QNs-0w1E3cY&t=911s"
+ },
+ {
+  "text": "AI doesn’t… it’s not a standalone feature in itself. It has to be integrated into that fan experience and provide a unique value. The live momentum piece truly solved the fan question of what is happening now. The biggest takeaway is that fans now expect things like that.",
+  "author": "Brian Ryerson (Senior Director of Digital Strategy, USTA)",
+  "org": "US Open / USTA",
+  "recipient": "IBM watsonx",
+  "ranking": 4,
+  "notes": "Live momentum feature solved the “what is happening now” fan question; fans now expect it. Lightly cleaned from the transcript.",
+  "source": "Video interview 16:32–17:07",
+  "link": "https://www.youtube.com/watch?v=QNs-0w1E3cY&t=992s"
+ },
+ {
+  "text": "Governance wasn’t just bolted on afterwards. It was actually integrated directly into the architecture stack.",
+  "author": "Dr. Dave Myers (Chief Scientist, Knockri)",
+  "org": "Knockri",
+  "recipient": "IBM watsonx.governance",
+  "ranking": 4,
+  "notes": "Governance integrated into the architecture stack rather than added afterwards. Lightly cleaned from the transcript.",
+  "source": "Video interview 27:11–28:07",
+  "link": "https://www.youtube.com/watch?v=Qxll-gb4zKk&t=1631s"
+ },
+ {
+  "text": "When mothers have the right resources early, it decreases the hopelessness.",
+  "author": "Dr. Michael Conward (CTO and co-founder, MyLua Health)",
+  "org": "MyLua",
+  "recipient": "IBM watsonx.ai",
+  "ranking": 3,
+  "notes": "Positive outcome stated as fact (early access to resources reduces hopelessness). Lightly cleaned from the transcript.",
+  "source": "Video interview 23:35–23:59",
+  "link": "https://www.youtube.com/watch?v=R5w4OzEha6c&t=1415s"
+ },
+ {
+  "text": "We partnered with IBM DataStax to make this possible.",
+  "author": "Not named in the transcript (labelled 'Speaker 1')",
+  "org": "Wikimedia",
+  "recipient": "IBM DataStax (Astra DB)",
+  "ranking": 3,
+  "notes": "Speaker is not named in the transcript. Credits the IBM DataStax partnership with making the knowledge-graph work possible.",
+  "source": "Video interview 16:55",
+  "link": "https://www.youtube.com/watch?v=LtoM-0IhKnY&t=1015s"
+ },
+ {
+  "text": "This type of tooling allows us to effectively have a platter of batteries included technology and infrastructure where they can continue to plug things in on their own.",
+  "author": "Brendan Giles (CEO and Founder, Athena Intelligence)",
+  "org": "Athena Intelligence",
+  "recipient": "IBM (product not specified)",
+  "ranking": 3,
+  "notes": "The clip library does not tag an IBM product for this clip; it refers to the tooling and cloud infrastructure used. Lightly cleaned from the transcript.",
+  "source": "Video interview 6:03",
+  "link": "https://www.youtube.com/watch?v=2aiD7zZIMjE&t=363s"
+ },
+ {
+  "text": "The iteration speed is where we are seeing a ton of value once we are in that cloud environment. Folks continue to chomp at the bit to get more use cases live.",
+  "author": "Brendan Giles (CEO and Founder, Athena Intelligence)",
+  "org": "Athena Intelligence",
+  "recipient": "IBM (product not specified)",
+  "ranking": 3,
+  "notes": "The clip library does not tag an IBM product for this clip; the value is attributed to the cloud environment. Lightly cleaned from the transcript.",
+  "source": "Video interview 12:43",
+  "link": "https://www.youtube.com/watch?v=2aiD7zZIMjE&t=763s"
+ },
+ {
+  "text": "One figure that we share and that is usually quite striking is the fact that the crossing of this model is larger than the number of stars in the universe.",
+  "author": "Laurent Messnier (Global Finance Transformation Solutions Director, L’Oréal)",
+  "org": "L’Oréal",
+  "recipient": "IBM Planning Analytics",
+  "ranking": 3,
+  "notes": "Scale claim in the customer’s own words (“stars in the universe” comparison for the Compass model). Lightly cleaned from the transcript.",
+  "source": "Video interview 11:28–12:55",
+  "link": "https://www.youtube.com/watch?v=dDnw5ZiPcew&t=688s"
  }
 ]
