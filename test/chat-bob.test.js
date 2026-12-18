@@ -521,6 +521,15 @@ test('positive: an example in the request does not narrow the table', async () =
   assert(out.table.total > 20);
   assert(new Set(out.table.rows.map(r => r.company)).size > 5);
 });
+test('positive: a multi-line request that names Airy as an example still returns every customer', async () => {
+  const q = "I'm looking for postive statements toward IBM or it's products.  The Airy \"game-changer\" is a good example.  Create a table with the following columns\r\n\r\ntext of the compliment,\r\nthe name of the author and their organization,\r\nthe recipient of the compliment (product or individual)\r\nRanking (a score of 1 to 5 where 5 is the most positive score possible)\r\nany notes or explanation";
+  const out = await svc(stub()).answer({ query: q });
+  assert(out.table.total > 20);
+  assert(new Set(out.table.rows.map(r => r.company)).size > 5);
+  assert.deepStrictEqual(out.table.columns.slice(0, 2), ['Text of the compliment', 'Author']);
+  assert(out.table.columns.includes('Ranking (1-5)') && out.table.columns.includes('Notes / explanation'));
+  assert(!out.table.columns.includes('Source'));
+});
 test('positive: rankings are 1 to 5 and sorted highest first', async () => {
   const out = await svc(stub()).answer({ query: POS_Q });
   const r = out.table.rows.map(x => Number(x.cells[4].text));
