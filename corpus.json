@@ -377353,5 +377353,103 @@
       -0.03131989762187004,
       -0.008079933933913708
     ]
+  },
+  {
+    "storyId": 74,
+    "company": "Helilopter Enterprises",
+    "title": "How Helilopter links conservation plans to field decisions with IBM watsonx and IBM Maximo",
+    "industry": [
+      "Agriculture",
+      "Technology"
+    ],
+    "region": "AMER",
+    "articleUrl": "https://www.ibm.com/new/product-blog/how-helilopter-links-conservation-plans-to-field-decisions-with-ibm-watsonx-and-ibm-maximo",
+    "chunkIndex": 0,
+    "text": "How Helilopter links conservation plans to field decisions with IBM watsonx and IBM Maximo. Avid is connecting Helilopter’s conservation plan to evidence-backed field work with IBM watsonx and IBM Maximo, targeting 12% less waste and 8% higher yields. Published 18 December 2026. Authors: Malcolm Adams, Arlene Go. A soil-moisture reading can reveal a dry growing bed. It can’t establish whether to irrigate, inspect equipment or wait for rain. For Helilopter Enterprises, the engineering challenge extends further: connect that decision to a documented conservation requirement, obtain approval when needed and preserve a record of the resulting work. Based in Capitol Heights, Maryland, Helilopter owns Ileria Farms, a USDA-registered urban farm growing vegetables and herbs. Its Soil Health Management Plan, developed by IBM Business Partner Avid Solutions International, specifies ten conservation practices under the USDA Natural Resources Conservation Service (NRCS). Those practices connect soil health and resource management to daily decisions about irrigation, soil acidity, crop selection and harvest timing. Avid’s VerdantaIQ field intelligence platform provides the agricultural context. The architecture combines the platform with the IBM watsonx Orchestrate® AI platform, the IBM watsonx.ai® AI studio and the IBM Maximo® Application Suite system to connect observations, recommendations and operational records. The rollout is phased, including six specialist AI agents. Helilopter’s targets are 12% less waste and 8% higher yields. In this post, the architecture shows how shared field records, coordinated AI agents and approval-based work dispatch can turn conservation requirements into practical guidance for growers.",
+    "embedding": null
+  },
+  {
+    "storyId": 74,
+    "company": "Helilopter Enterprises",
+    "title": "How Helilopter links conservation plans to field decisions with IBM watsonx and IBM Maximo",
+    "industry": [
+      "Agriculture",
+      "Technology"
+    ],
+    "region": "AMER",
+    "articleUrl": "https://www.ibm.com/new/product-blog/how-helilopter-links-conservation-plans-to-field-decisions-with-ibm-watsonx-and-ibm-maximo",
+    "chunkIndex": 1,
+    "text": "The use case: irrigation decisions tied to conservation practices. At Ileria Farms, raised beds, rainwater capture and a high tunnel—a special covered growing structure that protects crops and extends the growing season—create distinct monitoring and maintenance needs. An irrigation recommendation needs to account for the crop, its growing conditions, available water and the relevant conservation practice. A general alert about dry soil leaves the grower to assemble that context manually. The proposed workflow starts with a field event, such as a soil test, inspection or sensor reading. It combines that evidence with weather, crop information and previous work before recommending an action. The grower should be able to see what prompted the recommendation, which observations support it and whether it requires approval. Approved work then becomes a tracked inspection or work order in Maximo. That connection also addresses documentation. The farm needs to link daily work to the practices in its conservation plan. Keeping the recommendation, approval and completed action together can reduce the effort of reconstructing why someone irrigated a bed or inspected equipment. For growers, the intended benefit is more focused guidance with less recordkeeping; for the communities buying the farm’s produce, the longer-term goal is healthier crops and less wasted harvest.",
+    "embedding": null
+  },
+  {
+    "storyId": 74,
+    "company": "Helilopter Enterprises",
+    "title": "How Helilopter links conservation plans to field decisions with IBM watsonx and IBM Maximo",
+    "industry": [
+      "Agriculture",
+      "Technology"
+    ],
+    "region": "AMER",
+    "articleUrl": "https://www.ibm.com/new/product-blog/how-helilopter-links-conservation-plans-to-field-decisions-with-ibm-watsonx-and-ibm-maximo",
+    "chunkIndex": 2,
+    "text": "The architecture: field data, VerdantaIQ, storage and conservation planning. The architecture diagram separates field data, VerdantaIQ, orchestration, AI analysis and Maximo execution. The “event-flow” adds an essential detail: review and approval sit between a recommendation and the creation of work. Field observations enter VerdantaIQ from sensors, weather data, inspections and imagery. The design stores drone imagery in Amazon S3 against mapped fields. County PGAtlas and US Geological Survey imagery provide context until drone flights begin. Maximo Monitor links soil and weather measurements to assets and growing zones, while laboratory soil tests become meter readings. VerdantaIQ’s HydroVzn and AgriCore components maintain conservation planning. PostgreSQL stores analysis, the Soil Health Management Plan and recommendation evidence, confidence, model version and approval status. Maximo Manage holds assets, inspections, work history and conservation practices, separating agricultural planning from work execution.",
+    "embedding": null
+  },
+  {
+    "storyId": 74,
+    "company": "Helilopter Enterprises",
+    "title": "How Helilopter links conservation plans to field decisions with IBM watsonx and IBM Maximo",
+    "industry": [
+      "Agriculture",
+      "Technology"
+    ],
+    "region": "AMER",
+    "articleUrl": "https://www.ibm.com/new/product-blog/how-helilopter-links-conservation-plans-to-field-decisions-with-ibm-watsonx-and-ibm-maximo",
+    "chunkIndex": 3,
+    "text": "Orchestrate, six planned specialist agents and watsonx.ai. VerdantaIQ passes field context and evidence to the watsonx Orchestrate REST API using an IBM Cloud® service Identity and Access Management token. Each handoff retains the field identity, recommendation and approval status, connecting observations to subsequent work. Six planned agents check field-data quality, identify visible crop issues, assess irrigation needs, support harvest timing, map approved recommendations to Maximo work and explain recommendations. IBM watsonx.ai supplies the model capabilities in the diagram’s fourth column: IBM Granite® foundation models generate explanations and support a field-operations assistant grounded in the conservation plan and conservation standards. Separate predictive models forecast harvest and irrigation needs. Orchestrate coordinates the agents and applies configured thresholds, business rules and approval steps. Crop-specific thresholds and approval policies still need implementation—a recommendation alone doesn’t authorize field work.",
+    "embedding": null
+  },
+  {
+    "storyId": 74,
+    "company": "Helilopter Enterprises",
+    "title": "How Helilopter links conservation plans to field decisions with IBM watsonx and IBM Maximo",
+    "industry": [
+      "Agriculture",
+      "Technology"
+    ],
+    "region": "AMER",
+    "articleUrl": "https://www.ibm.com/new/product-blog/how-helilopter-links-conservation-plans-to-field-decisions-with-ibm-watsonx-and-ibm-maximo",
+    "chunkIndex": 4,
+    "text": "Maximo integration and hosting. Approved recommendations reach Maximo through the Manage REST API using an API key. The design specifies MXASSET and MXWO object structures—groups of related Maximo data exposed for integration. VerdantaIQ reads operational records and connects recommendations to inspections and work orders. Monitor handles measurements, health supports condition and risk assessment and manage tracks execution. Completed work supplies evidence for later decisions. VerdantaIQ runs on AWS, with InMotion Hosting supporting web properties. Orchestrate and watsonx.ai run on IBM Cloud, while Naviam hosts and manages Maximo Application Suite 9.2 on the Red Hat® OpenShift® platform. REST APIs connect these environments across hosting locations.",
+    "embedding": null
+  },
+  {
+    "storyId": 74,
+    "company": "Helilopter Enterprises",
+    "title": "How Helilopter links conservation plans to field decisions with IBM watsonx and IBM Maximo",
+    "industry": [
+      "Agriculture",
+      "Technology"
+    ],
+    "region": "AMER",
+    "articleUrl": "https://www.ibm.com/new/product-blog/how-helilopter-links-conservation-plans-to-field-decisions-with-ibm-watsonx-and-ibm-maximo",
+    "chunkIndex": 5,
+    "text": "Results, targets and reuse. The irrigation use case shows why the components work together. Moisture readings alone provide an incomplete basis for action. Combining them with weather, crop needs, rainwater availability and work history gives growers a stronger basis for reviewing a recommendation. Maximo then provides a place to assign the approved response and record what happened. Avid Solutions reported 94% predictive confidence for harvest timing at Helilopter Enterprises, highlighting the potential of VerdantaIQ’s agricultural intelligence capabilities to support more informed harvest planning. IBM watsonx Orchestrate coordinates the broader decision workflow, while IBM Maximo tracks the resulting operational activities. The intended operational benefit extends beyond a better prediction. Evidence-linked explanations help growers assess recommendations, while inspections and work orders preserve responsibility and completion status. Subsequent readings and field observations can show whether an intervention helped, giving Avid a basis for refining thresholds and models. Helilopter’s waste and yield targets provide outcomes to test as the rollout advances, rather than substitutes for measured results. The architecture gives Avid a repeatable sequence for more crops and growing zones: collect evidence, apply crop-specific analysis, review the recommendation and track-approved work. New crop requirements still need suitable data, thresholds and validation, but the common field record and Maximo integration provide a foundation for expansion. IBM’s contribution is the connection between coordinated AI analysis and accountable execution. Orchestrate manages the decision sequence, watsonx.ai supports analysis and explanations and Maximo records the work. For Helilopter, that design aims to make conservation requirements easier to carry out each day. Its value will depend on helping growers spend less time assembling evidence and documenting actions, while delivering more usable produce with fewer wasted resources.",
+    "embedding": null
+  },
+  {
+    "storyId": 74,
+    "company": "Helilopter Enterprises",
+    "title": "How Helilopter links conservation plans to field decisions with IBM watsonx and IBM Maximo",
+    "industry": [
+      "Agriculture",
+      "Technology"
+    ],
+    "region": "AMER",
+    "articleUrl": "https://www.ibm.com/new/product-blog/how-helilopter-links-conservation-plans-to-field-decisions-with-ibm-watsonx-and-ibm-maximo",
+    "chunkIndex": 6,
+    "text": "Helilopter Enterprises architecture diagram (image description). The diagram is titled \"Helilopter Enterprises: Technical architecture\" with the subtitle From field data to orchestrated action with VerdantaIQ, IBM watsonx Orchestrate and IBM Maximo, and identifies Ileria Farms, a USDA-registered urban farm in Capitol Heights, MD, guided by the USDA NRCS Soil Health Management Plan. Six columns run left to right. Field data sources: drones (imagery), field sensors (soil, temperature, pH), weather data and farm infrastructure (raised beds, high tunnel, rainwater capture). VerdantaIQ (Avid), field intelligence and analytics: ingests field data, analyzes crop conditions and maintains the Soil Health Management Plan record (HydroVzn, AgriCore). IBM watsonx Orchestrate coordinates agents and decisions, with AI agents in a phased rollout: field-quality, crop-vision, irrigation, yield, Maximo action and explanation. IBM watsonx.ai provides AI models for analysis and recommendations: IBM Granite foundation models and predictive models for harvest and irrigation forecasts. IBM Maximo Application Suite 9.2 handles operational execution and asset management through Monitor (field and equipment data), Health (condition and risk) and Manage (inspections and work orders). The last column lists planned business outcomes: more efficient operations, better resource management, healthier crops and higher yields, and NRCS compliance (ten practices). An event flow from field event to Maximo write-back has seven steps: field event (soil test, inspection, sensor, milestone), ingest and enrich in VerdantaIQ, orchestrate workflow, analyze and recommend with watsonx.ai, review and approve when required, create work in Maximo, then feed back and improve. A bottom row shows REST API integration (VerdantaIQ to Maximo through the Manage API with MXASSET and MXWO, and VerdantaIQ to Orchestrate through IBM Cloud IAM), data storage (drone imagery in Amazon S3, sensor data in Maximo Monitor as time series, analysis results in VerdantaIQ on PostgreSQL, historical records in Maximo Manage) and deployment (VerdantaIQ on AWS with web on InMotion Hosting, watsonx Orchestrate and watsonx.ai on IBM Cloud us-south, Maximo Application Suite 9.2 by Naviam on Red Hat OpenShift, and drones and sensors from Avid Solutions to VerdantaIQ). A banner reads Continuous improvement: field results feed back to refine models, thresholds and operations.",
+    "embedding": null
   }
 ]

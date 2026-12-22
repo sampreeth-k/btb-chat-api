@@ -1457,6 +1457,10 @@ const server = http.createServer(async (req, res) => {
     }
     const blocked = chatBobService.admit(ip);
     if (blocked) return send(res, blocked.status, { error: blocked.error }, cors);
+    // A cross-story report needs several model calls, longer than the 60 s ingress limit. Run it as a job.
+    if (!upload && chatBobService.isReport(query)) {
+      return send(res, 202, { pending: true, ...chatBobService.startReport({ query }) }, cors);
+    }
     try {
       const out = await chatBobService.answer({ query, history, tableSpec, upload });
       if (!out) return send(res, 502, { error: 'The Bob assistant could not be reached. Please try again.' }, cors);
@@ -1464,6 +1468,16 @@ const server = http.createServer(async (req, res) => {
     } catch (e) {
       console.error('[btb] chat-bob error: ' + e.message);
       return send(res, 500, { error: 'The Bob assistant hit an error. Please try again.' }, cors);
+    }
+  }
+
+  // Report job result: GET /v1/chat-bob/report/:id -> {status, result?, error?}
+  {
+    const rm = req.method === 'GET' && /^\/v1\/chat-bob\/report\/([0-9a-f-]{36})$/.exec(req.url.split('?')[0].replace(/\/$/, ''));
+    if (rm) {
+      if (!chatBobService) return send(res, 503, { error: 'The Bob assistant is unavailable.' }, cors);
+      const job = chatBobService.getReport(rm[1]);
+      return job ? send(res, 200, job, cors) : send(res, 404, { error: 'That report expired. Please ask again.' }, cors);
     }
   }
 

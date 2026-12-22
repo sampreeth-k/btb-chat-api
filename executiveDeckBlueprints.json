@@ -5505,5 +5505,101 @@
       ],
       "callToAction": "Read the full story at ibm.com"
     }
+  },
+  "74": {
+    "storyId": 74,
+    "style": "premium",
+    "customer": "Helilopter Enterprises",
+    "headline": "Avid is connecting Helilopter’s conservation plan to evidence-backed field work with IBM watsonx and IBM Maximo, targeting 12% less waste and 8% higher yields",
+    "subheadline": "Field evidence, coordinated AI agents and approval-gated Maximo work orders turn conservation requirements into practical guidance for growers",
+    "heroStatement": "From dry soil to documented action.",
+    "storyTheme": "A recommendation alone doesn’t authorize field work: review and approval sit between the AI recommendation and the work created in Maximo.",
+    "challengeTitle": "Customer Challenge",
+    "challenge": "A soil-moisture reading can reveal a dry growing bed, but it can’t establish whether to irrigate, inspect equipment or wait for rain. Helilopter needs to connect that decision to a documented conservation requirement, obtain approval when needed and preserve a record of the resulting work.",
+    "challengeNarrative": "A dry-soil alert leaves the grower to assemble the context by hand.",
+    "solutionTitle": "How IBM Helped",
+    "solution": "Avid’s VerdantaIQ platform supplies field context. IBM watsonx Orchestrate coordinates six planned specialist agents and applies thresholds, business rules and approval steps, IBM watsonx.ai provides Granite explanations and predictive models, and approved recommendations become tracked inspections and work orders in IBM Maximo.",
+    "solutionNarrative": "Collect evidence, orchestrate agents, approve, then track the work in Maximo.",
+    "metrics": [
+      {
+        "value": "10",
+        "label": "USDA NRCS conservation practices specified in Helilopter’s Soil Health Management Plan"
+      },
+      {
+        "value": "6",
+        "label": "Specialist AI agents planned for the phased rollout"
+      },
+      {
+        "value": "94%",
+        "label": "Predictive confidence for harvest timing, as reported by Avid Solutions"
+      },
+      {
+        "value": "12% / 8%",
+        "label": "Targets for less waste and higher yields (outcomes to test, not measured results)"
+      }
+    ],
+    "outcomes": [
+      "Avid Solutions reported 94% predictive confidence for harvest timing at Helilopter Enterprises",
+      "Targets of 12% less waste and 8% higher yields to be tested as the rollout advances (not measured results)",
+      "Six planned specialist AI agents in a phased rollout coordinated by IBM watsonx Orchestrate",
+      "Approved recommendations become tracked inspections or work orders in IBM Maximo",
+      "Repeatable sequence for more crops and growing zones, with new crops still needing data, thresholds and validation"
+    ],
+    "impact": [
+      "Keeping the recommendation, approval and completed action together can reduce the effort of reconstructing why someone irrigated a bed or inspected equipment.",
+      "Evidence-linked explanations help growers assess recommendations, while inspections and work orders preserve responsibility and completion status.",
+      "Subsequent readings and field observations can show whether an intervention helped, giving Avid a basis for refining thresholds and models, though the waste and yield figures remain targets rather than measured results."
+    ],
+    "impactCards": [
+      {
+        "title": "Evidence before action",
+        "body": "Each recommendation shows what prompted it, which observations support it and whether it requires approval before work is created."
+      },
+      {
+        "title": "Six planned agents",
+        "body": "Field-data quality, visible crop issues, irrigation needs, harvest timing, mapping approved recommendations to Maximo work and explaining recommendations, coordinated by IBM watsonx Orchestrate."
+      },
+      {
+        "title": "94% predictive confidence",
+        "body": "Avid Solutions reported 94% predictive confidence for harvest timing at Helilopter Enterprises; the blog gives no baseline or method for the figure."
+      },
+      {
+        "title": "Targets, not results",
+        "body": "The 12% less waste and 8% higher yields are targets to test as the rollout advances; crop-specific thresholds and approval policies still need implementation."
+      }
+    ],
+    "products": [
+      "IBM watsonx Orchestrate",
+      "IBM watsonx.ai",
+      "IBM Granite",
+      "IBM Maximo Application Suite"
+    ],
+    "industry": "Agriculture",
+    "region": "AMER",
+    "publishedDate": "Dec 18, 2026",
+    "articleUrl": "https://www.ibm.com/new/product-blog/how-helilopter-links-conservation-plans-to-field-decisions-with-ibm-watsonx-and-ibm-maximo",
+    "accentColor": "0043CE",
+    "heroImage": "https://assets.ibm.com/is/image/ibm/230326_RY_IBM_WorkingWorld_0526:5x2?dpr=on%2C1&wid=1536&hei=614",
+    "architectureImage": "https://assets.ibm.com/adobe/assets/urn:aaid:aem:981b9396-75b7-49a6-a854-1df5c3f94894/as/helilopterdiagram.png?fmt=png-alpha&dpr=on%2C1&width=1536",
+    "architectureImageAspectRatio": "1536x655",
+    "architectureImageSourceUrl": "https://assets.ibm.com/adobe/assets/urn:aaid:aem:981b9396-75b7-49a6-a854-1df5c3f94894/as/helilopterdiagram.png?fmt=png-alpha&dpr=on%2C1&width=1536",
+    "architectureCaption": "Helilopter Enterprises technical architecture, from field data to orchestrated action with VerdantaIQ, IBM watsonx Orchestrate and IBM Maximo, for Ileria Farms, a USDA-registered urban farm in Capitol Heights, Maryland guided by the USDA NRCS Soil Health Management Plan. Field data sources (drones, field sensors for soil, temperature and pH, weather data, and farm infrastructure such as raised beds, a high tunnel and rainwater capture) feed VerdantaIQ, Avid’s field intelligence and analytics platform, which ingests field data, analyzes crop conditions and maintains the plan record through HydroVzn and AgriCore. IBM watsonx Orchestrate coordinates agents and decisions across a phased rollout of six agents (field-quality, crop-vision, irrigation, yield, Maximo action and explanation). IBM watsonx.ai provides IBM Granite foundation models and predictive models for harvest and irrigation forecasts. IBM Maximo Application Suite 9.2 handles execution through Monitor (field and equipment data), Health (condition and risk) and Manage (inspections and work orders). An event flow runs from field event through ingest and enrich, orchestrate, analyze and recommend, review and approve when required, and create work in Maximo, then feeds results back to improve. VerdantaIQ connects to Maximo through the Manage REST API (MXASSET, MXWO) and to Orchestrate through IBM Cloud IAM. Drone imagery is stored in Amazon S3, sensor data in Maximo Monitor, analysis results in VerdantaIQ on PostgreSQL and historical records in Maximo Manage. VerdantaIQ runs on AWS, watsonx Orchestrate and watsonx.ai run on IBM Cloud, and Naviam hosts Maximo on Red Hat OpenShift.",
+    "capabilityCallouts": [
+      "Six planned specialist AI agents",
+      "Approval before work is created",
+      "Granite explanations and predictive models",
+      "Tracked work orders in IBM Maximo"
+    ],
+    "quickShare": {
+      "headline": "Avid is connecting Helilopter’s conservation plan to evidence-backed field work with IBM watsonx and IBM Maximo, targeting 12% less waste and 8% higher yields",
+      "bullets": [
+        "A soil-moisture reading can’t establish whether to irrigate, inspect equipment or wait for rain, so Helilopter needs each decision tied to a documented conservation requirement, approval when needed and a record of the resulting work.",
+        "Helilopter owns Ileria Farms, a USDA-registered urban farm in Capitol Heights, Maryland; its Soil Health Management Plan, developed by IBM Business Partner Avid Solutions International, specifies ten NRCS conservation practices.",
+        "Avid’s VerdantaIQ platform supplies field context, IBM watsonx Orchestrate coordinates six planned specialist agents and approval steps, IBM watsonx.ai provides Granite explanations and predictive models, and approved recommendations become inspections and work orders in IBM Maximo.",
+        "Avid Solutions reported 94% predictive confidence for harvest timing at Helilopter Enterprises.",
+        "The 12% less waste and 8% higher yields are targets to test as the rollout advances, not measured results; crop-specific thresholds and approval policies still need implementation."
+      ],
+      "callToAction": "Read the full story at ibm.com"
+    }
   }
 }

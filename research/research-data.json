@@ -8557,6 +8557,183 @@
     "The 90% reduction in the headline area is unspecified while the body only supports it for custom tabs and fields.",
     "Maintenance benefits of Maximo Health transformer scoring are described without results."
    ]
+  },
+  {
+   "sid": "S67",
+   "storyId": 74,
+   "company": "Helilopter Enterprises",
+   "title": "How Helilopter links conservation plans to field decisions with IBM watsonx and IBM Maximo",
+   "url": "https://www.ibm.com/new/product-blog/how-helilopter-links-conservation-plans-to-field-decisions-with-ibm-watsonx-and-ibm-maximo",
+   "date": "18 December 2026",
+   "roundup": false,
+   "nonAI": false,
+   "products": [
+    "IBM watsonx Orchestrate",
+    "IBM watsonx.ai",
+    "IBM Granite",
+    "IBM Maximo Application Suite",
+    "Maximo Monitor",
+    "Maximo Health",
+    "Maximo Manage"
+   ],
+   "problem": "A soil-moisture reading cannot establish whether to irrigate, inspect equipment or wait for rain, so Helilopter must connect each decision to a documented conservation requirement, obtain approval when needed and preserve a record of the resulting work.",
+   "solution": "Avid’s VerdantaIQ supplies field context; IBM watsonx Orchestrate coordinates six planned agents and applies thresholds, business rules and approval steps; watsonx.ai provides Granite explanations and predictive models; approved recommendations become tracked inspections and work orders in Maximo.",
+   "findings": [
+    {
+     "cat": "human_control",
+     "pid": "S67-P06",
+     "quote": "The grower should be able to see what prompted the recommendation, which observations support it and whether it requires approval.",
+     "note": "Growers can see the trigger, supporting observations and whether approval is required."
+    },
+    {
+     "cat": "human_control",
+     "pid": "S67-P08",
+     "quote": "review and approval sit between a recommendation and the creation of work",
+     "note": "Approval sits between the recommendation and creation of work in Maximo."
+    },
+    {
+     "cat": "human_control",
+     "pid": "S67-P13",
+     "quote": "a recommendation alone doesn’t authorize field work",
+     "note": "A recommendation by itself does not authorize field work."
+    },
+    {
+     "cat": "deterministic_guardrail",
+     "pid": "S67-P13",
+     "quote": "Orchestrate coordinates the agents and applies configured thresholds, business rules and approval steps.",
+     "note": "Configured thresholds, business rules and approval steps are applied by Orchestrate."
+    },
+    {
+     "cat": "governance_audit",
+     "pid": "S67-P07",
+     "quote": "Keeping the recommendation, approval and completed action together can reduce the effort of reconstructing why someone irrigated a bed or inspected equipment.",
+     "note": "Recommendation, approval and completed action are kept together as a record."
+    },
+    {
+     "cat": "governance_audit",
+     "pid": "S67-P10",
+     "quote": "PostgreSQL stores analysis, the Soil Health Management Plan and recommendation evidence, confidence, model version and approval status.",
+     "note": "Evidence, confidence, model version and approval status are stored with each recommendation."
+    },
+    {
+     "cat": "governance_audit",
+     "pid": "S67-P18",
+     "quote": "inspections and work orders preserve responsibility and completion status",
+     "note": "Maximo inspections and work orders record who is responsible and whether work is complete."
+    },
+    {
+     "cat": "architecture",
+     "pid": "S67-P12",
+     "quote": "Six planned agents check field-data quality, identify visible crop issues, assess irrigation needs, support harvest timing, map approved recommendations to Maximo work and explain recommendations.",
+     "note": "Six planned specialist agents coordinated by Orchestrate."
+    },
+    {
+     "cat": "architecture",
+     "pid": "S67-P14",
+     "quote": "Approved recommendations reach Maximo through the Manage REST API using an API key.",
+     "note": "Approved recommendations are written to Maximo Manage over REST (MXASSET and MXWO object structures)."
+    },
+    {
+     "cat": "architecture",
+     "pid": "S67-P11",
+     "quote": "VerdantaIQ passes field context and evidence to the watsonx Orchestrate REST API using an IBM Cloud® service Identity and Access Management token.",
+     "note": "VerdantaIQ calls Orchestrate over REST with an IBM Cloud IAM token."
+    },
+    {
+     "cat": "data_context",
+     "pid": "S67-P11",
+     "quote": "Each handoff retains the field identity, recommendation and approval status, connecting observations to subsequent work.",
+     "note": "Field identity, recommendation and approval status travel with each handoff."
+    },
+    {
+     "cat": "data_context",
+     "pid": "S67-P09",
+     "quote": "Maximo Monitor links soil and weather measurements to assets and growing zones, while laboratory soil tests become meter readings.",
+     "note": "Measurements are tied to assets and growing zones in Maximo Monitor."
+    },
+    {
+     "cat": "model_choice",
+     "pid": "S67-P12",
+     "quote": "IBM Granite® foundation models generate explanations and support a field-operations assistant grounded in the conservation plan and conservation standards.",
+     "note": "Granite generates explanations and backs a field-operations assistant grounded in the plan and standards."
+    },
+    {
+     "cat": "model_choice",
+     "pid": "S67-P12",
+     "quote": "Separate predictive models forecast harvest and irrigation needs.",
+     "note": "Forecasting uses separate predictive models rather than Granite."
+    },
+    {
+     "cat": "phased_adoption",
+     "pid": "S67-P03",
+     "quote": "The rollout is phased, including six specialist AI agents.",
+     "note": "Phased rollout with six specialist agents."
+    },
+    {
+     "cat": "phased_adoption",
+     "pid": "S67-P19",
+     "quote": "New crop requirements still need suitable data, thresholds and validation",
+     "note": "Expansion to new crops still needs data, thresholds and validation."
+    },
+    {
+     "cat": "reuse_cost",
+     "pid": "S67-P19",
+     "quote": "The architecture gives Avid a repeatable sequence for more crops and growing zones",
+     "note": "The same sequence is intended to be reused for more crops and growing zones."
+    },
+    {
+     "cat": "limitation",
+     "pid": "S67-P13",
+     "quote": "Crop-specific thresholds and approval policies still need implementation",
+     "note": "Crop-specific thresholds and approval policies are not yet implemented."
+    },
+    {
+     "cat": "limitation",
+     "pid": "S67-P18",
+     "quote": "rather than substitutes for measured results",
+     "note": "Waste and yield targets are not measured results."
+    }
+   ],
+   "claims": [
+    {
+     "pid": "S67-P17",
+     "quote": "Avid Solutions reported 94% predictive confidence for harvest timing at Helilopter Enterprises",
+     "metric": "predictive confidence for harvest timing",
+     "claim_type": "attributed",
+     "baseline_stated": false,
+     "note": "Reported by Avid Solutions; the blog states no baseline, method or measured outcome."
+    },
+    {
+     "pid": "S67-P03",
+     "quote": "Helilopter’s targets are 12% less waste and 8% higher yields.",
+     "metric": "waste reduction and yield increase targets",
+     "claim_type": "projected",
+     "baseline_stated": false,
+     "note": "Targets, described later as outcomes to test rather than substitutes for measured results."
+    },
+    {
+     "pid": "S67-P02",
+     "quote": "specifies ten conservation practices under the USDA Natural Resources Conservation Service (NRCS)",
+     "metric": "conservation practices in the plan",
+     "claim_type": "scale",
+     "baseline_stated": false,
+     "note": "Size of the plan, not a result."
+    },
+    {
+     "pid": "S67-P03",
+     "quote": "including six specialist AI agents",
+     "metric": "planned specialist agents",
+     "claim_type": "scale",
+     "baseline_stated": false,
+     "note": "Planned agents in a phased rollout, not a delivered result."
+    }
+   ],
+   "unsupported": [
+    "No measured waste reduction or yield improvement is reported; 12% less waste and 8% higher yields are targets.",
+    "The 94% predictive confidence for harvest timing has no stated baseline, method or measured outcome.",
+    "Crop-specific thresholds and approval policies still need implementation.",
+    "No time, cost or recordkeeping savings are quantified for growers."
+   ]
   }
  ],
  "blocks": {
@@ -11296,6 +11473,27 @@
   "S66-P25": "TEP plans to broaden gas operations on IBM Maximo Application Suite, expand asset-health use and evaluate cloud deployment options. TEP can build on work management processes, integrations and Maximo capabilities that are already in place as it expands into new use cases. The team’s approach is to first evaluate what standard Maximo capabilities can address before adding customization or another solution.",
   "S66-P26": "With Maximo, TEP has established a more consistent work-management foundation, connected GIS location data to maintenance work and brought more field data directly into the system. As TEP expands into new workflows and business areas, it can build on that existing foundation rather than starting from scratch each time.",
   "S66-P27": "For crews, that means reducing administrative work around the job. For TEP, it supports the broader goal of giving people what they need to do their jobs and keep service moving for customers.",
-  "S66-P28": "Explore IBM Maximo Application Suite"
+  "S66-P28": "Explore IBM Maximo Application Suite",
+  "S67-P00": "Avid is connecting Helilopter’s conservation plan to evidence-backed field work with IBM watsonx and IBM Maximo, targeting 12% less waste and 8% higher yields.",
+  "S67-P01": "A soil-moisture reading can reveal a dry growing bed. It can’t establish whether to irrigate, inspect equipment or wait for rain. For Helilopter Enterprises, the engineering challenge extends further: connect that decision to a documented conservation requirement, obtain approval when needed and preserve a record of the resulting work.",
+  "S67-P02": "Based in Capitol Heights, Maryland, Helilopter owns Ileria Farms, a USDA-registered urban farm growing vegetables and herbs. Its Soil Health Management Plan, developed by IBM Business Partner Avid Solutions International, specifies ten conservation practices under the USDA Natural Resources Conservation Service (NRCS). Those practices connect soil health and resource management to daily decisions about irrigation, soil acidity, crop selection and harvest timing.",
+  "S67-P03": "Avid’s VerdantaIQ field intelligence platform provides the agricultural context. The architecture combines the platform with the IBM watsonx Orchestrate® AI platform, the IBM watsonx.ai® AI studio and the IBM Maximo® Application Suite system to connect observations, recommendations and operational records. The rollout is phased, including six specialist AI agents. Helilopter’s targets are 12% less waste and 8% higher yields.",
+  "S67-P04": "In this post, the architecture shows how shared field records, coordinated AI agents and approval-based work dispatch can turn conservation requirements into practical guidance for growers.",
+  "S67-P05": "At Ileria Farms, raised beds, rainwater capture and a high tunnel—a special covered growing structure that protects crops and extends the growing season—create distinct monitoring and maintenance needs. An irrigation recommendation needs to account for the crop, its growing conditions, available water and the relevant conservation practice. A general alert about dry soil leaves the grower to assemble that context manually.",
+  "S67-P06": "The proposed workflow starts with a field event, such as a soil test, inspection or sensor reading. It combines that evidence with weather, crop information and previous work before recommending an action. The grower should be able to see what prompted the recommendation, which observations support it and whether it requires approval. Approved work then becomes a tracked inspection or work order in Maximo.",
+  "S67-P07": "That connection also addresses documentation. The farm needs to link daily work to the practices in its conservation plan. Keeping the recommendation, approval and completed action together can reduce the effort of reconstructing why someone irrigated a bed or inspected equipment. For growers, the intended benefit is more focused guidance with less recordkeeping; for the communities buying the farm’s produce, the longer-term goal is healthier crops and less wasted harvest.",
+  "S67-P08": "The architecture diagram separates field data, VerdantaIQ, orchestration, AI analysis and Maximo execution. The “event-flow” adds an essential detail: review and approval sit between a recommendation and the creation of work.",
+  "S67-P09": "Field observations enter VerdantaIQ from sensors, weather data, inspections and imagery. The design stores drone imagery in Amazon S3 against mapped fields. County PGAtlas and US Geological Survey imagery provide context until drone flights begin. Maximo Monitor links soil and weather measurements to assets and growing zones, while laboratory soil tests become meter readings.",
+  "S67-P10": "VerdantaIQ’s HydroVzn and AgriCore components maintain conservation planning. PostgreSQL stores analysis, the Soil Health Management Plan and recommendation evidence, confidence, model version and approval status. Maximo Manage holds assets, inspections, work history and conservation practices, separating agricultural planning from work execution.",
+  "S67-P11": "VerdantaIQ passes field context and evidence to the watsonx Orchestrate REST API using an IBM Cloud® service Identity and Access Management token. Each handoff retains the field identity, recommendation and approval status, connecting observations to subsequent work.",
+  "S67-P12": "Six planned agents check field-data quality, identify visible crop issues, assess irrigation needs, support harvest timing, map approved recommendations to Maximo work and explain recommendations. IBM watsonx.ai supplies the model capabilities in the diagram’s fourth column: IBM Granite® foundation models generate explanations and support a field-operations assistant grounded in the conservation plan and conservation standards. Separate predictive models forecast harvest and irrigation needs.",
+  "S67-P13": "Orchestrate coordinates the agents and applies configured thresholds, business rules and approval steps. Crop-specific thresholds and approval policies still need implementation—a recommendation alone doesn’t authorize field work.",
+  "S67-P14": "Approved recommendations reach Maximo through the Manage REST API using an API key. The design specifies MXASSET and MXWO object structures—groups of related Maximo data exposed for integration. VerdantaIQ reads operational records and connects recommendations to inspections and work orders. Monitor handles measurements, health supports condition and risk assessment and manage tracks execution. Completed work supplies evidence for later decisions.",
+  "S67-P15": "VerdantaIQ runs on AWS, with InMotion Hosting supporting web properties. Orchestrate and watsonx.ai run on IBM Cloud, while Naviam hosts and manages Maximo Application Suite 9.2 on the Red Hat® OpenShift® platform. REST APIs connect these environments across hosting locations.",
+  "S67-P16": "The irrigation use case shows why the components work together. Moisture readings alone provide an incomplete basis for action. Combining them with weather, crop needs, rainwater availability and work history gives growers a stronger basis for reviewing a recommendation. Maximo then provides a place to assign the approved response and record what happened.",
+  "S67-P17": "Avid Solutions reported 94% predictive confidence for harvest timing at Helilopter Enterprises, highlighting the potential of VerdantaIQ’s agricultural intelligence capabilities to support more informed harvest planning. IBM watsonx Orchestrate coordinates the broader decision workflow, while IBM Maximo tracks the resulting operational activities.",
+  "S67-P18": "The intended operational benefit extends beyond a better prediction. Evidence-linked explanations help growers assess recommendations, while inspections and work orders preserve responsibility and completion status. Subsequent readings and field observations can show whether an intervention helped, giving Avid a basis for refining thresholds and models. Helilopter’s waste and yield targets provide outcomes to test as the rollout advances, rather than substitutes for measured results.",
+  "S67-P19": "The architecture gives Avid a repeatable sequence for more crops and growing zones: collect evidence, apply crop-specific analysis, review the recommendation and track-approved work. New crop requirements still need suitable data, thresholds and validation, but the common field record and Maximo integration provide a foundation for expansion.",
+  "S67-P20": "IBM’s contribution is the connection between coordinated AI analysis and accountable execution. Orchestrate manages the decision sequence, watsonx.ai supports analysis and explanations and Maximo records the work. For Helilopter, that design aims to make conservation requirements easier to carry out each day. Its value will depend on helping growers spend less time assembling evidence and documenting actions, while delivering more usable produce with fewer wasted resources."
  }
 }

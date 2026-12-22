@@ -29,6 +29,7 @@ The IBM Enterprise repository holds the frontend and is served via IBM GitHub Pa
 | `GET` | `/v1/research/:id` | Poll a job (`running`, `complete`, `failed`). Jobs are in memory and expire after 30 minutes. |
 | `POST` | `/v1/chat-bob` | Ask Blueprints on Bob. Body: `{ "query", "conversation_history"?, "table"?: {"columns": []}, "upload_id"? }`. Handles user-defined tables, multi-turn Q&A and architecture-diagram questions; every sentence is verified against the articles. With `upload_id` it answers only from that upload. |
 | `POST` | `/v1/chat-bob/upload` | Upload a PDF, DOCX, PPTX or image. Body: `{ "name", "data_base64" }` (max 8 MB). Returns `{ upload_id, ... }`. Documents are parsed in Node (Bob cannot read them); images are read by Bob vision. Uploads live in memory for 30 minutes. |
+| `GET` | `/v1/chat-bob/report/:id` | Poll a cross-story report job. Returns `{ id, status: running or complete or failed, result, error }`, or 404 when unknown or expired (30 minutes). |
 
 ### Ask Blueprints on Bob (`/v1/chat-bob`)
 
@@ -45,6 +46,11 @@ Measured Bob cost per call: text 0.011 to 0.023 Bobcoins, table 0.05 to 0.08, Q&
 
 
 
+#### Cross-story report mode
+
+A question that asks for analysis across all the stories (for example "what technical patterns emerge beyond accuracy") returns `202 { pending: true, id, status }` instead of an answer, because the report takes several Bob calls and the ingress allows 60 s. The page polls `GET /v1/chat-bob/report/:id` until `status` is `complete`; `result` then has the usual `{ answer, sources, answer_mode, story_count }`.
+
+The report is built in `lib/chat-report.js` in two layers. Counts, share of stories per theme, the figures tables and the verbatim quotes are computed in code from the article text and are never written by the model. The model only writes the "how" bullets, and each sentence is checked with `verifySentence`. Layout: short answer first, method and caveats, theme overview table, one section per theme with a figures table, under-represented themes, seller implications (labelled Inferred), verbatim quotes, sources. Stories missing from the verified set are disclosed, and legal-hold stories are excluded.
 `/debug-auth` returns 404 in all environments.
 
 ### Deep Research engine

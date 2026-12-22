@@ -1,14 +1,14 @@
-{
+﻿{
   "name": "btb-chat-api",
   "version": "1.0.0",
-  "description": "Beyond the Blueprints — Chat API proxy for IBM watsonx.ai",
+  "description": "Beyond the Blueprints â€” Chat API proxy for IBM watsonx.ai",
   "main": "server.js",
   "engines": {
     "node": "22.x"
   },
   "scripts": {
     "start": "node server.js",
-    "test": "node test/citations.test.js && node test/conversation.test.js && node test/proofclips.test.js && node test/enumeration.test.js && node test/statistics.test.js && node test/topics.test.js && node test/metrics.test.js && node test/quantity.test.js && node test/listing.test.js && node test/analyst-format.test.js && node test/analyst-deep.test.js && node test/analyst-plan.test.js && node test/analyst-evidence.test.js && node test/research.test.js && node test/bob-llm.test.js && node test/chat-bob.test.js && node test/upload.test.js",
+    "test": "node test/citations.test.js && node test/conversation.test.js && node test/proofclips.test.js && node test/enumeration.test.js && node test/statistics.test.js && node test/topics.test.js && node test/metrics.test.js && node test/quantity.test.js && node test/listing.test.js && node test/analyst-format.test.js && node test/analyst-deep.test.js && node test/analyst-plan.test.js && node test/analyst-evidence.test.js && node test/research.test.js && node test/bob-llm.test.js && node test/chat-bob.test.js && node test/chat-report.test.js && node test/upload.test.js",
     "build-corpus": "node build-corpus.js",
     "build-transcripts": "node build-transcripts.js",
     "embed-nulls": "node patch_embed_null_chunks.js"

@@ -313,9 +313,9 @@ test('unknown job id returns null and finished jobs expire', async () => {
 
 const REAL = path.join(__dirname, '..', 'research', 'research-data.json');
 if (fs.existsSync(REAL)) {
-  test('real data: 67 stories, no held term, roundups excluded from retrieval', () => {
+  test('real data: 68 stories, no held term, roundups excluded from retrieval', () => {
     const d = R.loadData(REAL);
-    assert.strictEqual(d.stories.length, 67);
+    assert.strictEqual(d.stories.length, 68);
     assert(!R.HOLD.test(JSON.stringify(d.stories)));
     assert(!R.HOLD.test(JSON.stringify(d.blocks)));
     const sids = R.retrieve(Q, d, 10).map(x => x.story.sid);
