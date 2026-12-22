@@ -88,6 +88,16 @@ test('"measured" without a measured claim is dropped', () => {
   const why = R.verifySentence({ text: 'Cedar measured a 40 percent fall.', pids: ['S03-P02'], quote: 'handling time fell by 40 percent' }, allowed, d);
   assert.strictEqual(why, 'measured_without_baseline');
 });
+test('plain Q&A: "measured" is allowed only when the cited paragraph says so', () => {
+  const d = data();
+  d.blocks['S03-P03'] = 'Cedar internal measurements show handling time fell by 40 percent.';
+  const ok = R.verifySentence({ text: 'Cedar internal measurements show a 40 percent fall, per the article.', pids: ['S03-P03'], quote: 'internal measurements show handling time fell by 40 percent' }, new Set(['S03-P03']), d);
+  assert.strictEqual(ok, null);
+  const said = R.verifySentence({ text: 'Cedar measured a 40 percent fall.', pids: ['S03-P03'], quote: 'internal measurements show handling time fell by 40 percent' }, new Set(['S03-P03']), d);
+  assert.strictEqual(said, null);
+  const bad = R.verifySentence({ text: 'Cedar measured a 40 percent fall.', pids: ['S03-P02'], quote: 'handling time fell by 40 percent' }, new Set(['S03-P02']), d);
+  assert.strictEqual(bad, 'measured_without_baseline');
+});
 test('quote over 30 words is dropped', () => {
   const d = data();
   const long = Array(31).fill('word').join(' ');
