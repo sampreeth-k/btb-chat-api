@@ -15276,5 +15276,197 @@
     "region": "AMER",
     "story_type": "customer story",
     "country": "United States"
+  },
+  {
+    "id": 75,
+    "publishedDate": "Dec 22, 2026",
+    "date": "2026-12-22",
+    "publishDate": "2026-12-22",
+    "title": "Fewer defects, faster delivery: How Infosys modernizes IBM Sterling with IBM Bob",
+    "company": "Infosys",
+    "industry": [
+      "IT Services",
+      "Retail",
+      "Technology"
+    ],
+    "primaryProduct": "IBM Bob",
+    "primaryIBMProduct": "IBM Bob",
+    "products": [
+      "IBM Bob",
+      "IBM Sterling Order Management System"
+    ],
+    "otherIBMProducts": [
+      "IBM Sterling Order Management System"
+    ],
+    "description": "Infosys, an IBM partner with over 30 years of Sterling software experience, combines IBM Bob with enterprise context, Model Context Protocol (MCP) servers and engineering guardrails to help developers extend the IBM Sterling Order Management System for retailers faster, reporting a 30%–40% improvement in development productivity from internal measurements and estimating roughly 60%–70% fewer defects and a 20%–30% improvement in overall delivery speed.",
+    "articleUrl": "https://www.ibm.com/new/product-blog/fewer-defects-faster-delivery-how-infosys-modernizes-ibm-sterling-with-ibm-bob",
+    "url": "https://www.ibm.com/new/product-blog/fewer-defects-faster-delivery-how-infosys-modernizes-ibm-sterling-with-ibm-bob",
+    "storyUrl": "https://www.ibm.com/new/product-blog/fewer-defects-faster-delivery-how-infosys-modernizes-ibm-sterling-with-ibm-bob",
+    "blogUrl": "https://www.ibm.com/new/product-blog/fewer-defects-faster-delivery-how-infosys-modernizes-ibm-sterling-with-ibm-bob",
+    "videoUrl": null,
+    "hasVideo": false,
+    "heroImage": "https://assets.ibm.com/is/image/ibm/large-retail-client-header:5x2?dpr=on%2C1&wid=1536&hei=614",
+    "architectureImage": "https://assets.ibm.com/adobe/assets/urn:aaid:aem:a1f716c8-c254-4e53-b714-2023d0a33cbf/as/infosysbobdiagram.png?fmt=png-alpha&smartcrop[base]=16x9&dpr=on%2C1&width=1536&height=864",
+    "tags": [
+      "IBM Bob",
+      "IBM Sterling",
+      "IBM Sterling Order Management System",
+      "Sterling OMS",
+      "Infosys",
+      "IBM partner",
+      "retail",
+      "order management",
+      "order fulfillment",
+      "curbside pickup",
+      "AI development assistant",
+      "AI coding assistant",
+      "developer productivity",
+      "defect reduction",
+      "delivery speed",
+      "Model Context Protocol",
+      "MCP servers",
+      "guardrails",
+      "engineering standards",
+      "Bob skills",
+      "user exits",
+      "extension points",
+      "Java interfaces",
+      "Sterling data model",
+      "Sterling APIs",
+      "Confluence",
+      "SharePoint",
+      "architect approval",
+      "code review",
+      "code quality",
+      "upgrade compatibility",
+      "built-in capabilities",
+      "inventory microservices",
+      "supply chain",
+      "total cost of ownership",
+      "Sankarasubbu Arunachalam",
+      "Celine Valentine"
+    ],
+    "summary": {
+      "headline": "Infosys combines IBM Bob with enterprise context and Sterling engineering standards, reporting a 30%–40% development productivity gain from internal measurements and estimating roughly 60%–70% fewer defects",
+      "match": {
+        "customer": "Infosys",
+        "partner": "IBM partner",
+        "industry": "IT Services",
+        "region": "Multi-region"
+      },
+      "challenge": "Retailers need new ordering and fulfillment capabilities quickly, but extending the existing IBM Sterling Order Management System (OMS) platform takes time and effort because developers must understand existing customizations, built-in capabilities and supported extension points, and changes made without that context can create rework and complicate future upgrades. Within Infosys’s supply chain practice, complex Sterling implementation decisions often depend on senior architects and engineers, so the challenge is making that expertise available to developers throughout their daily work. At the onset of the pandemic, Infosys faced deadlines of just four weeks to introduce curbside pickup.",
+      "solution": [
+        "Infosys chose IBM Bob, an AI development assistant, for its understanding of the Sterling data model, APIs and extension mechanisms; other coding assistants the team evaluated could help write Java, but their guidance on the specific behavior of Sterling was sometimes vague or inconsistent",
+        "Infosys gives Bob engineering rules, or guardrails, that direct it to reuse a built-in Sterling capability when it meets the business requirement, add custom logic through supported extension points such as user exits, and meet the project’s performance requirements",
+        "Model Context Protocol (MCP) servers expose Infosys’s knowledge base and guardrails so Bob can draw on enterprise context (documents in Confluence and SharePoint, Infosys practices and existing Sterling code) alongside its Sterling knowledge, and teams can share the skills provided by Bob and guardrails",
+        "Through MCP servers Bob can query the connected Sterling OMS platform and inventory services and use their responses, such as an order status response, as context for development tasks",
+        "Architects approve the initial design or implementation plan before development starts, engineers use Bob to generate code or review changes they wrote themselves, and the next stage checks code quality against engineering rules and guardrails, which keeps architectural decisions with people"
+      ],
+      "key_outcomes": [
+        "Infosys internal measurements show a 30%–40% improvement in development productivity",
+        "Estimates also indicate roughly 60%–70% fewer defects and a 20%–30% improvement in overall delivery speed; the blog says productivity measures development work while the delivery estimate covers the broader customer timeline",
+        "Applying common standards gives engineers a more predictable basis for reviewing and maintaining changes across a team, and reducing repetitive coding frees senior specialists to resolve design questions",
+        "For retailers, the gains can shorten the wait for new ordering and fulfillment capabilities, fewer defects can reduce rework before release and restrained customization can reduce the effort of future upgrades, which together can lower total cost of ownership",
+        "Infosys plans to extend adoption across a supply chain architecture group of over 1,000 people, with training from IBM on Bob and Infosys teaching the Sterling approach it has built"
+      ],
+      "business_impact": "The blog reports a 30%–40% improvement in development productivity from Infosys internal measurements, and says estimates indicate roughly 60%–70% fewer defects and a 20%–30% improvement in overall delivery speed; it describes these as different outcomes, with productivity measuring development work and the delivery estimate covering the broader customer timeline. The blog states the other benefits as possibilities: the gains can shorten the wait for new ordering and fulfillment capabilities, fewer defects can reduce rework before release, restrained customization can reduce the effort of future upgrades, and together those effects can lower total cost of ownership. The sequence keeps architectural decisions with people while making the same standards available throughout development, and Infosys plans to extend adoption across a supply chain architecture group of over 1,000 people."
+    },
+    "themes": [
+      "AI-Assisted Development with Engineering Guardrails",
+      "Architect-Approved AI Code Generation",
+      "MCP-Connected Enterprise Context",
+      "Retail Order Management Modernization",
+      "Partner-Led Adoption at Scale"
+    ],
+    "personas": [
+      "Chief Technology Officer",
+      "VP of Engineering",
+      "Enterprise Architect",
+      "Head of Developer Productivity",
+      "Retail IT Leader",
+      "IBM Business Partner"
+    ],
+    "businessFunctions": [
+      "Software Engineering",
+      "Architecture",
+      "Supply Chain",
+      "Order Management",
+      "IT Delivery"
+    ],
+    "outcomes": [
+      "Infosys internal measurements show a 30%–40% improvement in development productivity",
+      "Estimates indicate roughly 60%–70% fewer defects (estimate, not a measured result)",
+      "Estimates indicate a 20%–30% improvement in overall delivery speed (estimate, not a measured result)",
+      "Architects approve the design before development starts, keeping architectural decisions with people",
+      "Plans to extend adoption across a supply chain architecture group of over 1,000 people"
+    ],
+    "useCases": [
+      "Extending IBM Sterling Order Management System with supported extension points such as user exits",
+      "Generating and reviewing Sterling code against engineering guardrails",
+      "Distributing senior engineers’ review criteria to junior developers through Bob skills and guardrails",
+      "Investigating code behavior with order status and inventory responses queried through MCP servers",
+      "Architect approval of design before AI-assisted development starts"
+    ],
+    "technologies": [
+      "IBM Bob",
+      "IBM Sterling Order Management System",
+      "Model Context Protocol (MCP)",
+      "Knowledge MCP servers",
+      "Product MCP servers",
+      "Bob skills",
+      "guardrails",
+      "user exits",
+      "Java interfaces",
+      "Confluence",
+      "SharePoint",
+      "inventory microservices"
+    ],
+    "proofPoints": [
+      "Infosys internal measurements show a 30%–40% improvement in development productivity",
+      "Estimates indicate roughly 60%–70% fewer defects and a 20%–30% improvement in overall delivery speed (estimates)",
+      "Infosys brings over 30 years of Sterling software experience",
+      "Infosys faced deadlines of just four weeks to introduce curbside pickup at the onset of the pandemic",
+      "Adoption planned across a supply chain architecture group of over 1,000 people"
+    ],
+    "searchAliases": [
+      "Infosys",
+      "Infosys Sterling",
+      "Infosys Bob",
+      "Sterling OMS",
+      "IBM Sterling",
+      "Sterling Order Management",
+      "Sterling Order Management System",
+      "Sankarasubbu Arunachalam",
+      "Celine Valentine",
+      "user exits",
+      "Sterling extension points",
+      "curbside pickup"
+    ],
+    "salesMotions": [
+      "IBM Bob for AI-assisted software engineering with guardrails",
+      "IBM Bob with MCP-connected enterprise context",
+      "IBM Sterling Order Management modernization with IBM Bob",
+      "IBM partner-led adoption of IBM Bob"
+    ],
+    "industryTags": [
+      "IT Services",
+      "Retail",
+      "Technology",
+      "Supply Chain"
+    ],
+    "precisionSearchTerms": "Infosys IBM partner IBM Bob IBM Sterling Order Management System Sterling OMS 30 years Sterling software experience supply chain practice senior architects retailers ordering fulfillment curbside pickup four weeks pandemic user exits Java interfaces extension points built-in capabilities guardrails engineering rules engineering standards performance constraints Model Context Protocol MCP servers knowledge base Bob skills Confluence SharePoint existing Sterling code code context order status inventory services architect approval develop and review evaluate code quality Sterling implementation code 30%–40% development productivity internal measurements 60%–70% fewer defects 20%–30% delivery speed estimates total cost of ownership supply chain architecture group over 1,000 people training Sankarasubbu Arunachalam Celine Valentine",
+    "searchIntents": [
+      "IBM Bob",
+      "Developer Productivity",
+      "Application Modernization",
+      "Code Modernization"
+    ],
+    "executiveSummary": "Infosys, an IBM partner with over 30 years of Sterling software experience, uses IBM Bob with enterprise context, MCP servers and engineering guardrails to help developers extend the IBM Sterling Order Management System for retailers faster, with architects approving designs before development starts; Infosys internal measurements show a 30%–40% development productivity improvement, while 60%–70% fewer defects and a 20%–30% delivery speed improvement are estimates.",
+    "businessChallenge": "Extending IBM Sterling Order Management System takes time and effort because developers must understand existing customizations, built-in capabilities and supported extension points, and Infosys needs senior architects’ Sterling expertise available to developers throughout their daily work.",
+    "businessOutcome": "Infosys internal measurements show a 30%–40% improvement in development productivity; estimates indicate roughly 60%–70% fewer defects and a 20%–30% improvement in overall delivery speed; adoption is planned across a supply chain architecture group of over 1,000 people.",
+    "searchText": "Infosys IBM partner IBM Bob IBM Sterling Order Management System Sterling OMS retail order fulfillment curbside pickup user exits extension points guardrails Model Context Protocol MCP servers Confluence SharePoint architect approval code review developer productivity 30%–40% internal measurements 60%–70% fewer defects 20%–30% delivery speed estimates supply chain architecture group 1,000 people",
+    "region": "Multi-region",
+    "story_type": "customer story",
+    "country": "Multi-region"
   }
 ]

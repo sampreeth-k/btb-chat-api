@@ -8734,6 +8734,228 @@
     "Crop-specific thresholds and approval policies still need implementation.",
     "No time, cost or recordkeeping savings are quantified for growers."
    ]
+  },
+  {
+   "sid": "S68",
+   "storyId": 75,
+   "company": "Infosys",
+   "title": "Fewer defects, faster delivery: How Infosys modernizes IBM Sterling with IBM Bob",
+   "url": "https://www.ibm.com/new/product-blog/fewer-defects-faster-delivery-how-infosys-modernizes-ibm-sterling-with-ibm-bob",
+   "date": "22 December 2026",
+   "roundup": false,
+   "nonAI": false,
+   "products": [
+    "IBM Bob",
+    "IBM Sterling Order Management System"
+   ],
+   "problem": "Extending IBM Sterling Order Management System takes time and effort because developers must understand existing customizations, built-in capabilities and supported extension points; changes made without that context can create rework and complicate future upgrades, and Sterling expertise sits with senior architects and engineers.",
+   "solution": "Infosys uses IBM Bob, with engineering guardrails and MCP servers that expose its knowledge base and Sterling product data, so developers generate and review Sterling code against built-in capabilities and supported extension points, with architects approving the design before development starts.",
+   "findings": [
+    {
+     "cat": "human_control",
+     "pid": "S68-P14",
+     "quote": "architects approve the initial design or implementation plan before development starts",
+     "note": "Architects approve the design or plan before development starts."
+    },
+    {
+     "cat": "human_control",
+     "pid": "S68-P14",
+     "quote": "This sequence keeps architectural decisions with people",
+     "note": "Architectural decisions stay with people."
+    },
+    {
+     "cat": "deterministic_guardrail",
+     "pid": "S68-P07",
+     "quote": "Infosys gives Bob engineering rules, or guardrails, for generating and reviewing Sterling code.",
+     "note": "Engineering rules or guardrails govern both generating and reviewing Sterling code."
+    },
+    {
+     "cat": "deterministic_guardrail",
+     "pid": "S68-P07",
+     "quote": "reuse a built-in Sterling capability when it meets the business requirement",
+     "note": "Bob is directed to reuse a built-in Sterling capability when it meets the requirement."
+    },
+    {
+     "cat": "deterministic_guardrail",
+     "pid": "S68-P12",
+     "quote": "a project rule can direct Bob to check for an existing Sterling capability before proposing an extension",
+     "note": "A project rule makes Bob check for an existing capability before proposing an extension."
+    },
+    {
+     "cat": "deterministic_guardrail",
+     "pid": "S68-P14",
+     "quote": "The next stage checks code quality against engineering rules and guardrails",
+     "note": "Code quality is checked against engineering rules and guardrails after generation or review."
+    },
+    {
+     "cat": "governance_audit",
+     "pid": "S68-P12",
+     "quote": "These instructions make the review criteria of senior engineers available to junior developers.",
+     "note": "Senior engineers’ review criteria are encoded as instructions available to junior developers."
+    },
+    {
+     "cat": "governance_audit",
+     "pid": "S68-P11",
+     "quote": "keep project-specific requirements explicit",
+     "note": "Skills and guardrails keep project-specific requirements explicit."
+    },
+    {
+     "cat": "architecture",
+     "pid": "S68-P08",
+     "quote": "enterprise context on the left, Bob development workspace in the center, product assets along the bottom and engineering workflow on the right",
+     "note": "Four connected parts: enterprise context, Bob workspace, product assets and engineering workflow."
+    },
+    {
+     "cat": "architecture",
+     "pid": "S68-P10",
+     "quote": "Model Context Protocol (MCP) servers that expose Infosys’s knowledge base and guardrails enable Bob to draw on enterprise context",
+     "note": "MCP servers expose the knowledge base and guardrails to Bob."
+    },
+    {
+     "cat": "architecture",
+     "pid": "S68-P13",
+     "quote": "Bob can query the connected Sterling OMS platform and inventory services",
+     "note": "Bob queries the connected Sterling OMS platform and inventory services through MCP servers."
+    },
+    {
+     "cat": "data_context",
+     "pid": "S68-P09",
+     "quote": "Existing Sterling code follows a separate code-context path into Bob.",
+     "note": "Existing Sterling code reaches Bob through its own code-context path."
+    },
+    {
+     "cat": "data_context",
+     "pid": "S68-P09",
+     "quote": "including customer-specific extensions that product documentation alone wouldn’t describe",
+     "note": "Existing code supplies customer-specific extensions that product documentation does not describe."
+    },
+    {
+     "cat": "data_context",
+     "pid": "S68-P13",
+     "quote": "an order status response can help a developer investigate the behavior of related code",
+     "note": "Order status responses give Bob context for investigating code behavior."
+    },
+    {
+     "cat": "model_choice",
+     "pid": "S68-P03",
+     "quote": "Other coding assistants the team evaluated could help write Java, but their guidance on the specific behavior of Sterling was sometimes vague or inconsistent.",
+     "note": "Other evaluated coding assistants gave vague or inconsistent Sterling guidance; the blog names none of them and gives no comparison data."
+    },
+    {
+     "cat": "model_choice",
+     "pid": "S68-P03",
+     "quote": "for its understanding of the Sterling data model, APIs and extension mechanisms",
+     "note": "Infosys chose Bob for its Sterling knowledge."
+    },
+    {
+     "cat": "phased_adoption",
+     "pid": "S68-P18",
+     "quote": "Infosys plans to extend adoption across a supply chain architecture group of over 1,000 people.",
+     "note": "Wider adoption across a 1,000-plus person group is planned."
+    },
+    {
+     "cat": "phased_adoption",
+     "pid": "S68-P18",
+     "quote": "Training with IBM introduces the capabilities of Bob, while Infosys teaches engineers the specific Sterling approach it has built.",
+     "note": "IBM trains on Bob and Infosys teaches its Sterling approach."
+    },
+    {
+     "cat": "reuse_cost",
+     "pid": "S68-P11",
+     "quote": "Teams adopting this pattern can share the skills provided by Bob and guardrails to express coding conventions and project constraints.",
+     "note": "Bob skills and guardrails can be shared across teams."
+    },
+    {
+     "cat": "reuse_cost",
+     "pid": "S68-P17",
+     "quote": "Together, those effects can lower total cost of ownership.",
+     "note": "Lower total cost of ownership is stated as a possibility, not a measured result."
+    },
+    {
+     "cat": "reuse_cost",
+     "pid": "S68-P19",
+     "quote": "The approach scales by carrying product knowledge and development practices into each implementation, then adding the customer’s documents and code.",
+     "note": "The approach reuses product knowledge and practices, adding each customer’s documents and code."
+    },
+    {
+     "cat": "limitation",
+     "pid": "S68-P15",
+     "quote": "Those figures describe different outcomes: productivity measures development work, while the delivery estimate covers the broader customer timeline.",
+     "note": "Productivity and delivery speed measure different things."
+    },
+    {
+     "cat": "limitation",
+     "pid": "S68-P17",
+     "quote": "Fewer defects can reduce rework before release, while restrained customization can reduce the effort of future upgrades.",
+     "note": "Rework and upgrade-effort benefits are stated as possibilities."
+    }
+   ],
+   "claims": [
+    {
+     "pid": "S68-P15",
+     "quote": "Infosys internal measurements show a 30%–40% improvement in development productivity.",
+     "metric": "development productivity improvement",
+     "claim_type": "measured",
+     "baseline_stated": false,
+     "note": "Described as Infosys internal measurements; the blog states no method, sample or baseline, and the headline says up to 40%."
+    },
+    {
+     "pid": "S68-P15",
+     "quote": "roughly 60%–70% fewer defects",
+     "metric": "defect reduction",
+     "claim_type": "projected",
+     "baseline_stated": false,
+     "note": "Described as an estimate (“Estimates also indicate”), not a measurement; no baseline or method stated."
+    },
+    {
+     "pid": "S68-P15",
+     "quote": "a 20%–30% improvement in overall delivery speed",
+     "metric": "overall delivery speed improvement",
+     "claim_type": "projected",
+     "baseline_stated": false,
+     "note": "Described as an estimate covering the broader customer timeline, not a measurement."
+    },
+    {
+     "pid": "S68-P00",
+     "quote": "improve development productivity by up to 40%",
+     "metric": "development productivity improvement (headline)",
+     "claim_type": "asserted",
+     "baseline_stated": false,
+     "note": "Headline gives the top of the 30%–40% range for development productivity only."
+    },
+    {
+     "pid": "S68-P02",
+     "quote": "brings over 30 years of Sterling™ software experience",
+     "metric": "Infosys Sterling software experience",
+     "claim_type": "scale",
+     "baseline_stated": false,
+     "note": "Describes partner experience, not a result."
+    },
+    {
+     "pid": "S68-P05",
+     "quote": "deadlines of just four weeks to introduce curbside pickup",
+     "metric": "pandemic curbside pickup deadline",
+     "claim_type": "scale",
+     "baseline_stated": false,
+     "note": "Background deadline, not an outcome."
+    },
+    {
+     "pid": "S68-P18",
+     "quote": "Infosys plans to extend adoption across a supply chain architecture group of over 1,000 people.",
+     "metric": "planned adoption group size",
+     "claim_type": "projected",
+     "baseline_stated": false,
+     "note": "Planned extension, not reported adoption."
+    }
+   ],
+   "unsupported": [
+    "The 30%–40% productivity figure comes from Infosys internal measurements with no stated method, sample size or baseline.",
+    "The roughly 60%–70% fewer defects and 20%–30% delivery speed improvement are estimates, not measured results.",
+    "The blog names no retailer, project or count of Sterling implementations using Bob.",
+    "Lower total cost of ownership, less rework and easier upgrades are stated as things the gains can produce, not quantified.",
+    "Adoption across the supply chain architecture group of over 1,000 people is planned, not reported as complete.",
+    "The other coding assistants evaluated are not named and no comparison data is given."
+   ]
   }
  ],
  "blocks": {
@@ -11494,6 +11716,26 @@
   "S67-P17": "Avid Solutions reported 94% predictive confidence for harvest timing at Helilopter Enterprises, highlighting the potential of VerdantaIQ’s agricultural intelligence capabilities to support more informed harvest planning. IBM watsonx Orchestrate coordinates the broader decision workflow, while IBM Maximo tracks the resulting operational activities.",
   "S67-P18": "The intended operational benefit extends beyond a better prediction. Evidence-linked explanations help growers assess recommendations, while inspections and work orders preserve responsibility and completion status. Subsequent readings and field observations can show whether an intervention helped, giving Avid a basis for refining thresholds and models. Helilopter’s waste and yield targets provide outcomes to test as the rollout advances, rather than substitutes for measured results.",
   "S67-P19": "The architecture gives Avid a repeatable sequence for more crops and growing zones: collect evidence, apply crop-specific analysis, review the recommendation and track-approved work. New crop requirements still need suitable data, thresholds and validation, but the common field record and Maximo integration provide a foundation for expansion.",
-  "S67-P20": "IBM’s contribution is the connection between coordinated AI analysis and accountable execution. Orchestrate manages the decision sequence, watsonx.ai supports analysis and explanations and Maximo records the work. For Helilopter, that design aims to make conservation requirements easier to carry out each day. Its value will depend on helping growers spend less time assembling evidence and documenting actions, while delivering more usable produce with fewer wasted resources."
+  "S67-P20": "IBM’s contribution is the connection between coordinated AI analysis and accountable execution. Orchestrate manages the decision sequence, watsonx.ai supports analysis and explanations and Maximo records the work. For Helilopter, that design aims to make conservation requirements easier to carry out each day. Its value will depend on helping growers spend less time assembling evidence and documenting actions, while delivering more usable produce with fewer wasted resources.",
+  "S68-P00": "Infosys combines the IBM Bob™ platform with enterprise context and IBM Sterling® software engineering standards to improve development productivity by up to 40% to help retailers bring new capabilities to market faster.",
+  "S68-P01": "Retailers need new ordering and fulfillment capabilities quickly. But extending the existing IBM Sterling Order Management System (OMS) platform takes time and effort; it requires developers to understand existing customizations, built-in capabilities and supported extension points. Changes made without that context can create rework and complicate future upgrades.",
+  "S68-P02": "IBM partner Infosys brings over 30 years of Sterling™ software experience to this challenge. Within Infosys’s supply chain practice, complex Sterling implementation decisions often depend on senior architects and engineers. The challenge is making that expertise available to developers throughout their daily work.",
+  "S68-P03": "Infosys chose IBM Bob, an AI development assistant, for its understanding of the Sterling data model, APIs and extension mechanisms. Other coding assistants the team evaluated could help write Java, but their guidance on the specific behavior of Sterling was sometimes vague or inconsistent. Bob™ gives developers a stronger starting point, which Infosys builds on with business documents, existing code and engineering standards.",
+  "S68-P04": "This post examines how Infosys connects that context to Bob, retains architectural oversight and translates more consistent development into faster delivery.",
+  "S68-P05": "The pressure comes from the changing needs of retailers. At the onset of the pandemic, Infosys faced deadlines of just four weeks to introduce curbside pickup. That experience illustrated why time to market matters in retail and highlights the urgency behind the current modernization work. Shoppers need new ways to receive orders when circumstances change, while retailers need to introduce those services without destabilizing existing operations.",
+  "S68-P06": "Wherever possible, Infosys prioritizes the built-in capabilities of Sterling and uses supported extension points when customization is necessary. This process keeps their architectures as simple as possible. For example, Sterling provides defined extension points, including Java interfaces, called “user exits,” for adding custom business logic. Choosing the appropriate extension and understanding its constraints is essential to producing code that fits the implementation.",
+  "S68-P07": "Infosys gives Bob engineering rules, or guardrails, for generating and reviewing Sterling code. These rules direct Bob to reuse a built-in Sterling capability when it meets the business requirement, add custom logic through supported extension points, such as user exits, and meet the project’s performance requirements. Applying this guidance helps developers preserve existing behavior and avoid customizations that could complicate future Sterling upgrades.",
+  "S68-P08": "The following architecture diagram shows four connected parts: enterprise context on the left, Bob development workspace in the center, product assets along the bottom and engineering workflow on the right. Together, they support the creation and review of Sterling implementation code.",
+  "S68-P09": "Documents, including those in Confluence and SharePoint, describe the customer’s requirements and existing implementation. Infosys adds its own practices, including performance constraints and a preference for built-in capabilities. Existing Sterling code follows a separate code-context path into Bob. This method gives the assistant both the intended behavior and the implementation that a proposed change must fit, including customer-specific extensions that product documentation alone wouldn’t describe.",
+  "S68-P10": "Model Context Protocol (MCP) servers that expose Infosys’s knowledge base and guardrails enable Bob to draw on enterprise context alongside Sterling knowledge, including the data model, APIs and supported extension points.",
+  "S68-P11": "Teams adopting this pattern can share the skills provided by Bob and guardrails to express coding conventions and project constraints. Those mechanisms provide a way to distribute engineering guidance alongside the development setup and keep project-specific requirements explicit.",
+  "S68-P12": "For example, a project rule can direct Bob to check for an existing Sterling capability before proposing an extension. Another can require a change to follow documented performance constraints. These instructions make the review criteria of senior engineers available to junior developers.",
+  "S68-P13": "Through the MCP servers in this architecture, Bob can query the connected Sterling OMS platform and inventory services and use their responses as context for development tasks. For example, an order status response can help a developer investigate the behavior of related code.",
+  "S68-P14": "On the right side of the diagram, architects approve the initial design or implementation plan before development starts. Engineers then use Bob to generate code or review changes they wrote themselves. The next stage checks code quality against engineering rules and guardrails, producing Sterling implementation code shaped by performance requirements and upgrade goals. This sequence keeps architectural decisions with people while making the same standards available throughout development.",
+  "S68-P15": "Infosys internal measurements show a 30%–40% improvement in development productivity. Estimates also indicate roughly 60%–70% fewer defects and a 20%–30% improvement in overall delivery speed. Those figures describe different outcomes: productivity measures development work, while the delivery estimate covers the broader customer timeline.",
+  "S68-P16": "Code consistency adds another benefit. Applying common standards gives engineers a more predictable basis for reviewing and maintaining changes across a team. Reducing repetitive coding also frees senior specialists to resolve design questions.",
+  "S68-P17": "For retailers, these gains can shorten the wait for new ordering and fulfillment capabilities. Fewer defects can reduce rework before release, while restrained customization can reduce the effort of future upgrades. Together, those effects can lower total cost of ownership.",
+  "S68-P18": "Infosys plans to extend adoption across a supply chain architecture group of over 1,000 people. Training with IBM introduces the capabilities of Bob, while Infosys teaches engineers the specific Sterling approach it has built. Reusable context, shared engineering standards and those training practices provide a practical path to broader adoption.",
+  "S68-P19": "The approach scales by carrying product knowledge and development practices into each implementation, then adding the customer’s documents and code. With the built-in capabilities of Sterling as the starting point and Bob assisting development and review, Infosys can modernize existing systems with less repetitive effort and more consistent changes. Retailers can introduce new pickup and delivery options sooner, giving shoppers more ways to receive orders while keeping the supporting systems easier to maintain."
  }
 }

@@ -77,12 +77,12 @@ test('listing answer cites every story once and resolves to sources', () => {
   for (let i = 1; i <= m.stories.length; i++) assert(res.answer.includes(`[S${i}]`), 'missing S' + i);
 });
 
-test('count question answers 71 stories: 66 customer + 5 rollups', () => {
+test('count question answers 72 stories: 67 customer + 5 rollups', () => {
   const c = detectCountQuery('How many customer stories do you have in total?', STORIES);
-  assert.strictEqual(c.total, 71);
-  assert.strictEqual(c.customerStories, 66);
+  assert.strictEqual(c.total, 72);
+  assert.strictEqual(c.customerStories, 67);
   assert.strictEqual(c.rollups, 5);
-  assert(/71/.test(formatCountAnswer(c)));
+  assert(/72/.test(formatCountAnswer(c)));
 });
 
 test('count detection ignores filtered and unrelated questions', () => {

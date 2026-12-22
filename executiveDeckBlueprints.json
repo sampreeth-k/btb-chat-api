@@ -5601,5 +5601,99 @@
       ],
       "callToAction": "Read the full story at ibm.com"
     }
+  },
+  "75": {
+    "storyId": 75,
+    "style": "premium",
+    "customer": "Infosys",
+    "headline": "Infosys combines IBM Bob with enterprise context and Sterling engineering standards, reporting a 30%–40% development productivity gain from internal measurements and estimating roughly 60%–70% fewer defects",
+    "subheadline": "Enterprise context, MCP-connected guardrails and architect approval put senior Sterling expertise in every developer’s workflow",
+    "heroStatement": "Senior Sterling expertise, in every developer’s workflow.",
+    "storyTheme": "The sequence keeps architectural decisions with people while making the same standards available throughout development.",
+    "challengeTitle": "Customer Challenge",
+    "challenge": "Retailers need new ordering and fulfillment capabilities quickly, but extending IBM Sterling Order Management System takes time and effort: developers must understand existing customizations, built-in capabilities and supported extension points, and changes made without that context can create rework and complicate future upgrades.",
+    "challengeNarrative": "Complex Sterling decisions often depend on senior architects and engineers.",
+    "solutionTitle": "How IBM Helped",
+    "solution": "Infosys chose IBM Bob for its understanding of the Sterling data model, APIs and extension mechanisms, gave it engineering guardrails, and connected enterprise context and Sterling product data through MCP servers, with architects approving the design before development starts and code quality checked against engineering rules.",
+    "solutionNarrative": "Connect context to Bob, set guardrails, approve the design, then evaluate the code.",
+    "metrics": [
+      {
+        "value": "30%–40%",
+        "label": "Improvement in development productivity, per Infosys internal measurements"
+      },
+      {
+        "value": "60%–70%",
+        "label": "Fewer defects (roughly; an estimate, not a measured result)"
+      },
+      {
+        "value": "20%–30%",
+        "label": "Improvement in overall delivery speed (an estimate covering the broader customer timeline)"
+      },
+      {
+        "value": "1,000+",
+        "label": "People in the supply chain architecture group where Infosys plans to extend adoption"
+      }
+    ],
+    "outcomes": [
+      "Infosys internal measurements show a 30%–40% improvement in development productivity",
+      "Estimates indicate roughly 60%–70% fewer defects (estimate, not a measured result)",
+      "Estimates indicate a 20%–30% improvement in overall delivery speed (estimate, not a measured result)",
+      "Architects approve the design before development starts, keeping architectural decisions with people",
+      "Plans to extend adoption across a supply chain architecture group of over 1,000 people"
+    ],
+    "impact": [
+      "Applying common standards gives engineers a more predictable basis for reviewing and maintaining changes across a team, and reducing repetitive coding frees senior specialists to resolve design questions.",
+      "For retailers, the gains can shorten the wait for new ordering and fulfillment capabilities, and fewer defects and restrained customization can reduce rework and the effort of future upgrades.",
+      "Together those effects can lower total cost of ownership, although the blog states this as a possibility and the 60%–70% and 20%–30% figures as estimates."
+    ],
+    "impactCards": [
+      {
+        "title": "Guardrails before code",
+        "body": "Engineering rules direct Bob to reuse a built-in Sterling capability when it meets the requirement, add custom logic through supported extension points such as user exits, and meet performance requirements."
+      },
+      {
+        "title": "Architects stay in control",
+        "body": "Architects approve the initial design or implementation plan before development starts, and generated code is checked against engineering rules and guardrails."
+      },
+      {
+        "title": "Measured vs estimated",
+        "body": "The 30%–40% development productivity gain comes from Infosys internal measurements; the roughly 60%–70% fewer defects and 20%–30% faster overall delivery are estimates."
+      },
+      {
+        "title": "Scaling to 1,000+",
+        "body": "Infosys plans to extend adoption across a supply chain architecture group of over 1,000 people, with IBM training on Bob and Infosys teaching its Sterling approach."
+      }
+    ],
+    "products": [
+      "IBM Bob",
+      "IBM Sterling Order Management System"
+    ],
+    "industry": "IT Services",
+    "region": "Multi-region",
+    "publishedDate": "Dec 22, 2026",
+    "articleUrl": "https://www.ibm.com/new/product-blog/fewer-defects-faster-delivery-how-infosys-modernizes-ibm-sterling-with-ibm-bob",
+    "accentColor": "0043CE",
+    "heroImage": "https://assets.ibm.com/is/image/ibm/large-retail-client-header:5x2?dpr=on%2C1&wid=1536&hei=614",
+    "architectureImage": "https://assets.ibm.com/adobe/assets/urn:aaid:aem:a1f716c8-c254-4e53-b714-2023d0a33cbf/as/infosysbobdiagram.png?fmt=png-alpha&smartcrop[base]=16x9&dpr=on%2C1&width=1536&height=864",
+    "architectureImageAspectRatio": "1536x864",
+    "architectureImageSourceUrl": "https://assets.ibm.com/adobe/assets/urn:aaid:aem:a1f716c8-c254-4e53-b714-2023d0a33cbf/as/infosysbobdiagram.png?fmt=png-alpha&smartcrop[base]=16x9&dpr=on%2C1&width=1536&height=864",
+    "architectureCaption": "Infosys architecture for Sterling development assisted by IBM Bob, a logical development architecture in which enterprise context and Model Context Protocol (MCP) access guide Sterling code generation and review. Part 1, enterprise context: enterprise documents (Confluence and SharePoint, business and solution documents), Infosys practices (performance constraints, upgrade-compatible extensions, built-in capabilities first) and existing Sterling code (current implementations and extension code). Part 2, the IBM Bob development workspace: Knowledge MCP servers expose documents, expertise and guardrails and pass context to IBM Bob, the AI development assistant, which holds built-in Sterling knowledge (data model and APIs, built-in capabilities, supported extension points) and generates and reviews code (generate Sterling code, review engineer-written code, apply Infosys standards); Product MCP servers expose order status and inventory lookups and exchange queries with Bob; existing Sterling code reaches Bob as code context. Part 3, the engineering workflow: architect approval before development starts, then an approved plan goes to develop and review, where engineers use Bob to generate code and review engineer-written changes, then code quality is evaluated against engineering rules and guardrails, producing Sterling implementation code shaped by product capabilities, performance constraints and upgrade goals. Part 4, connected product assets: a Sterling OMS instance (order management system, retrieve order status) and inventory microservices (check inventory), reached through queries and responses.",
+    "capabilityCallouts": [
+      "Guardrails for Sterling code",
+      "MCP-connected enterprise context",
+      "Architect approval before development",
+      "Code checked against engineering rules"
+    ],
+    "quickShare": {
+      "headline": "Infosys combines IBM Bob with enterprise context and Sterling engineering standards, reporting a 30%–40% development productivity gain from internal measurements and estimating roughly 60%–70% fewer defects",
+      "bullets": [
+        "Extending IBM Sterling Order Management System takes time and effort because developers must understand existing customizations, built-in capabilities and supported extension points, and changes made without that context can create rework and complicate future upgrades.",
+        "Infosys, an IBM partner with over 30 years of Sterling software experience, chose IBM Bob for its understanding of the Sterling data model, APIs and extension mechanisms and gave it engineering guardrails: reuse built-in capabilities, use supported extension points such as user exits and meet performance requirements.",
+        "MCP servers expose Infosys’s knowledge base and guardrails, and let Bob query the connected Sterling OMS platform and inventory services; architects approve the design before development starts and code quality is checked against engineering rules.",
+        "Infosys internal measurements show a 30%–40% improvement in development productivity; estimates indicate roughly 60%–70% fewer defects and a 20%–30% improvement in overall delivery speed.",
+        "Infosys plans to extend adoption across a supply chain architecture group of over 1,000 people; benefits such as lower total cost of ownership are stated as things the gains can produce, not measured results."
+      ],
+      "callToAction": "Read the full story at ibm.com"
+    }
   }
 }

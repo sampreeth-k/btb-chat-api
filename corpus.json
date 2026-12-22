@@ -377451,5 +377451,110 @@
     "chunkIndex": 6,
     "text": "Helilopter Enterprises architecture diagram (image description). The diagram is titled \"Helilopter Enterprises: Technical architecture\" with the subtitle From field data to orchestrated action with VerdantaIQ, IBM watsonx Orchestrate and IBM Maximo, and identifies Ileria Farms, a USDA-registered urban farm in Capitol Heights, MD, guided by the USDA NRCS Soil Health Management Plan. Six columns run left to right. Field data sources: drones (imagery), field sensors (soil, temperature, pH), weather data and farm infrastructure (raised beds, high tunnel, rainwater capture). VerdantaIQ (Avid), field intelligence and analytics: ingests field data, analyzes crop conditions and maintains the Soil Health Management Plan record (HydroVzn, AgriCore). IBM watsonx Orchestrate coordinates agents and decisions, with AI agents in a phased rollout: field-quality, crop-vision, irrigation, yield, Maximo action and explanation. IBM watsonx.ai provides AI models for analysis and recommendations: IBM Granite foundation models and predictive models for harvest and irrigation forecasts. IBM Maximo Application Suite 9.2 handles operational execution and asset management through Monitor (field and equipment data), Health (condition and risk) and Manage (inspections and work orders). The last column lists planned business outcomes: more efficient operations, better resource management, healthier crops and higher yields, and NRCS compliance (ten practices). An event flow from field event to Maximo write-back has seven steps: field event (soil test, inspection, sensor, milestone), ingest and enrich in VerdantaIQ, orchestrate workflow, analyze and recommend with watsonx.ai, review and approve when required, create work in Maximo, then feed back and improve. A bottom row shows REST API integration (VerdantaIQ to Maximo through the Manage API with MXASSET and MXWO, and VerdantaIQ to Orchestrate through IBM Cloud IAM), data storage (drone imagery in Amazon S3, sensor data in Maximo Monitor as time series, analysis results in VerdantaIQ on PostgreSQL, historical records in Maximo Manage) and deployment (VerdantaIQ on AWS with web on InMotion Hosting, watsonx Orchestrate and watsonx.ai on IBM Cloud us-south, Maximo Application Suite 9.2 by Naviam on Red Hat OpenShift, and drones and sensors from Avid Solutions to VerdantaIQ). A banner reads Continuous improvement: field results feed back to refine models, thresholds and operations.",
     "embedding": null
+  },
+  {
+    "storyId": 75,
+    "company": "Infosys",
+    "title": "Fewer defects, faster delivery: How Infosys modernizes IBM Sterling with IBM Bob",
+    "industry": [
+      "IT Services",
+      "Retail",
+      "Technology"
+    ],
+    "region": "Multi-region",
+    "articleUrl": "https://www.ibm.com/new/product-blog/fewer-defects-faster-delivery-how-infosys-modernizes-ibm-sterling-with-ibm-bob",
+    "chunkIndex": 0,
+    "text": "Fewer defects, faster delivery: How Infosys modernizes IBM Sterling with IBM Bob. Infosys combines the IBM Bob™ platform with enterprise context and IBM Sterling® software engineering standards to improve development productivity by up to 40% to help retailers bring new capabilities to market faster. Published 22 December 2026. Authors: Sankarasubbu Arunachalam (Senior Principal Technology Architect and Head of Architecture Services, Infosys) and Celine Valentine (Global Customer Advisory Board Lead, IBM Software, IBM). Retailers need new ordering and fulfillment capabilities quickly. But extending the existing IBM Sterling Order Management System (OMS) platform takes time and effort; it requires developers to understand existing customizations, built-in capabilities and supported extension points. Changes made without that context can create rework and complicate future upgrades. IBM partner Infosys brings over 30 years of Sterling™ software experience to this challenge. Within Infosys’s supply chain practice, complex Sterling implementation decisions often depend on senior architects and engineers. The challenge is making that expertise available to developers throughout their daily work. Infosys chose IBM Bob, an AI development assistant, for its understanding of the Sterling data model, APIs and extension mechanisms. Other coding assistants the team evaluated could help write Java, but their guidance on the specific behavior of Sterling was sometimes vague or inconsistent. Bob™ gives developers a stronger starting point, which Infosys builds on with business documents, existing code and engineering standards. This post examines how Infosys connects that context to Bob, retains architectural oversight and translates more consistent development into faster delivery.",
+    "embedding": null
+  },
+  {
+    "storyId": 75,
+    "company": "Infosys",
+    "title": "Fewer defects, faster delivery: How Infosys modernizes IBM Sterling with IBM Bob",
+    "industry": [
+      "IT Services",
+      "Retail",
+      "Technology"
+    ],
+    "region": "Multi-region",
+    "articleUrl": "https://www.ibm.com/new/product-blog/fewer-defects-faster-delivery-how-infosys-modernizes-ibm-sterling-with-ibm-bob",
+    "chunkIndex": 1,
+    "text": "The challenge and approach: extending Sterling retail capabilities faster without complicating upgrades. The pressure comes from the changing needs of retailers. At the onset of the pandemic, Infosys faced deadlines of just four weeks to introduce curbside pickup. That experience illustrated why time to market matters in retail and highlights the urgency behind the current modernization work. Shoppers need new ways to receive orders when circumstances change, while retailers need to introduce those services without destabilizing existing operations. Wherever possible, Infosys prioritizes the built-in capabilities of Sterling and uses supported extension points when customization is necessary. This process keeps their architectures as simple as possible. For example, Sterling provides defined extension points, including Java interfaces, called “user exits,” for adding custom business logic. Choosing the appropriate extension and understanding its constraints is essential to producing code that fits the implementation. Infosys gives Bob engineering rules, or guardrails, for generating and reviewing Sterling code. These rules direct Bob to reuse a built-in Sterling capability when it meets the business requirement, add custom logic through supported extension points, such as user exits, and meet the project’s performance requirements. Applying this guidance helps developers preserve existing behavior and avoid customizations that could complicate future Sterling upgrades.",
+    "embedding": null
+  },
+  {
+    "storyId": 75,
+    "company": "Infosys",
+    "title": "Fewer defects, faster delivery: How Infosys modernizes IBM Sterling with IBM Bob",
+    "industry": [
+      "IT Services",
+      "Retail",
+      "Technology"
+    ],
+    "region": "Multi-region",
+    "articleUrl": "https://www.ibm.com/new/product-blog/fewer-defects-faster-delivery-how-infosys-modernizes-ibm-sterling-with-ibm-bob",
+    "chunkIndex": 2,
+    "text": "The architecture: enterprise context, MCP servers and the Bob development workspace. The following architecture diagram shows four connected parts: enterprise context on the left, Bob development workspace in the center, product assets along the bottom and engineering workflow on the right. Together, they support the creation and review of Sterling implementation code. Documents, including those in Confluence and SharePoint, describe the customer’s requirements and existing implementation. Infosys adds its own practices, including performance constraints and a preference for built-in capabilities. Existing Sterling code follows a separate code-context path into Bob. This method gives the assistant both the intended behavior and the implementation that a proposed change must fit, including customer-specific extensions that product documentation alone wouldn’t describe. Model Context Protocol (MCP) servers that expose Infosys’s knowledge base and guardrails enable Bob to draw on enterprise context alongside Sterling knowledge, including the data model, APIs and supported extension points. Teams adopting this pattern can share the skills provided by Bob and guardrails to express coding conventions and project constraints. Those mechanisms provide a way to distribute engineering guidance alongside the development setup and keep project-specific requirements explicit. For example, a project rule can direct Bob to check for an existing Sterling capability before proposing an extension. Another can require a change to follow documented performance constraints. These instructions make the review criteria of senior engineers available to junior developers.",
+    "embedding": null
+  },
+  {
+    "storyId": 75,
+    "company": "Infosys",
+    "title": "Fewer defects, faster delivery: How Infosys modernizes IBM Sterling with IBM Bob",
+    "industry": [
+      "IT Services",
+      "Retail",
+      "Technology"
+    ],
+    "region": "Multi-region",
+    "articleUrl": "https://www.ibm.com/new/product-blog/fewer-defects-faster-delivery-how-infosys-modernizes-ibm-sterling-with-ibm-bob",
+    "chunkIndex": 3,
+    "text": "Order and inventory data, design approval and code evaluation. Through the MCP servers in this architecture, Bob can query the connected Sterling OMS platform and inventory services and use their responses as context for development tasks. For example, an order status response can help a developer investigate the behavior of related code. On the right side of the diagram, architects approve the initial design or implementation plan before development starts. Engineers then use Bob to generate code or review changes they wrote themselves. The next stage checks code quality against engineering rules and guardrails, producing Sterling implementation code shaped by performance requirements and upgrade goals. This sequence keeps architectural decisions with people while making the same standards available throughout development.",
+    "embedding": null
+  },
+  {
+    "storyId": 75,
+    "company": "Infosys",
+    "title": "Fewer defects, faster delivery: How Infosys modernizes IBM Sterling with IBM Bob",
+    "industry": [
+      "IT Services",
+      "Retail",
+      "Technology"
+    ],
+    "region": "Multi-region",
+    "articleUrl": "https://www.ibm.com/new/product-blog/fewer-defects-faster-delivery-how-infosys-modernizes-ibm-sterling-with-ibm-bob",
+    "chunkIndex": 4,
+    "text": "Results: development productivity, defects and delivery speed. Infosys internal measurements show a 30%–40% improvement in development productivity. Estimates also indicate roughly 60%–70% fewer defects and a 20%–30% improvement in overall delivery speed. Those figures describe different outcomes: productivity measures development work, while the delivery estimate covers the broader customer timeline. Code consistency adds another benefit. Applying common standards gives engineers a more predictable basis for reviewing and maintaining changes across a team. Reducing repetitive coding also frees senior specialists to resolve design questions. For retailers, these gains can shorten the wait for new ordering and fulfillment capabilities. Fewer defects can reduce rework before release, while restrained customization can reduce the effort of future upgrades. Together, those effects can lower total cost of ownership.",
+    "embedding": null
+  },
+  {
+    "storyId": 75,
+    "company": "Infosys",
+    "title": "Fewer defects, faster delivery: How Infosys modernizes IBM Sterling with IBM Bob",
+    "industry": [
+      "IT Services",
+      "Retail",
+      "Technology"
+    ],
+    "region": "Multi-region",
+    "articleUrl": "https://www.ibm.com/new/product-blog/fewer-defects-faster-delivery-how-infosys-modernizes-ibm-sterling-with-ibm-bob",
+    "chunkIndex": 5,
+    "text": "Scaling expertise across the next implementation. Infosys plans to extend adoption across a supply chain architecture group of over 1,000 people. Training with IBM introduces the capabilities of Bob, while Infosys teaches engineers the specific Sterling approach it has built. Reusable context, shared engineering standards and those training practices provide a practical path to broader adoption. The approach scales by carrying product knowledge and development practices into each implementation, then adding the customer’s documents and code. With the built-in capabilities of Sterling as the starting point and Bob assisting development and review, Infosys can modernize existing systems with less repetitive effort and more consistent changes. Retailers can introduce new pickup and delivery options sooner, giving shoppers more ways to receive orders while keeping the supporting systems easier to maintain.",
+    "embedding": null
+  },
+  {
+    "storyId": 75,
+    "company": "Infosys",
+    "title": "Fewer defects, faster delivery: How Infosys modernizes IBM Sterling with IBM Bob",
+    "industry": [
+      "IT Services",
+      "Retail",
+      "Technology"
+    ],
+    "region": "Multi-region",
+    "articleUrl": "https://www.ibm.com/new/product-blog/fewer-defects-faster-delivery-how-infosys-modernizes-ibm-sterling-with-ibm-bob",
+    "chunkIndex": 6,
+    "text": "Infosys architecture for Sterling development assisted by IBM Bob (image description). The diagram is titled \"Infosys architecture for Sterling development assisted by IBM Bob\" with the subtitle Enterprise context and Model Context Protocol (MCP) access guide Sterling code generation and review, and is labeled Logical development architecture. Part 1, Enterprise context: enterprise documents (Confluence and SharePoint, business and solution documents), Infosys practices (performance constraints, upgrade-compatible extensions, built-in capabilities first) and existing Sterling code (current implementations and extension code). Part 2, IBM Bob development workspace: Knowledge MCP servers (expose documents, expertise and guardrails) pass context to IBM Bob, the AI development assistant, which holds built-in Sterling knowledge (data model and APIs, built-in capabilities, supported extension points) and generates and reviews code (generate Sterling code, review engineer-written code, apply Infosys standards); Product MCP servers (expose order status and inventory lookups) exchange queries with IBM Bob; existing Sterling code reaches IBM Bob as code context. Part 3, Engineering workflow: architect approval (approve the initial design or plan before development starts), then an approved plan goes to develop and review (engineers use Bob to generate code and review engineer-written changes, with code and review exchanged with Bob), then evaluate code quality (check generated code against engineering rules and guardrails), then Sterling implementation code (extensions shaped by product capabilities, performance constraints and upgrade goals). Part 4, Connected product assets: a Sterling OMS instance (order management system, retrieve order status) and inventory microservices (microservices-based solutions, check inventory), connected to the Product MCP servers through queries and responses.",
+    "embedding": null
   }
 ]
