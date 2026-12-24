@@ -257,6 +257,13 @@ test('history_note for answers drops the citation tags', async () => {
   const out = await svc(stub()).answer({ query: 'How did Acme handle refunds?' });
   assert(!/\[S\d+\]/.test(out.history_note));
 });
+test('qa: library count returns exact totals deterministically without model call', async () => {
+  const llm = stub();
+  const out = await svc(llm).answer({ query: 'How many customer stories do you have in total?' });
+  assert.strictEqual(out.mode, 'library_count');
+  assert(/3 stories in total/i.test(out.answer));
+  assert.strictEqual(llm.calls.length, 0);
+});
 
 /* â”€â”€ admission â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
