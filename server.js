@@ -47,6 +47,7 @@ const { createResearchService } = require('./lib/research-jobs');
 const { createChatService } = require('./lib/chat-bob');
 const { loadDiagrams } = require('./lib/diagrams');
 const { loadInterviews } = require('./lib/interviews');
+const { loadClips, addClips } = require('./lib/clips');
 const { createUploadStore, createVision, UploadError, MAX_BYTES: UPLOAD_MAX_BYTES } = require('./lib/upload');
 const { createBobLlm, withFallback } = require('./lib/bob-llm');
 
@@ -1367,9 +1368,11 @@ if (researchEngine === 'bob') {
     const chatData = research.loadData();
     loadDiagrams(chatData);
     loadInterviews(chatData);
+    const voiceClips = loadClips();
+    addClips(chatData, voiceClips, STORIES);
     uploadStore = createUploadStore({ vision: bobDirect ? createVision(bobDirect) : null });
     chatBobService = createChatService({
-      data: chatData, llm: researchLlm, stories: STORIES, engine: 'bob',
+      data: chatData, llm: researchLlm, stories: STORIES, engine: 'bob', clips: voiceClips,
       dailyMax: parseInt(process.env.CHAT_BOB_DAILY_MAX || '500', 10),
       perIpPerHour: parseInt(process.env.CHAT_BOB_PER_IP_PER_HOUR || '40', 10),
       maxConcurrent: parseInt(process.env.CHAT_BOB_MAX_CONCURRENT || '3', 10),
