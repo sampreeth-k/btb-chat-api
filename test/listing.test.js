@@ -35,6 +35,15 @@ test('"Which stories involve Confluent?" lists the Confluent stories', () => {
   ['Hemut', 'InfiniteWatch', 'Busie', 'Airy', 'Focal Systems', 'Thunai', 'SupPlant'].forEach(n => assert(c.has(n), 'missing ' + n));
 });
 
+test('"Which customer stories feature IBM Bob, and what industries are they in?" lists Bob stories', () => {
+  const m = list('Which customer stories feature IBM Bob, and what industries are they in?');
+  assert(m, 'expected a listing match for Bob');
+  const c = companies(m);
+  ['TrilliCom', 'Blue Pearl', 'XDEV Software', 'TechMind', 'Migrato', 'Novadoc', 'Novacomp', 'Avid Solutions'].forEach(n => {
+    assert(c.has(n), 'missing Bob customer: ' + n);
+  });
+});
+
 
 
 test('industry lists return every matching story, not a top-5 slice', () => {
